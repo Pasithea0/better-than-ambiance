@@ -166,9 +166,11 @@ Condition fields (all optional, all ANDed):
 | `standing-on` | string | blockgroup name matched against the block below the player |
 | `mute-option` | string | an option id; the condition fails when that boolean is false |
 
-`Range` is `{ "min": n, "max": n, "fade": n }`. Both bounds are optional. The value is 1 inside the
-range, ramps linearly to 0 across `fade` units outside the bound, and is 0 further out. With no
-`fade`, the edge is a hard cut.
+`Range` is `{ "min": n, "max": n, "fade": n, "ramp": bool }`. Both bounds are optional. The value is 1
+inside the range, ramps linearly to 0 across `fade` units outside the bound, and is 0 further out. With
+no `fade`, the edge is a hard cut. `"ramp": true` replaces the "1 inside" behaviour with a linear ramp
+from 0 at `min` to 1 at `max`, which is how a value that should grow with distance is written (rain
+intensity, underwater depth).
 
 Sound fields:
 

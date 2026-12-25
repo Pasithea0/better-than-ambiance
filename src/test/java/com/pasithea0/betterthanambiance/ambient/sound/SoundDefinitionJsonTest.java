@@ -97,9 +97,10 @@ class SoundDefinitionJsonTest {
 		assertEquals(0.9, close.pitch().min, EPSILON);
 		assertEquals(1.1, close.pitch().max, EPSILON);
 		assertNull(close.muffled(), "a nearby sound never has a muffled state");
-		// thunder.json sets no distance-falloff, so the model's default (on) applies; the channel multiplies 1/(1+d)
-		// in, which is why the migrated offset of 16 costs most of the volume.
-		assertTrue(close.distanceFalloff());
+		// thunder.json turns the falloff off: a distant clap is meant to be quieter by its offset, not by 1/(1+d)
+		// a second time, which cost the close sound almost all of its volume.
+		assertFalse(close.distanceFalloff());
+		assertFalse(distant.distanceFalloff());
 	}
 
 	@Test

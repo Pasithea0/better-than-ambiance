@@ -4,7 +4,8 @@
   "condition": {
     "underwater": {
       "min": 5,
-      "fade": 15
+      "max": 20,
+      "ramp": true
     }
   },
   "volume": 1.0,
