@@ -3,11 +3,11 @@
     "subtitle": "subtitles.betterthanambiance.beach",
     "sounds": [
       {
-        "name": "as/water/beach",
+        "name": "as/water/beach.ogg",
         "stream": true
       },
       {
-        "name": "as/water/beach2",
+        "name": "as/water/beach2.ogg",
         "stream": true
       }
     ]
@@ -16,55 +16,55 @@
     "subtitle": "subtitles.betterthanambiance.birds_day",
     "sounds": [
       {
-        "name": "as/animals/bird/bird-ambience1",
+        "name": "as/animals/bird/bird-ambience1.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/bird/bird-ambience2",
+        "name": "as/animals/bird/bird-ambience2.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/bird/bird-ambience3",
+        "name": "as/animals/bird/bird-ambience3.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/bird/bird-ambience4",
+        "name": "as/animals/bird/bird-ambience4.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/bird/bird-ambience5",
+        "name": "as/animals/bird/bird-ambience5.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/bird/bird-ambience6",
+        "name": "as/animals/bird/bird-ambience6.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/bird/bird-ambience7",
+        "name": "as/animals/bird/bird-ambience7.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/bird/bird-ambience8",
+        "name": "as/animals/bird/bird-ambience8.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/bird/bird-ambience9",
+        "name": "as/animals/bird/bird-ambience9.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/bird/bird-ambience10",
+        "name": "as/animals/bird/bird-ambience10.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/bird/bird-ambience11",
+        "name": "as/animals/bird/bird-ambience11.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/bird/bird-ambience-warm1",
+        "name": "as/animals/bird/bird-ambience-warm1.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/bird/bird-ambience-warm2",
+        "name": "as/animals/bird/bird-ambience-warm2.ogg",
         "stream": true
       }
     ]
@@ -73,31 +73,31 @@
     "subtitle": "subtitles.betterthanambiance.birds_jungle",
     "sounds": [
       {
-        "name": "as/animals/bird/bird-ambience-jungle",
+        "name": "as/animals/bird/bird-ambience-jungle.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/bird/bird-ambience-jungle2",
+        "name": "as/animals/bird/bird-ambience-jungle2.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/bird/bird-ambience-jungle-night",
+        "name": "as/animals/bird/bird-ambience-jungle-night.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/bird/bird-ambience-jungle-night2",
+        "name": "as/animals/bird/bird-ambience-jungle-night2.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/bird/bird-ambience-huge1",
+        "name": "as/animals/bird/bird-ambience-huge1.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/bird/bird-ambience-huge2",
+        "name": "as/animals/bird/bird-ambience-huge2.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/bird/bird-ambience-huge3",
+        "name": "as/animals/bird/bird-ambience-huge3.ogg",
         "stream": true
       }
     ]
@@ -106,15 +106,15 @@
     "subtitle": "subtitles.betterthanambiance.birds_spooky",
     "sounds": [
       {
-        "name": "as/animals/bird/bird-ambience-spooky",
+        "name": "as/animals/bird/bird-ambience-spooky.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/bird/bird-ambience-spooky2",
+        "name": "as/animals/bird/bird-ambience-spooky2.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/bird/bird-ambience-spooky3",
+        "name": "as/animals/bird/bird-ambience-spooky3.ogg",
         "stream": true
       }
     ]
@@ -159,31 +159,31 @@
     "subtitle": "subtitles.betterthanambiance.cave",
     "sounds": [
       {
-        "name": "as/cave/cave1",
+        "name": "as/cave/cave1.ogg",
         "stream": true
       },
       {
-        "name": "as/cave/cave2",
+        "name": "as/cave/cave2.ogg",
         "stream": true
       },
       {
-        "name": "as/cave/cave3",
+        "name": "as/cave/cave3.ogg",
         "stream": true
       },
       {
-        "name": "as/cave/cave-large1",
+        "name": "as/cave/cave-large1.ogg",
         "stream": true
       },
       {
-        "name": "as/cave/cave-large2",
+        "name": "as/cave/cave-large2.ogg",
         "stream": true
       },
       {
-        "name": "as/cave/cave-lush",
+        "name": "as/cave/cave-lush.ogg",
         "stream": true
       },
       {
-        "name": "as/cave/cave-sulfur",
+        "name": "as/cave/cave-sulfur.ogg",
         "stream": true
       }
     ]
@@ -192,15 +192,15 @@
     "subtitle": "subtitles.betterthanambiance.cave_deep",
     "sounds": [
       {
-        "name": "as/cave/cave-deep1",
+        "name": "as/cave/cave-deep1.ogg",
         "stream": true
       },
       {
-        "name": "as/cave/cave-deep2",
+        "name": "as/cave/cave-deep2.ogg",
         "stream": true
       },
       {
-        "name": "as/cave/deep-dark",
+        "name": "as/cave/deep-dark.ogg",
         "stream": true
       }
     ]
@@ -209,23 +209,23 @@
     "subtitle": "subtitles.betterthanambiance.cave_water",
     "sounds": [
       {
-        "name": "as/cave/cave-water1",
+        "name": "as/cave/cave-water1.ogg",
         "stream": true
       },
       {
-        "name": "as/cave/cave-water2",
+        "name": "as/cave/cave-water2.ogg",
         "stream": true
       },
       {
-        "name": "as/cave/cave-water3",
+        "name": "as/cave/cave-water3.ogg",
         "stream": true
       },
       {
-        "name": "as/cave/cave-water4",
+        "name": "as/cave/cave-water4.ogg",
         "stream": true
       },
       {
-        "name": "as/cave/cave-water5",
+        "name": "as/cave/cave-water5.ogg",
         "stream": true
       }
     ]
@@ -234,11 +234,11 @@
     "subtitle": "subtitles.betterthanambiance.cicadas",
     "sounds": [
       {
-        "name": "as/animals/cicadas/cicadas",
+        "name": "as/animals/cicadas/cicadas.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/cicadas/cicadas-night",
+        "name": "as/animals/cicadas/cicadas-night.ogg",
         "stream": true
       }
     ]
@@ -247,11 +247,11 @@
     "subtitle": "subtitles.betterthanambiance.cicadas_desert",
     "sounds": [
       {
-        "name": "as/animals/cicadas/cicadas-desert1",
+        "name": "as/animals/cicadas/cicadas-desert1.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/cicadas/cicadas-desert2",
+        "name": "as/animals/cicadas/cicadas-desert2.ogg",
         "stream": true
       }
     ]
@@ -260,7 +260,7 @@
     "subtitle": "subtitles.betterthanambiance.cicadas_mushroom",
     "sounds": [
       {
-        "name": "as/animals/cicadas/cicadas-mushroom-fields",
+        "name": "as/animals/cicadas/cicadas-mushroom-fields.ogg",
         "stream": true
       }
     ]
@@ -287,35 +287,35 @@
     "subtitle": "subtitles.betterthanambiance.crows",
     "sounds": [
       {
-        "name": "as/animals/crow/crow1",
+        "name": "as/animals/crow/crow1.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/crow/crow2",
+        "name": "as/animals/crow/crow2.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/crow/crow3",
+        "name": "as/animals/crow/crow3.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/crow/crow4",
+        "name": "as/animals/crow/crow4.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/crow/crow5",
+        "name": "as/animals/crow/crow5.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/crow/crow6",
+        "name": "as/animals/crow/crow6.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/crow/crow7",
+        "name": "as/animals/crow/crow7.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/crow/crow8",
+        "name": "as/animals/crow/crow8.ogg",
         "stream": true
       }
     ]
@@ -324,11 +324,11 @@
     "subtitle": "subtitles.betterthanambiance.doves",
     "sounds": [
       {
-        "name": "as/animals/dove/mouring_dove1",
+        "name": "as/animals/dove/mouring_dove1.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/dove/mouring_dove2",
+        "name": "as/animals/dove/mouring_dove2.ogg",
         "stream": true
       }
     ]
@@ -337,11 +337,11 @@
     "subtitle": "subtitles.betterthanambiance.frogs",
     "sounds": [
       {
-        "name": "as/animals/frog/frog1",
+        "name": "as/animals/frog/frog1.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/frog/frog2",
+        "name": "as/animals/frog/frog2.ogg",
         "stream": true
       }
     ]
@@ -350,7 +350,7 @@
     "subtitle": "subtitles.betterthanambiance.frogs_cave",
     "sounds": [
       {
-        "name": "as/animals/frog/frog-cave1",
+        "name": "as/animals/frog/frog-cave1.ogg",
         "stream": true
       }
     ]
@@ -359,7 +359,7 @@
     "subtitle": "subtitles.betterthanambiance.ocean",
     "sounds": [
       {
-        "name": "as/water/ocean",
+        "name": "as/water/ocean.ogg",
         "stream": true
       }
     ]
@@ -368,39 +368,39 @@
     "subtitle": "subtitles.betterthanambiance.owls",
     "sounds": [
       {
-        "name": "as/animals/owl/owl1",
+        "name": "as/animals/owl/owl1.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/owl/owl2",
+        "name": "as/animals/owl/owl2.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/owl/owl3",
+        "name": "as/animals/owl/owl3.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/owl/owl4",
+        "name": "as/animals/owl/owl4.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/owl/owl5",
+        "name": "as/animals/owl/owl5.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/owl/owl6",
+        "name": "as/animals/owl/owl6.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/owl/owl7",
+        "name": "as/animals/owl/owl7.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/owl/owl8",
+        "name": "as/animals/owl/owl8.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/owl/owl9",
+        "name": "as/animals/owl/owl9.ogg",
         "stream": true
       }
     ]
@@ -556,27 +556,27 @@
     "subtitle": "subtitles.betterthanambiance.seagulls",
     "sounds": [
       {
-        "name": "as/animals/seagull/seagull1",
+        "name": "as/animals/seagull/seagull1.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/seagull/seagull2",
+        "name": "as/animals/seagull/seagull2.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/seagull/seagull3",
+        "name": "as/animals/seagull/seagull3.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/seagull/seagull4",
+        "name": "as/animals/seagull/seagull4.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/seagull/seagull5",
+        "name": "as/animals/seagull/seagull5.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/seagull/seagull-long",
+        "name": "as/animals/seagull/seagull-long.ogg",
         "stream": true
       }
     ]
@@ -585,7 +585,7 @@
     "subtitle": "subtitles.betterthanambiance.special_mushroom",
     "sounds": [
       {
-        "name": "as/animals/special/special-mushroom-fields",
+        "name": "as/animals/special/special-mushroom-fields.ogg",
         "stream": true
       }
     ]
@@ -594,7 +594,7 @@
     "subtitle": "subtitles.betterthanambiance.suspense_end",
     "sounds": [
       {
-        "name": "as/suspense/end",
+        "name": "as/suspense/end.ogg",
         "stream": true
       }
     ]
@@ -603,7 +603,7 @@
     "subtitle": "subtitles.betterthanambiance.suspense_nether",
     "sounds": [
       {
-        "name": "as/suspense/nether",
+        "name": "as/suspense/nether.ogg",
         "stream": true
       }
     ]
@@ -612,7 +612,7 @@
     "subtitle": "subtitles.betterthanambiance.suspense_pale",
     "sounds": [
       {
-        "name": "as/suspense/pale-garden",
+        "name": "as/suspense/pale-garden.ogg",
         "stream": true
       }
     ]
@@ -723,7 +723,7 @@
     "subtitle": "subtitles.betterthanambiance.underworld",
     "sounds": [
       {
-        "name": "as/cave/underworld",
+        "name": "as/cave/underworld.ogg",
         "stream": true
       }
     ]
@@ -732,15 +732,15 @@
     "subtitle": "subtitles.betterthanambiance.whales",
     "sounds": [
       {
-        "name": "as/animals/whale/whale1",
+        "name": "as/animals/whale/whale1.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/whale/whale2",
+        "name": "as/animals/whale/whale2.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/whale/whale3",
+        "name": "as/animals/whale/whale3.ogg",
         "stream": true
       }
     ]
@@ -749,19 +749,19 @@
     "subtitle": "subtitles.betterthanambiance.wind_heavy",
     "sounds": [
       {
-        "name": "as/wind/heavy-wind",
+        "name": "as/wind/heavy-wind.ogg",
         "stream": true
       },
       {
-        "name": "as/wind/heavy-wind2",
+        "name": "as/wind/heavy-wind2.ogg",
         "stream": true
       },
       {
-        "name": "as/wind/howling-wind",
+        "name": "as/wind/howling-wind.ogg",
         "stream": true
       },
       {
-        "name": "as/wind/mesa",
+        "name": "as/wind/mesa.ogg",
         "stream": true
       }
     ]
@@ -770,7 +770,7 @@
     "subtitle": "subtitles.betterthanambiance.wind_leaves",
     "sounds": [
       {
-        "name": "as/wind/wind-in-leaves",
+        "name": "as/wind/wind-in-leaves.ogg",
         "stream": true
       }
     ]
@@ -779,11 +779,11 @@
     "subtitle": "subtitles.betterthanambiance.wind_light",
     "sounds": [
       {
-        "name": "as/wind/light-wind",
+        "name": "as/wind/light-wind.ogg",
         "stream": true
       },
       {
-        "name": "as/wind/light-wind2",
+        "name": "as/wind/light-wind2.ogg",
         "stream": true
       }
     ]
@@ -792,51 +792,51 @@
     "subtitle": "subtitles.betterthanambiance.wolves",
     "sounds": [
       {
-        "name": "as/animals/wolf/wolf1",
+        "name": "as/animals/wolf/wolf1.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/wolf/wolf2",
+        "name": "as/animals/wolf/wolf2.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/wolf/wolf3",
+        "name": "as/animals/wolf/wolf3.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/wolf/wolf4",
+        "name": "as/animals/wolf/wolf4.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/wolf/wolf5",
+        "name": "as/animals/wolf/wolf5.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/wolf/wolf6",
+        "name": "as/animals/wolf/wolf6.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/wolf/wolf7",
+        "name": "as/animals/wolf/wolf7.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/wolf/wolf8",
+        "name": "as/animals/wolf/wolf8.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/wolf/wolf9",
+        "name": "as/animals/wolf/wolf9.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/wolf/wolf10",
+        "name": "as/animals/wolf/wolf10.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/wolf/long-wolf1",
+        "name": "as/animals/wolf/long-wolf1.ogg",
         "stream": true
       },
       {
-        "name": "as/animals/wolf/long-wolf2",
+        "name": "as/animals/wolf/long-wolf2.ogg",
         "stream": true
       }
     ]
