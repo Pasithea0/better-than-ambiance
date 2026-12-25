@@ -63,6 +63,8 @@ public final class AmbientRuntime {
 	private static World lastWorld;
 	/** The previous snapshot, so a fast scan can copy the slow half; null forces the next scan to be slow. */
 	private static Environment lastEnvironment;
+	/** Per-region selection from the last scan; channels read it on every client tick. */
+	private static Selection[] selections = new Selection[0];
 
 	private static boolean scanWarned;
 
@@ -99,12 +101,31 @@ public final class AmbientRuntime {
 		}
 
 		ticks++;
-		if (++soundCounter < engine.soundTickTime()) {
+
+		boolean soundDue = ++soundCounter >= engine.soundTickTime();
+		if (soundDue) {
+			soundCounter = 0;
+			soundTicks++;
+			refresh(mc, world);
+		}
+
+		if (lastEnvironment == null) {
 			return;
 		}
-		soundCounter = 0;
-		soundTicks++;
 
+		// Channels run on every client tick, not only on sound ticks: interval and fade values are written in client
+		// ticks, and the engine was four times too slow when they were applied once per sound tick.
+		AmbianceContext ctx = new AmbianceContext(mc, world, mc.thePlayer);
+		for (int index = 0; index < regions.size(); index++) {
+			Selection selection = index < selections.length ? selections[index] : null;
+			for (SoundChannel channel : regions.get(index).channels) {
+				channel.tick(ctx, lastEnvironment, selection);
+			}
+		}
+	}
+
+	/** Rescans the world, re-evaluates every region, and stores the selections the channels use until the next scan. */
+	private static void refresh(Minecraft mc, World world) {
 		AmbianceContext ctx = new AmbianceContext(mc, world, mc.thePlayer);
 
 		Environment env;
@@ -116,19 +137,22 @@ public final class AmbientRuntime {
 		}
 		lastEnvironment = env;
 
+		if (selections.length != regions.size()) {
+			selections = new Selection[regions.size()];
+		}
+
 		boolean debug = Boolean.getBoolean(DEBUG_PROPERTY);
 		StringBuilder active = debug ? new StringBuilder() : null;
 
-		for (ActiveRegion runtime : regions) {
+		for (int index = 0; index < regions.size(); index++) {
+			ActiveRegion runtime = regions.get(index);
 			Selection selection = evaluate(runtime, env);
+			selections[index] = selection;
 			if (active != null && selection != null) {
 				if (active.length() > 0) {
 					active.append(", ");
 				}
 				active.append(runtime.name).append('=').append(format(selection.volume()));
-			}
-			for (SoundChannel channel : runtime.channels) {
-				channel.tick(ctx, env, selection);
 			}
 		}
 
@@ -145,6 +169,7 @@ public final class AmbientRuntime {
 		stopChannels();
 		lastWorld = null;
 		lastEnvironment = null;
+		selections = new Selection[0];
 		soundTicks = 0;
 		soundCounter = 0;
 		ticks = 0;

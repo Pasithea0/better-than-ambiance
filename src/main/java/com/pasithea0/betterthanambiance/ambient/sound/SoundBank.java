@@ -29,6 +29,9 @@ public final class SoundBank {
 	/** Failure keys already reported, so a broken engine cannot flood the log once per sound tick. */
 	private static final Set<String> WARNED = ConcurrentHashMap.newKeySet();
 
+	/** Mirrors {@code AmbientRuntime}'s debug switch so a tuned engine can be watched play by play. */
+	private static final boolean DEBUG = Boolean.getBoolean("betterthanambiance.debug");
+
 	private final Minecraft mc;
 
 	/** A bank bound to one client; everything it plays is resolved through that client's sound engine. */
@@ -79,6 +82,9 @@ public final class SoundBank {
 			if (!VorbisCheck.isVorbisSoundEvent(soundId)) {
 				return;
 			}
+			if (DEBUG) {
+				BetterThanAmbiance.LOGGER.info("Ambient loop start {} ({}) volume={}", soundId, instanceId, startVolume);
+			}
 			engine.playSoundWithIdAtPos(soundId, categoryOf(category), x, y, z,
 				(float) DistanceVolume.clamp(startVolume), 1.0f, instanceId);
 		} catch (RuntimeException e) {
@@ -121,8 +127,12 @@ public final class SoundBank {
 			if (engine == null) {
 				return;
 			}
-			engine.playSoundAt(soundId, categoryOf(category), x, y, z,
-				(float) DistanceVolume.clamp(volume), clampPitch(pitch));
+			float clamped = (float) DistanceVolume.clamp(volume);
+			if (DEBUG) {
+				BetterThanAmbiance.LOGGER.info("Ambient play {} at {}/{}/{} volume={} pitch={}",
+					soundId, Math.round(x), Math.round(y), Math.round(z), clamped, pitch);
+			}
+			engine.playSoundAt(soundId, categoryOf(category), x, y, z, clamped, clampPitch(pitch));
 		} catch (RuntimeException e) {
 			report("playOneShot", soundId, e);
 		}

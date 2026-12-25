@@ -24,6 +24,12 @@ new Java class.
 Everything the engine reads from the world lives in one immutable `Environment` snapshot per tick.
 Conditions never touch the world, and sounds never touch the world, so both can be unit tested.
 
+Channel scheduling runs on every client tick, because `interval` and `fade` values are written in
+client ticks (20 per second). Only the scans are throttled: the world-walking half of the environment
+scan runs every `environment-tick-time` ticks, and the snapshot is refreshed on `sound-tick-time`.
+Deciding once per sound tick but fading once per client tick is what made a 25-40 tick rain interval
+take eight seconds in the first cut of this engine.
+
 ## Data files
 
 ```
