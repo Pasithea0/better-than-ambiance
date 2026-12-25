@@ -2,7 +2,7 @@ import com.smushytaco.lwjgl_gradle.Preset
 plugins {
 	alias(libs.plugins.loom)
 	alias(libs.plugins.lwjgl)
-    java
+	java
 }
 val modVersion: Provider<String> = providers.gradleProperty("mod_version")
 val modGroup: Provider<String> = providers.gradleProperty("mod_group")
@@ -14,37 +14,37 @@ base.archivesName = modName
 group = modGroup.get()
 version = modVersion.get()
 loom {
-    customMinecraftMetadata.set("https://downloads.betterthanadventure.net/bta-client/${libs.versions.btaChannel.get()}/${libs.versions.bta.get()}/manifest.json")
+	customMinecraftMetadata.set("https://downloads.betterthanadventure.net/bta-client/${libs.versions.btaChannel.get()}/${libs.versions.bta.get()}/manifest.json")
 }
 repositories {
-    mavenCentral()
-    maven("https://maven.fabricmc.net/") { name = "Fabric" }
-    maven("https://maven.thesignalumproject.net/infrastructure") { name = "SignalumMavenInfrastructure" }
-    maven("https://maven.thesignalumproject.net/releases") { name = "SignalumMavenReleases" }
+	mavenCentral()
+	maven("https://maven.fabricmc.net/") { name = "Fabric" }
+	maven("https://maven.thesignalumproject.net/infrastructure") { name = "SignalumMavenInfrastructure" }
+	maven("https://maven.thesignalumproject.net/releases") { name = "SignalumMavenReleases" }
 	maven("https://maven.thesignalumproject.net/nightly") { name = "SignalumMavenNightly" }
-    ivy("https://github.com/Better-than-Adventure") {
-        patternLayout { artifact("[organisation]/releases/download/[revision]/[module]-bta-[revision].jar") }
-        metadataSources { artifact() }
-    }
-    ivy("https://downloads.betterthanadventure.net/bta-client/${libs.versions.btaChannel.get()}/") {
-        patternLayout { artifact("/v[revision]/client.jar") }
-        metadataSources { artifact() }
-    }
-    ivy("https://downloads.betterthanadventure.net/bta-server/${libs.versions.btaChannel.get()}/") {
-        patternLayout { artifact("/v[revision]/server.jar") }
-        metadataSources { artifact() }
-    }
-    ivy("https://piston-data.mojang.com") {
-        patternLayout { artifact("v1/[organisation]/[revision]/[module].jar") }
-        metadataSources { artifact() }
-    }
+	ivy("https://github.com/Better-than-Adventure") {
+		patternLayout { artifact("[organisation]/releases/download/[revision]/[module]-bta-[revision].jar") }
+		metadataSources { artifact() }
+	}
+	ivy("https://downloads.betterthanadventure.net/bta-client/${libs.versions.btaChannel.get()}/") {
+		patternLayout { artifact("/v[revision]/client.jar") }
+		metadataSources { artifact() }
+	}
+	ivy("https://downloads.betterthanadventure.net/bta-server/${libs.versions.btaChannel.get()}/") {
+		patternLayout { artifact("/v[revision]/server.jar") }
+		metadataSources { artifact() }
+	}
+	ivy("https://piston-data.mojang.com") {
+		patternLayout { artifact("v1/[organisation]/[revision]/[module].jar") }
+		metadataSources { artifact() }
+	}
 }
 lwjgl {
 	version = libs.versions.lwjgl
 	implementation(Preset.MINIMAL_OPENGL)
 }
 dependencies {
-    minecraft("::${libs.versions.bta.get()}")
+	minecraft("::${libs.versions.bta.get()}")
 
 	runtimeOnly(libs.clientJar)
 	implementation(libs.loader)
@@ -61,16 +61,12 @@ dependencies {
 	implementation(libs.log4j.api12)
 	implementation(libs.gson)
 
-	implementation(libs.commonsLang3)
-	include(libs.commonsLang3)
-
 	testImplementation(libs.junitJupiter)
 	testRuntimeOnly(libs.junitPlatformLauncher)
 }
 java {
 	toolchain {
 		languageVersion = javaVersion.map { JavaLanguageVersion.of(it) }
-		vendor = JvmVendorSpec.ADOPTIUM
 	}
 	sourceCompatibility = JavaVersion.toVersion(javaVersion.get())
 	targetCompatibility = JavaVersion.toVersion(javaVersion.get())
@@ -100,10 +96,6 @@ tasks {
 		sourceCompatibility = javaVersion.get().toString()
 		targetCompatibility = javaVersion.get().toString()
 		if (javaVersion.get() > 8) options.release = javaVersion
-	}
-	named<UpdateDaemonJvm>("updateDaemonJvm") {
-		languageVersion = libs.versions.gradleJava.map { JavaLanguageVersion.of(it.toInt()) }
-		vendor = JvmVendorSpec.ADOPTIUM
 	}
 	withType<JavaExec>().configureEach {
 		defaultCharacterEncoding = "UTF-8"

@@ -24,15 +24,15 @@ Rain:
 - **Leaves** - Normal
 - **Water** - Normal
 - **Lava** - Normal
-- **Wood Planks** - Muffled
+- **Wood Planks** - Muffled only
 - **Wool** - Normal and muffled
 - **Lamps** - Normal and muffled
 - **Paper Wall (Block)** - Normal and muffled
 - **Noteblocks** - Normal
-- **Cobblestone** - Normal
+- **Cobblestone** - Normal and muffled
 - **Nether Coal** - Normal
 - **Nether Coal Block** - Normal
-- **Wet Pumice** - Normal
+- **Molten Pumice** - Normal
 
 Extra
 - **Thunder**
@@ -59,14 +59,16 @@ Extra
 ## Development
 
 ### Prerequisites
-- **Java 8** or higher
+- **JDK 21** to run Gradle (the build is launched with a Java 21 JDK)
 - **Git**
+
+The mod itself targets **Java 17**, so the build needs a Java 17 toolchain as well. If you have a local JDK 17 installed, Gradle will use it; otherwise it can download one.
 
 ### Setup
 1. Clone the repository:
    ```bash
    git clone https://github.com/Pasithea0/better-than-ambiance.git
-   cd better-than-rain
+   cd better-than-ambiance
    ```
 
 2. Install dependencies and build the project:
@@ -74,7 +76,12 @@ Extra
    ./gradlew build
    ```
 
-3. Run the live test (launches Minecraft with the mod):
+3. Run the unit tests (pure logic only: sound catalog, option ids, block material table):
+   ```bash
+   ./gradlew test
+   ```
+
+4. Run the live test (launches Minecraft with the mod):
    ```bash
    ./gradlew runClient
    ```
@@ -88,4 +95,3 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 ## Support
 
 - **Issues**: [Report bugs or request features](https://github.com/Pasithea0/better-than-ambiance/issues)
-
