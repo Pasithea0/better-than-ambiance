@@ -1,0 +1,19 @@
+{
+	"name": "test",
+	"version": 3,
+	"environment-tick-time": 20,
+	"average-height-scan-distance": 2,
+	"average-height-scan-count": 5,
+	"biome-scan-distance": 5,
+	"biome-scan-count": 3,
+	"air-pocket-groups": [
+		{ "distance": 4, "weight": 10 },
+		{ "distance": 8, "weight": 1 }
+	],
+	"air-min": 0.01,
+	"air-max": 0.07,
+	"biome-types": ["surface", "underground"],
+	"default-biome-type": "surface",
+	"blockgroups": ["stone"],
+	"regions": ["base"]
+}

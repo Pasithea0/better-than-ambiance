@@ -6,7 +6,9 @@ import net.minecraft.client.option.OptionBoolean;
 import net.minecraft.client.option.OptionFloat;
 import net.minecraft.core.sound.SoundCategory;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Every Better Than Ambiance setting, as a typed field. Layers read the field directly; nothing looks an option up by
@@ -75,7 +77,34 @@ public final class AmbianceOptions {
 		UNDERWATER_VOLUME
 	);
 
+	/**
+	 * Every declared option by its id, for the engine's string-keyed lookups. Built on the first lookup rather than at
+	 * class initialisation, so nothing runs before the options are registered. It is derived from the fields above, so a
+	 * new option is found by id without a second list to keep in step.
+	 */
+	private static final class ById {
+		private static final Map<String, Option<?>> OPTIONS = buildById();
+	}
+
 	private AmbianceOptions() {
+	}
+
+	private static Map<String, Option<?>> buildById() {
+		Map<String, Option<?>> byId = new HashMap<>();
+		for (Option<?> option : REGISTRATION_ORDER) {
+			byId.put(option.id, option);
+		}
+		return Map.copyOf(byId);
+	}
+
+	/** The float option with this id, or null when no such option exists. */
+	public static OptionFloat floatOption(String id) {
+		return id != null && ById.OPTIONS.get(id) instanceof OptionFloat option ? option : null;
+	}
+
+	/** The boolean option with this id, or null when no such option exists. */
+	public static OptionBoolean booleanOption(String id) {
+		return id != null && ById.OPTIONS.get(id) instanceof OptionBoolean option ? option : null;
 	}
 
 	public static void register() {

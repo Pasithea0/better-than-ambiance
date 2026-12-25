@@ -4,5 +4,6 @@ build/
 out/
 run/
 run-server/
+logs/
 .DS_Store
 bin/
