@@ -164,20 +164,6 @@
       "thunder_distant_3.ogg"
     ]
   },
-  "rain_light": {
-    "subtitle": "subtitles.betterthanambiance.rain_light",
-    "sounds": [
-      "rain_light_1.ogg",
-      "rain_light_2.ogg"
-    ]
-  },
-  "rain_medium": {
-    "subtitle": "subtitles.betterthanambiance.rain_medium",
-    "sounds": [
-      "rain_medium_1.ogg",
-      "rain_medium_3.ogg"
-    ]
-  },
   "underwater_ambience": {
     "subtitle": "subtitles.betterthanambiance.underwater_ambience",
     "sounds": ["underwater_ambience.ogg"]
@@ -188,19 +174,19 @@
   },
   "bubbles_2": {
     "subtitle": "subtitles.betterthanambiance.bubbles_2",
-    "sounds": ["bubbles_1.ogg"]
+    "sounds": ["bubbles_2.ogg"]
   },
   "bubbles_3": {
     "subtitle": "subtitles.betterthanambiance.bubbles_3",
-    "sounds": ["bubbles_6.ogg"]
+    "sounds": ["bubbles_3.ogg"]
   },
   "bubbles_4": {
     "subtitle": "subtitles.betterthanambiance.bubbles_4",
-    "sounds": ["bubbles_1.ogg"]
+    "sounds": ["bubbles_4.ogg"]
   },
   "bubbles_5": {
     "subtitle": "subtitles.betterthanambiance.bubbles_5",
-    "sounds": ["bubbles_6.ogg"]
+    "sounds": ["bubbles_5.ogg"]
   },
   "bubbles_6": {
     "subtitle": "subtitles.betterthanambiance.bubbles_6",
