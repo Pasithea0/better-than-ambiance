@@ -61,12 +61,21 @@ public final class SoundBank {
 	}
 
 	/**
-	 * Starts a loop at {@code startVolume}, under {@code instanceId}. The caller raises the volume with
-	 * {@link #setVolume} from the next tick on, which is how a bed fades in: 0.001 is quiet enough that the first
-	 * audible step is the caller's, not the mixer's.
+	 * Starts a loop at {@code startVolume}, under {@code instanceId}, at the sound's own pitch. The caller raises the
+	 * volume with {@link #setVolume} from the next tick on, which is how a bed fades in: 0.001 is quiet enough that the
+	 * first audible step is the caller's, not the mixer's.
 	 */
 	public void playLoop(String instanceId, String soundId, SoundCategory category, float x, float y, float z,
 		float startVolume) {
+		playLoop(instanceId, soundId, category, x, y, z, startVolume, 1.0f);
+	}
+
+	/**
+	 * Starts a loop at {@code startVolume} and {@code pitch}: the managed clip path samples a pitch once, when the clip
+	 * starts, so a clip keeps the pitch it began at for its whole length instead of drifting.
+	 */
+	public void playLoop(String instanceId, String soundId, SoundCategory category, float x, float y, float z,
+		float startVolume, float pitch) {
 		if (instanceId == null || soundId == null) {
 			return;
 		}
@@ -86,7 +95,7 @@ public final class SoundBank {
 				BetterThanAmbiance.LOGGER.info("Ambient loop start {} ({}) volume={}", soundId, instanceId, startVolume);
 			}
 			engine.playSoundWithIdAtPos(soundId, categoryOf(category), x, y, z,
-				(float) DistanceVolume.clamp(startVolume), 1.0f, instanceId);
+				(float) DistanceVolume.clamp(startVolume), clampPitch(pitch), instanceId);
 		} catch (RuntimeException e) {
 			report("playLoop", soundId, e);
 		}

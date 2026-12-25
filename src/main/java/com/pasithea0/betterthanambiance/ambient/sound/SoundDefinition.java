@@ -46,6 +46,11 @@ public final class SoundDefinition {
 	public Double chance;
 	public Boolean loop;
 	public Integer transition;
+	public Integer length;
+	@SerializedName(value = "fade-in", alternate = {"fadeIn"})
+	public Integer fadeIn;
+	@SerializedName(value = "fade-out", alternate = {"fadeOut"})
+	public Integer fadeOut;
 	@SerializedName("distance-falloff")
 	public Boolean distanceFalloff;
 	public Integer offset;
@@ -212,6 +217,28 @@ public final class SoundDefinition {
 
 	public int transition() {
 		return transition != null ? transition : 0;
+	}
+
+	/**
+	 * Ticks a managed clip runs for before the engine fades it out, or 0 for a fire-and-forget one-shot.
+	 *
+	 * <p>A sound with a length is played as one managed clip at a time through the sound bank's loop playback: it
+	 * fades in, holds its target volume and is stopped at this length. A sound without one keeps the plain one-shot
+	 * path, which is what the short calls (a single drop, a thunder clap) rely on. A {@code loop} sound ignores this:
+	 * the looping bed path takes precedence.</p>
+	 */
+	public int length() {
+		return length != null ? Math.max(length, 0) : 0;
+	}
+
+	/** Ticks a managed clip spends fading in from silence; 0 starts it at its target volume. */
+	public int fadeIn() {
+		return fadeIn != null ? Math.max(fadeIn, 0) : 0;
+	}
+
+	/** Ticks a managed clip spends fading out over the end of its length; 0 cuts it when the length runs out. */
+	public int fadeOut() {
+		return fadeOut != null ? Math.max(fadeOut, 0) : 0;
 	}
 
 	public boolean distanceFalloff() {

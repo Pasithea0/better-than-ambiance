@@ -19,8 +19,8 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * The playing state of one {@link SoundDefinition}: a looping bed that fades toward its target, or a one-shot that fires
- * on its own interval.
+ * The playing state of one {@link SoundDefinition}: a looping bed that fades toward its target, a one-shot that fires
+ * on its own interval, or a managed clip that fades in, holds and fades out at a length the definition names.
  *
  * <p>The runtime creates one channel per sound definition and calls {@link #tick} once per sound tick, <em>including
  * while the defining region is inactive</em> — an inactive loop fades out over the following ticks instead of being cut
@@ -28,6 +28,10 @@ import java.util.Random;
  * reads the {@link Environment} snapshot, asks the {@link SurfaceSource} for surfaces only when a positional sound is
  * actually due, and hands every sound to the {@link SoundBank}. That keeps the whole decision in tested helpers and
  * leaves this class as the chain that wires them together.</p>
+ *
+ * <p>A definition with a {@code length} plays through the managed path: one clip at a time under its own instance id,
+ * its gain driven by {@link ManagedClip} every tick, and the interval timer started only once the clip has been
+ * stopped. The fire-and-forget one-shot is kept for definitions without a length, which is what the short calls use.</p>
  *
  * <p>Nothing thrown here escapes {@link #tick}: a broken definition or a sound engine that throws costs one warning and
  * the channel goes quiet instead of taking the client tick down with it.</p>
@@ -68,6 +72,27 @@ public final class SoundChannel {
 	private float loopZ;
 	private boolean loopPlaced;
 
+	/** The managed clip playing right now, or null. One channel never runs two clips of its sound at once. */
+	private ManagedClip clip;
+
+	/** The instance id the running managed clip was started under: {@code <region>.<sound>.<counter>}. */
+	private String clipId;
+
+	/** Counts managed clips of this channel, so a clip never reuses the instance id of the one before it. */
+	private int clipCounter;
+
+	/** Where the managed clip was started; like a loop, it keeps the position it began at. */
+	private float clipX;
+	private float clipY;
+	private float clipZ;
+	private boolean clipPlaced;
+
+	/** The gain last handed to the mixer for the managed clip, which is what {@link #volume()} reports. */
+	private double clipGain;
+
+	/** The target the running clip is heading for; frozen at its last audible value while the clip fades out. */
+	private double clipFadeTarget;
+
 	private boolean warned;
 
 	/** A channel for one sound definition, reading the player's settings through the mod's own options. */
@@ -101,9 +126,9 @@ public final class SoundChannel {
 		return regionName;
 	}
 
-	/** The loop's current level, which is what the mixer is playing at; 0 for a one-shot channel. */
+	/** The loop's current level, or the managed clip's gain; 0 for a plain one-shot channel. */
 	public double volume() {
-		return fadeVolume;
+		return clip != null ? clipGain : fadeVolume;
 	}
 
 	/**
@@ -111,8 +136,9 @@ public final class SoundChannel {
 	 *
 	 * <p>The sound's own condition, when it has one, is multiplied into the region selection; either being null means
 	 * the sound does not apply right now. A loop then fades toward its target volume — or toward silence when the
-	 * condition stopped holding, so it fades out rather than being cut off. A one-shot counts its interval down and
-	 * rolls for a play when it elapses.</p>
+	 * condition stopped holding, so it fades out rather than being cut off. A managed clip keeps running while the
+	 * region holds, fades out as soon as it does not, and starts its interval only after it has been stopped. A
+	 * one-shot counts its interval down and rolls for a play when it elapses.</p>
 	 */
 	public void tick(AmbianceContext ctx, Environment env, Selection regionSelection) {
 		try {
@@ -128,12 +154,17 @@ public final class SoundChannel {
 				if (definition.loop()) {
 					// Target zero: the loop fades out over the next ticks instead of being cut off here.
 					tickLoop(ctx, 0.0);
+				} else if (definition.length() > 0) {
+					// Same for a running clip: it is faded out and stopped, not cut off mid-sample.
+					tickManaged(ctx, 0.0);
 				}
 				return;
 			}
 
 			if (definition.loop()) {
 				tickLoop(ctx, selection.volume());
+			} else if (definition.length() > 0) {
+				tickManaged(ctx, selection.volume());
 			} else {
 				tickOneShot(ctx, selection.volume());
 			}
@@ -147,9 +178,10 @@ public final class SoundChannel {
 		}
 	}
 
-	/** Stops the loop, if any, and clears the scheduling state. Called on pause, world change and unload. */
+	/** Stops the loop and any managed clip, and clears the scheduling state. Called on pause, world change and unload. */
 	public void stop() {
 		stopLoop();
+		stopClip();
 		interval.deactivate();
 	}
 
@@ -227,6 +259,151 @@ public final class SoundChannel {
 		SoundBank bank = this.bank;
 		if (bank != null) {
 			bank.stop(instanceId);
+		}
+	}
+
+	// --- managed clips -----------------------------------------------------------------------------------------
+
+	/**
+	 * Runs one managed clip at a time: rolls on the interval, starts the clip under its own instance id when the roll
+	 * lands, and drives its gain through {@link ManagedClip} on every tick after that.
+	 *
+	 * <p>While a clip runs it owns the channel: the interval timer is not counted down, so a second clip of the same
+	 * sound can never start on top of the first. When the clip finishes (or fades out because the region stopped
+	 * applying) the sound is stopped and only then is the next interval seeded, which is the gap between two clips.</p>
+	 *
+	 * <p>A clip that loses its region is faded out from wherever it is rather than cut off; one that only drops below
+	 * the audible threshold is treated the same way, so a muted or silent sound walks to zero instead of clicking.</p>
+	 */
+	private void tickManaged(AmbianceContext ctx, double selectionVolume) {
+		if (clip == null && !(selectionVolume > 0.0)) {
+			// Nothing to fade and nothing to start: an inactive region must not roll for a clip.
+			return;
+		}
+
+		SoundBank bank = bank(ctx);
+		double target = DistanceVolume.clamp(managedTargetVolume(ctx, selectionVolume));
+		boolean wanted = selectionVolume > 0.0 && Fade.audible(target);
+
+		if (clip != null) {
+			if (wanted) {
+				clipFadeTarget = target;
+			} else {
+				// The region stopped applying or the sound went inaudible: keep the last audible target and let the
+				// fade-out ramp walk it down, instead of zeroing the gain on this very tick.
+				clip.beginFadeOut();
+			}
+			clip.tick();
+			if (clip.isFinished()) {
+				finishClip(bank, wanted);
+				return;
+			}
+			clipGain = clip.gain(clipFadeTarget);
+			bank.setVolume(clipId, (float) clipGain);
+			return;
+		}
+
+		Range intervalRange = definition.interval();
+		interval.activate(low(intervalRange), high(intervalRange), random);
+		interval.tickDown();
+
+		if (!interval.isDue()) {
+			return;
+		}
+
+		if (random.nextDouble() >= definition.chance()) {
+			reseed(intervalRange);
+			return;
+		}
+
+		Play play = place(ctx);
+		if (play == null) {
+			reseed(intervalRange);
+			return;
+		}
+		if (play.file() == null) {
+			// The chosen state has no files (wood rain on an open surface); retry at another surface next tick.
+			return;
+		}
+
+		double volume = selectionVolume * chainVolume() * play.volumeFactor();
+		if (fallsOff()) {
+			volume *= DistanceVolume.falloff(play.distance());
+		}
+		volume = DistanceVolume.clamp(volume);
+
+		if (!Fade.audible(volume)) {
+			reseed(intervalRange);
+			return;
+		}
+
+		startClip(bank, play, volume);
+	}
+
+	/** The volume a running clip should be at this tick: the whole chain, with the falloff from where it was started. */
+	private double managedTargetVolume(AmbianceContext ctx, double selectionVolume) {
+		double volume = selectionVolume * chainVolume();
+		if (clipPlaced && fallsOff()) {
+			volume *= DistanceVolume.falloff(eyeDistance(ctx, clipX, clipY, clipZ));
+		}
+		return DistanceVolume.clamp(volume);
+	}
+
+	/**
+	 * Starts a clip at the position the roll chose, under a fresh instance id. The mixer gets 0.001 and the clip's own
+	 * gain arrives on the same tick, so a clip with a fade-in opens from silence; the pitch is sampled once here so it
+	 * does not drift over the clip's length.
+	 */
+	private void startClip(SoundBank bank, Play play, double volume) {
+		clipCounter++;
+		clipId = instanceId + "." + clipCounter;
+		clipX = play.x();
+		clipY = play.y();
+		clipZ = play.z();
+		clipPlaced = true;
+		interval.deactivate();
+
+		clip = new ManagedClip(definition.length(), definition.fadeIn(), definition.fadeOut());
+		clip.start();
+
+		bank.playLoop(clipId, play.file(), category(), play.x(), play.y(), play.z(), START_VOLUME, pitch());
+		clipFadeTarget = volume;
+		clipGain = clip.gain(volume);
+		bank.setVolume(clipId, (float) clipGain);
+	}
+
+	/**
+	 * Stops a finished clip and schedules what comes next: a full interval when the sound is still wanted, so two clips
+	 * of the same sound never overlap, or nothing when the region stopped applying, so the next activation pays a fresh
+	 * lead-in.
+	 */
+	private void finishClip(SoundBank bank, boolean wanted) {
+		bank.setVolume(clipId, 0.0f);
+		bank.stop(clipId);
+		clip = null;
+		clipId = null;
+		clipPlaced = false;
+		clipGain = 0.0;
+		clipFadeTarget = 0.0;
+
+		if (wanted) {
+			reseed(definition.interval());
+		} else {
+			interval.deactivate();
+		}
+	}
+
+	/** Drops a running clip without fading: the cut for a pause, a world change or a failed tick. */
+	private void stopClip() {
+		SoundBank current = bank;
+		String id = clipId;
+		clip = null;
+		clipId = null;
+		clipPlaced = false;
+		clipGain = 0.0;
+		clipFadeTarget = 0.0;
+		if (current != null && id != null) {
+			current.stop(id);
 		}
 	}
 
@@ -441,6 +618,8 @@ public final class SoundChannel {
 
 	@Override
 	public String toString() {
-		return "SoundChannel[" + instanceId + (definition != null && definition.loop() ? ", loop" : ", one-shot") + "]";
+		String kind = definition != null && definition.loop() ? ", loop"
+			: definition != null && definition.length() > 0 ? ", clip " + definition.length() : ", one-shot";
+		return "SoundChannel[" + instanceId + kind + "]";
 	}
 }
