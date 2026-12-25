@@ -4,6 +4,10 @@ Better Than Ambiance is a client-side ambience mod for Better than Adventure. It
 cricket and underwater sounds based on what the player is standing in or under. Nothing is rendered
 and nothing is registered with the server, so the whole mod is a set of tick-driven sound layers.
 
+Targets BTA 8.0.1 with HalpLibe 6.2.0, ModMenu 5.0.2 and Java 17 (the build runs on JDK 21). Mod
+entrypoints use HalpLibe's event API (`CommonEvents` / `ClientEvents`); the deprecated
+`ClientStartEntrypoint` and `OptionsInitEntrypoint` interfaces are not used.
+
 ## Layout
 
 ```

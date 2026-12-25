@@ -21,19 +21,7 @@
     "main": [
 			"com.pasithea0.betterthanambiance.BetterThanAmbiance"
     ],
-		"beforeGameStart": [
-			"com.pasithea0.betterthanambiance.BetterThanAmbiance"
-		],
-		"recipesReady": [
-			"com.pasithea0.betterthanambiance.BetterThanAmbiance"
-		],
-		"beforeClientStart": [
-			"com.pasithea0.betterthanambiance.client.BetterThanAmbianceClient"
-		],
-		"afterClientStart": [
-			"com.pasithea0.betterthanambiance.client.BetterThanAmbianceClient"
-		],
-		"initOptions": [
+		"client": [
 			"com.pasithea0.betterthanambiance.client.BetterThanAmbianceClient"
 		]
 	},
@@ -45,7 +33,7 @@
 		"fabricloader": ">=${fabricloader}",
 		"minecraft": "*",
 		"java": ">=${java}",
-		"halplibe": ">=6.0.2"
+		"halplibe": ">=6.2.0"
   },
   "suggests": {
 		"modmenu": ">=${modmenu}"
