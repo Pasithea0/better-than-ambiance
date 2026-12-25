@@ -6,13 +6,13 @@
     "features": [
       {
         "group": "water",
-        "min": 0.006
+        "min": 0.004
       }
     ],
     "bad-features": [
       {
         "group": "water",
-        "min": 0.06
+        "min": 0.02
       }
     ],
     "mute-option": "betterthanambiance.oceanEnabled"

@@ -9,7 +9,7 @@
     "features": [
       {
         "group": "water",
-        "min": 0.004
+        "min": 0.002
       }
     ],
     "mute-option": "betterthanambiance.frogsEnabled"

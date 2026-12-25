@@ -195,7 +195,9 @@ Sound fields:
 | `interval` | Range | ticks between one-shot plays |
 | `chance` | number | probability the one-shot fires when its interval elapses |
 | `loop` | bool | a bed that keeps playing and fades its volume, instead of a one-shot |
-| `transition` | int | ticks spent cross-fading to the next bed file |
+| `length` | int | ticks a non-looping clip runs before the engine fades it out; 0 (default) is a fire-and-forget one-shot |
+| `fade-in` / `fade-out` | int | ticks a `length` clip takes to reach, and leave, its volume |
+| `transition` | int | reserved: ticks spent cross-fading to the next bed file |
 | `distance-falloff` | bool | divide the volume by `1 + distance` (surface and nearby positions) |
 | `offset` | int | `nearby` only: horizontal spread around the player, in blocks |
 | `fade-volume` / `fade-in-volume` / `fade-out-volume` | number | per-tick fade, overrides the engine default |

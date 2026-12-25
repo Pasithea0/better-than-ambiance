@@ -7,7 +7,7 @@
     "features": [
       {
         "group": "water",
-        "min": 0.02
+        "min": 0.01
       }
     ],
     "mute-option": "betterthanambiance.seagullsEnabled"
