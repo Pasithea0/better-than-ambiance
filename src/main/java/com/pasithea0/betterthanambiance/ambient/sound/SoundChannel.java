@@ -49,6 +49,9 @@ public final class SoundChannel {
 
 	private static final float DEFAULT_PITCH = 1.0f;
 
+	/** Mirrors {@code AmbientRuntime}'s debug switch, so clip lifetimes can be watched in the log. */
+	private static final boolean DEBUG = Boolean.getBoolean("betterthanambiance.debug");
+
 	private final String regionName;
 	private final SoundDefinition definition;
 	private final AmbientEngine engine;
@@ -378,6 +381,10 @@ public final class SoundChannel {
 	 * lead-in.
 	 */
 	private void finishClip(SoundBank bank, boolean wanted) {
+		if (DEBUG) {
+			BetterThanAmbiance.LOGGER.info("Ambient clip end {} elapsed={} of {} wanted={}",
+				clipId, clip != null ? clip.elapsed() : -1, definition.length(), wanted);
+		}
 		bank.setVolume(clipId, 0.0f);
 		bank.stop(clipId);
 		clip = null;
