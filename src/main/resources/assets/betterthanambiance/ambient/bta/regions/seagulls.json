@@ -16,16 +16,19 @@
   "sounds": [
     {
       "name": "seagulls",
-      "position": "player",
+      "position": "nearby",
+      "offset": 16,
+      "distance-falloff": false,
       "interval": {
-        "min": 300,
-        "max": 900
+        "min": 400,
+        "max": 1200
       },
-      "volume": 0.5,
+      "volume": 0.4,
       "volume-option": "betterthanambiance.seagullsVolume",
       "files": [
         "betterthanambiance:seagulls"
-      ]
+      ],
+      "chance": 0.6
     }
   ]
 }

@@ -17,17 +17,19 @@
   "sounds": [
     {
       "name": "whales",
-      "position": "player",
+      "position": "nearby",
+      "offset": 24,
+      "distance-falloff": false,
       "interval": {
-        "min": 800,
+        "min": 700,
         "max": 2000
       },
-      "chance": 0.4,
-      "volume": 0.5,
+      "volume": 0.4,
       "volume-option": "betterthanambiance.whalesVolume",
       "files": [
         "betterthanambiance:whales"
-      ]
+      ],
+      "chance": 0.5
     }
   ]
 }

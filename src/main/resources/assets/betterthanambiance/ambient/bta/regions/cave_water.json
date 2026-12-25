@@ -9,7 +9,7 @@
     "features": [
       {
         "group": "water",
-        "min": 0.002
+        "min": 0.004
       }
     ],
     "mute-option": "betterthanambiance.caveEnabled"
@@ -18,12 +18,17 @@
   "sounds": [
     {
       "name": "cave_water",
-      "position": "player",
+      "position": "nearby",
+      "offset": 5,
+      "distance-falloff": false,
+      "length": 300,
+      "fade-in": 40,
+      "fade-out": 60,
       "interval": {
         "min": 200,
         "max": 600
       },
-      "volume": 0.45,
+      "volume": 0.28,
       "volume-option": "betterthanambiance.caveVolume",
       "files": [
         "betterthanambiance:cave_water"

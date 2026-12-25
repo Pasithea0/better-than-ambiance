@@ -24,7 +24,7 @@ class AmbianceOptionsTest {
 	/** Families that get both a toggle and a volume, in the order the options page lists them. */
 	private static final String[] AMBIENCE_FAMILIES = {
 		"birds", "cicadas", "crows", "doves", "frogs", "owls", "seagulls",
-		"whales", "wolves", "cave", "wind", "ocean", "suspense", "special"
+		"whales", "wolves", "cave", "wind", "ocean", "suspense"
 	};
 
 	/** Layers that have a volume as well as a toggle, but are not ambience families. */

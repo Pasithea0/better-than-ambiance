@@ -13,17 +13,19 @@
   "sounds": [
     {
       "name": "wolves",
-      "position": "player",
+      "position": "nearby",
+      "offset": 24,
+      "distance-falloff": false,
       "interval": {
-        "min": 600,
-        "max": 1800
+        "min": 500,
+        "max": 1600
       },
-      "chance": 0.45,
-      "volume": 0.5,
+      "volume": 0.4,
       "volume-option": "betterthanambiance.wolvesVolume",
       "files": [
         "betterthanambiance:wolves"
-      ]
+      ],
+      "chance": 0.5
     }
   ]
 }

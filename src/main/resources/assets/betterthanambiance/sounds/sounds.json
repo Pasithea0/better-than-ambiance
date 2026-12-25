@@ -256,15 +256,6 @@
       }
     ]
   },
-  "cicadas_mushroom": {
-    "subtitle": "subtitles.betterthanambiance.cicadas_mushroom",
-    "sounds": [
-      {
-        "name": "as/animals/cicadas/cicadas-mushroom-fields.ogg",
-        "stream": true
-      }
-    ]
-  },
   "crickets_1": {
     "subtitle": "subtitles.betterthanambiance.crickets_1",
     "sounds": [
@@ -577,15 +568,6 @@
       },
       {
         "name": "as/animals/seagull/seagull-long.ogg",
-        "stream": true
-      }
-    ]
-  },
-  "special_mushroom": {
-    "subtitle": "subtitles.betterthanambiance.special_mushroom",
-    "sounds": [
-      {
-        "name": "as/animals/special/special-mushroom-fields.ogg",
         "stream": true
       }
     ]

@@ -13,17 +13,23 @@
   "sounds": [
     {
       "name": "owls",
-      "position": "player",
+      "position": "nearby",
+      "offset": 18,
+      "distance-falloff": false,
       "interval": {
-        "min": 400,
-        "max": 1200
+        "min": 300,
+        "max": 1100
       },
-      "chance": 0.6,
-      "volume": 0.5,
+      "volume": 0.45,
       "volume-option": "betterthanambiance.owlsVolume",
       "files": [
         "betterthanambiance:owls"
-      ]
+      ],
+      "chance": 0.7,
+      "pitch": {
+        "min": 0.95,
+        "max": 1.05
+      }
     }
   ]
 }

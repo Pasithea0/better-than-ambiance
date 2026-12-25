@@ -82,8 +82,6 @@ public final class AmbianceOptions {
 	public static final OptionFloat OCEAN_VOLUME = new OptionFloat(OptionIds.OCEAN_VOLUME, 0.7f);
 	public static final OptionBoolean SUSPENSE_ENABLED = new OptionBoolean(OptionIds.SUSPENSE_ENABLED, true);
 	public static final OptionFloat SUSPENSE_VOLUME = new OptionFloat(OptionIds.SUSPENSE_VOLUME, 0.5f);
-	public static final OptionBoolean SPECIAL_ENABLED = new OptionBoolean(OptionIds.SPECIAL_ENABLED, true);
-	public static final OptionFloat SPECIAL_VOLUME = new OptionFloat(OptionIds.SPECIAL_VOLUME, 0.6f);
 
 	private static final List<Option<?>> REGISTRATION_ORDER = List.of(
 		METAL_RAIN_VOLUME,
@@ -139,9 +137,7 @@ public final class AmbianceOptions {
 		OCEAN_ENABLED,
 		OCEAN_VOLUME,
 		SUSPENSE_ENABLED,
-		SUSPENSE_VOLUME,
-		SPECIAL_ENABLED,
-		SPECIAL_VOLUME
+		SUSPENSE_VOLUME
 	);
 
 	/**

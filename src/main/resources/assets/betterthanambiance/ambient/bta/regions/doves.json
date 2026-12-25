@@ -13,17 +13,19 @@
   "sounds": [
     {
       "name": "doves",
-      "position": "player",
+      "position": "nearby",
+      "offset": 14,
+      "distance-falloff": false,
       "interval": {
-        "min": 800,
-        "max": 2000
+        "min": 700,
+        "max": 1800
       },
-      "chance": 0.45,
-      "volume": 0.5,
+      "volume": 0.4,
       "volume-option": "betterthanambiance.dovesVolume",
       "files": [
         "betterthanambiance:doves"
-      ]
+      ],
+      "chance": 0.5
     }
   ]
 }

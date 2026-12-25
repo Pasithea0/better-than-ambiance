@@ -1,9 +1,12 @@
 {
-  "name": "wind_light",
+  "name": "wind_altitude",
   "priority": 50,
   "condition": {
-    "air": {
-      "min": 0.35
+    "height": {
+      "min": 70
+    },
+    "underwater": {
+      "max": 0
     },
     "sky": {
       "min": 0.4
@@ -14,12 +17,17 @@
   "sounds": [
     {
       "name": "wind_light",
-      "position": "player",
+      "position": "nearby",
+      "offset": 0,
+      "distance-falloff": false,
+      "length": 500,
+      "fade-in": 60,
+      "fade-out": 90,
       "interval": {
         "min": 200,
         "max": 600
       },
-      "volume": 0.4,
+      "volume": 0.2,
       "volume-option": "betterthanambiance.windVolume",
       "files": [
         "betterthanambiance:wind_light"

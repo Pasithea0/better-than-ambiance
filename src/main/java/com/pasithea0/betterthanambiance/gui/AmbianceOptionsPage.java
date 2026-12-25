@@ -45,10 +45,7 @@ public final class AmbianceOptionsPage {
 				.withComponent(new BooleanOptionComponent(AmbianceOptions.CAVE_ENABLED))
 				.withComponent(new FloatOptionComponent(AmbianceOptions.CAVE_VOLUME))
 				.withComponent(new BooleanOptionComponent(AmbianceOptions.SUSPENSE_ENABLED))
-				.withComponent(new FloatOptionComponent(AmbianceOptions.SUSPENSE_VOLUME)))
-			.withComponent(new OptionsCategory("betterthanambiance.options.special")
-				.withComponent(new BooleanOptionComponent(AmbianceOptions.SPECIAL_ENABLED))
-				.withComponent(new FloatOptionComponent(AmbianceOptions.SPECIAL_VOLUME))));
+				.withComponent(new FloatOptionComponent(AmbianceOptions.SUSPENSE_VOLUME))));
 	}
 
 	/** Rain with its per-material sliders, thunder, and the wind that comes with the weather. */

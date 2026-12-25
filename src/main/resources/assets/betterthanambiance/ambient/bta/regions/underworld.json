@@ -18,13 +18,17 @@
   "sounds": [
     {
       "name": "underworld",
-      "position": "player",
+      "position": "nearby",
+      "offset": 6,
+      "distance-falloff": false,
+      "length": 400,
+      "fade-in": 80,
+      "fade-out": 100,
       "interval": {
-        "min": 600,
-        "max": 1500
+        "min": 400,
+        "max": 1100
       },
-      "chance": 0.5,
-      "volume": 0.45,
+      "volume": 0.25,
       "volume-option": "betterthanambiance.caveVolume",
       "files": [
         "betterthanambiance:underworld"

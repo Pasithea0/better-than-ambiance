@@ -15,12 +15,17 @@
   "sounds": [
     {
       "name": "cicadas_desert",
-      "position": "player",
+      "position": "nearby",
+      "offset": 8,
+      "distance-falloff": false,
+      "length": 300,
+      "fade-in": 40,
+      "fade-out": 60,
       "interval": {
-        "min": 300,
-        "max": 900
+        "min": 200,
+        "max": 600
       },
-      "volume": 0.5,
+      "volume": 0.3,
       "volume-option": "betterthanambiance.cicadasVolume",
       "files": [
         "betterthanambiance:cicadas_desert"

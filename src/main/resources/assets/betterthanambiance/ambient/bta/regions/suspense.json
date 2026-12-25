@@ -14,20 +14,23 @@
   "volume": 1.0,
   "sounds": [
     {
-      "name": "suspense",
-      "position": "player",
+      "name": "suspense_nether",
+      "position": "nearby",
+      "offset": 4,
+      "distance-falloff": false,
+      "length": 500,
+      "fade-in": 100,
+      "fade-out": 120,
       "interval": {
-        "min": 900,
-        "max": 2400
+        "min": 600,
+        "max": 1600
       },
-      "chance": 0.35,
-      "volume": 0.35,
+      "volume": 0.28,
       "volume-option": "betterthanambiance.suspenseVolume",
       "files": [
-        "betterthanambiance:suspense_nether",
-        "betterthanambiance:suspense_end",
-        "betterthanambiance:suspense_pale"
-      ]
+        "betterthanambiance:suspense_nether"
+      ],
+      "chance": 0.5
     }
   ]
 }

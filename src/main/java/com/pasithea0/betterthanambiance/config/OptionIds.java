@@ -75,6 +75,4 @@ public final class OptionIds {
 	public static final String OCEAN_VOLUME = "betterthanambiance.oceanVolume";
 	public static final String SUSPENSE_ENABLED = "betterthanambiance.suspenseEnabled";
 	public static final String SUSPENSE_VOLUME = "betterthanambiance.suspenseVolume";
-	public static final String SPECIAL_ENABLED = "betterthanambiance.specialEnabled";
-	public static final String SPECIAL_VOLUME = "betterthanambiance.specialVolume";
 }
