@@ -39,6 +39,13 @@ public final class AmbientRuntime {
 	/** Ticks between two debug dumps, so five seconds of play at twenty ticks per second. */
 	private static final int DEBUG_INTERVAL = 100;
 
+	/**
+	 * Sound ticks a region may keep its last selection after its condition stops matching. Scans are noisy (the air
+	 * pocket and the water in reach drift by a few percent between two samples), and without this hold a region that
+	 * sits on a threshold blinks off every other scan and fades every clip out after a second or two.
+	 */
+	private static final int SELECTION_GRACE_TICKS = 10;
+
 	/** How many of the strongest block features the debug dump shows. */
 	private static final int DEBUG_FEATURES = 3;
 
@@ -147,6 +154,14 @@ public final class AmbientRuntime {
 		for (int index = 0; index < regions.size(); index++) {
 			ActiveRegion runtime = regions.get(index);
 			Selection selection = evaluate(runtime, env);
+
+			if (selection != null) {
+				runtime.hold = selection;
+				runtime.holdSince = soundTicks;
+			} else if (runtime.hold != null && soundTicks - runtime.holdSince < SELECTION_GRACE_TICKS) {
+				selection = runtime.hold;
+			}
+
 			selections[index] = selection;
 			if (active != null && selection != null) {
 				if (active.length() > 0) {
@@ -170,6 +185,10 @@ public final class AmbientRuntime {
 		lastWorld = null;
 		lastEnvironment = null;
 		selections = new Selection[0];
+		for (ActiveRegion runtime : regions) {
+			runtime.hold = null;
+			runtime.holdSince = 0;
+		}
 		soundTicks = 0;
 		soundCounter = 0;
 		ticks = 0;
@@ -341,6 +360,9 @@ public final class AmbientRuntime {
 		private final String name;
 		private final List<SoundChannel> channels;
 		private boolean warned;
+		/** Last selection that matched, kept for {@link #SELECTION_GRACE_TICKS} so a noisy scan cannot blink. */
+		private Selection hold;
+		private long holdSince;
 
 		private ActiveRegion(Region region, List<SoundChannel> channels) {
 			this.region = region;

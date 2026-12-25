@@ -9,7 +9,7 @@
       "max": 0
     },
     "sky": {
-      "min": 0.4
+      "min": 0.3
     },
     "mute-option": "betterthanambiance.windEnabled"
   },

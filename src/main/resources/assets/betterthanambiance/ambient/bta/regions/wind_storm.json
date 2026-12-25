@@ -5,9 +5,6 @@
     "weather": [
       "storm"
     ],
-    "air": {
-      "min": 0.3
-    },
     "underwater": {
       "max": 0
     },

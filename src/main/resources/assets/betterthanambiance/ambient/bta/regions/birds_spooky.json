@@ -3,9 +3,6 @@
   "priority": 51,
   "condition": {
     "day": false,
-    "air": {
-      "min": 0.3
-    },
     "sky": {
       "min": 0.15
     },

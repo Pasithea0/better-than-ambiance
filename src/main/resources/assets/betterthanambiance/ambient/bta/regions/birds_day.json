@@ -7,11 +7,8 @@
       "clear"
     ],
     "biome-type": "surface",
-    "air": {
-      "min": 0.25
-    },
     "sky": {
-      "min": 0.35
+      "min": 0.2
     },
     "mute-option": "betterthanambiance.birdsEnabled"
   },
