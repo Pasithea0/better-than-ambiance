@@ -31,6 +31,8 @@ public final class AmbianceOptionsPage {
 		}
 
 		page = OptionsPages.register(new OptionsPage("betterthanambiance.options.title", Items.RECORD_WAIT.getDefaultStack())
+			.withComponent(new OptionsCategory("betterthanambiance.options.preset")
+				.withComponent(new PresetComponent(AmbianceOptions.PRESET)))
 			.withComponent(
 				new OptionsCategory("betterthanambiance.options.category")
 					.withComponent(new BooleanOptionComponent(AmbianceOptions.USE_WEATHER_SOUNDS)))

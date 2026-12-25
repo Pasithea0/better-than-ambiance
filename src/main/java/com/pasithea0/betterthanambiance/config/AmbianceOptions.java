@@ -1,12 +1,16 @@
 package com.pasithea0.betterthanambiance.config;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.option.GameSettings;
 import net.minecraft.client.option.Option;
 import net.minecraft.client.option.OptionBoolean;
+import net.minecraft.client.option.OptionEnum;
 import net.minecraft.client.option.OptionFloat;
+import net.minecraft.core.lang.I18n;
 import net.minecraft.core.sound.SoundCategory;
 
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -15,6 +19,10 @@ import java.util.Map;
  * string at runtime.
  */
 public final class AmbianceOptions {
+	// The preset selector. Its display string is computed from the live values, so it reads Custom the moment any
+	// other setting stops matching the stored preset.
+	public static final OptionEnum<AmbiencePreset> PRESET = preset();
+
 	// Rain by material. Declaration order is also registration order.
 	public static final OptionFloat METAL_RAIN_VOLUME = new OptionFloat(OptionIds.METAL_RAIN_VOLUME, 1.0f);
 	public static final OptionFloat METAL_MUFFLED_VOLUME = new OptionFloat(OptionIds.METAL_MUFFLED_VOLUME, 1.0f);
@@ -84,6 +92,7 @@ public final class AmbianceOptions {
 	public static final OptionFloat SUSPENSE_VOLUME = new OptionFloat(OptionIds.SUSPENSE_VOLUME, 0.5f);
 
 	private static final List<Option<?>> REGISTRATION_ORDER = List.of(
+		PRESET,
 		METAL_RAIN_VOLUME,
 		METAL_MUFFLED_VOLUME,
 		GLASS_RAIN_VOLUME,
@@ -192,6 +201,43 @@ public final class AmbianceOptions {
 	/** True when the player wants ambience in the world sounds category instead of its default one. */
 	public static boolean worldSoundCategory() {
 		return USE_WEATHER_SOUNDS.value;
+	}
+
+	/** The preset selector, with a label computed from the live values so it can read Custom. */
+	private static OptionEnum<AmbiencePreset> preset() {
+		OptionEnum<AmbiencePreset> option = new OptionEnum<>(OptionIds.PRESET, AmbiencePreset.class,
+			AmbiencePreset.REALISTIC);
+		option.withDisplayStringProvider(AmbianceOptions::presetLabel);
+		return option;
+	}
+
+	private static String presetLabel(Minecraft client, I18n i18n, Option<AmbiencePreset> option) {
+		return i18n.translateKey(AmbiencePreset.displayKey(AmbiencePreset.active()));
+	}
+
+	/** Every option's declared default value, by id; the base each preset table starts from. */
+	public static Map<String, Object> defaults() {
+		Map<String, Object> values = new LinkedHashMap<>();
+		for (Option<?> option : REGISTRATION_ORDER) {
+			values.put(option.id, option.getDefaultValue());
+		}
+		return values;
+	}
+
+	/** The live value of the option with this id, or null when no such option exists. */
+	public static Object value(String id) {
+		Option<?> option = id != null ? ById.OPTIONS.get(id) : null;
+		return option != null ? option.value : null;
+	}
+
+	/** Sets a float or boolean option by id; unknown ids and types are ignored. */
+	public static void set(String id, Object value) {
+		Option<?> option = id != null ? ById.OPTIONS.get(id) : null;
+		if (option instanceof OptionFloat floating && value instanceof Number number) {
+			floating.value = number.floatValue();
+		} else if (option instanceof OptionBoolean toggle && value instanceof Boolean flag) {
+			toggle.value = flag;
+		}
 	}
 
 	public static SoundCategory category(SoundCategory fallback) {
