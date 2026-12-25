@@ -22,11 +22,7 @@
       },
       "chance": 0.6,
       "files": [
-        "betterthanambiance:thunder_close_1",
-        "betterthanambiance:thunder_close_2",
-        "betterthanambiance:thunder_close_3",
-        "betterthanambiance:thunder_close_4",
-        "betterthanambiance:thunder_close_5"
+        "betterthanambiance:thunder_close"
       ],
       "volume": 0.9,
       "pitch": {
@@ -46,9 +42,7 @@
       },
       "chance": 0.4,
       "files": [
-        "betterthanambiance:thunder_distant_1",
-        "betterthanambiance:thunder_distant_2",
-        "betterthanambiance:thunder_distant_3"
+        "betterthanambiance:thunder_distant"
       ],
       "volume": 0.8,
       "pitch": {
