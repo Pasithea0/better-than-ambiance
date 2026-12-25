@@ -1,0 +1,6 @@
+{
+  "blocks": [
+    "FLUID_WATER_FLOWING",
+    "FLUID_WATER_STILL"
+  ]
+}

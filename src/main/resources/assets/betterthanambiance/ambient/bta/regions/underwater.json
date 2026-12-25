@@ -1,0 +1,85 @@
+{
+  "name": "underwater",
+  "priority": 40,
+  "condition": {
+    "underwater": {
+      "min": 5,
+      "fade": 15
+    }
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "underwater_ambience",
+      "position": "player",
+      "loop": true,
+      "files": [
+        "betterthanambiance:underwater_ambience"
+      ],
+      "volume": 0.65,
+      "volume-option": "betterthanambiance.underwaterVolume",
+      "mute-option": "betterthanambiance.underwaterEnabled"
+    },
+    {
+      "name": "underwater_bubbles",
+      "position": "player",
+      "interval": {
+        "min": 80,
+        "max": 140
+      },
+      "chance": 0.7,
+      "files": [
+        "betterthanambiance:bubbles_1",
+        "betterthanambiance:bubbles_2",
+        "betterthanambiance:bubbles_3",
+        "betterthanambiance:bubbles_4",
+        "betterthanambiance:bubbles_5",
+        "betterthanambiance:bubbles_6",
+        "betterthanambiance:underwater_animal_1"
+      ],
+      "volume": 0.9,
+      "volume-option": "betterthanambiance.underwaterVolume",
+      "mute-option": "betterthanambiance.underwaterEnabled"
+    },
+    {
+      "name": "underwater_rare",
+      "position": "player",
+      "interval": {
+        "min": 160,
+        "max": 260
+      },
+      "chance": 0.09,
+      "files": [
+        "betterthanambiance:underwater_bass_whale_1",
+        "betterthanambiance:underwater_bass_whale_2",
+        "betterthanambiance:underwater_crackles_1",
+        "betterthanambiance:underwater_crackles_2",
+        "betterthanambiance:underwater_driplets_1",
+        "betterthanambiance:underwater_driplets_2",
+        "betterthanambiance:underwater_earth_crack",
+        "betterthanambiance:underwater_animal_2"
+      ],
+      "volume": 0.6,
+      "volume-option": "betterthanambiance.underwaterVolume",
+      "mute-option": "betterthanambiance.underwaterEnabled"
+    },
+    {
+      "name": "underwater_ultra_rare",
+      "position": "player",
+      "interval": {
+        "min": 320,
+        "max": 520
+      },
+      "chance": 0.01,
+      "files": [
+        "betterthanambiance:underwater_dark_1",
+        "betterthanambiance:underwater_dark_2",
+        "betterthanambiance:underwater_dark_3",
+        "betterthanambiance:underwater_dark_4"
+      ],
+      "volume": 0.8,
+      "volume-option": "betterthanambiance.underwaterVolume",
+      "mute-option": "betterthanambiance.underwaterEnabled"
+    }
+  ]
+}

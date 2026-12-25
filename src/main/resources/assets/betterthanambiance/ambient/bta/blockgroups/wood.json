@@ -1,0 +1,16 @@
+{
+  "blocks": [
+    "PLANKS_OAK",
+    "PLANKS_OAK_PAINTED",
+    "SLAB_PLANKS_OAK",
+    "STAIRS_PLANKS_OAK",
+    "LOG_OAK",
+    "LOG_PINE",
+    "LOG_BIRCH",
+    "LOG_CHERRY",
+    "LOG_EUCALYPTUS",
+    "LOG_OAK_MOSSY",
+    "LOG_THORN",
+    "LOG_PALM"
+  ]
+}

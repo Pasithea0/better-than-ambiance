@@ -1,0 +1,10 @@
+{
+  "blocks": [
+    "WOOL",
+    "LAMP_IDLE",
+    "LAMP_ACTIVE",
+    "LAMP_INVERTED_IDLE",
+    "LAMP_INVERTED_ACTIVE",
+    "PAPER_WALL"
+  ]
+}

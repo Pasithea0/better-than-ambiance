@@ -1,0 +1,239 @@
+{
+  "name": "rain",
+  "priority": 10,
+  "condition": {
+    "weather": [
+      "rain",
+      "storm"
+    ],
+    "weather-intensity": {
+      "min": 0.1
+    }
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "rain_metal",
+      "blocks": "metal",
+      "position": "surface",
+      "interval": {
+        "min": 25,
+        "max": 40
+      },
+      "volume": 0.6,
+      "pitch": {
+        "min": 0.8,
+        "max": 1.2
+      },
+      "volume-option": "betterthanambiance.metalRainVolume",
+      "distance-falloff": true,
+      "files": [
+        "betterthanambiance:rain_sounds_metal"
+      ],
+      "muffled": {
+        "files": [
+          "betterthanambiance:rain_sounds_metal_muffled"
+        ],
+        "volume-option": "betterthanambiance.metalMuffledVolume"
+      }
+    },
+    {
+      "name": "rain_glass",
+      "blocks": "glass",
+      "position": "surface",
+      "interval": {
+        "min": 25,
+        "max": 40
+      },
+      "volume": 0.6,
+      "pitch": {
+        "min": 0.8,
+        "max": 1.2
+      },
+      "volume-option": "betterthanambiance.glassRainVolume",
+      "distance-falloff": true,
+      "files": [
+        "betterthanambiance:rain_sounds_glass"
+      ],
+      "muffled": {
+        "files": [
+          "betterthanambiance:rain_sounds_glass_muffled"
+        ],
+        "volume-option": "betterthanambiance.glassMuffledVolume"
+      }
+    },
+    {
+      "name": "rain_fabric",
+      "blocks": "fabric",
+      "position": "surface",
+      "interval": {
+        "min": 25,
+        "max": 40
+      },
+      "volume": 0.6,
+      "pitch": {
+        "min": 0.8,
+        "max": 1.2
+      },
+      "volume-option": "betterthanambiance.fabricRainVolume",
+      "distance-falloff": true,
+      "files": [
+        "betterthanambiance:rain_sounds_fabric"
+      ],
+      "muffled": {
+        "files": [
+          "betterthanambiance:rain_sounds_fabric_muffled"
+        ],
+        "volume-option": "betterthanambiance.fabricMuffledVolume"
+      }
+    },
+    {
+      "name": "rain_foliage",
+      "blocks": "foliage",
+      "position": "surface",
+      "interval": {
+        "min": 25,
+        "max": 40
+      },
+      "volume": 0.6,
+      "pitch": {
+        "min": 0.8,
+        "max": 1.2
+      },
+      "volume-option": "betterthanambiance.foliageRainVolume",
+      "distance-falloff": true,
+      "files": [
+        "betterthanambiance:rain_sounds_foliage"
+      ],
+      "muffled": {
+        "files": [
+          "betterthanambiance:rain_sounds_foliage"
+        ],
+        "volume-option": "betterthanambiance.foliageMuffledVolume"
+      }
+    },
+    {
+      "name": "rain_water",
+      "blocks": "water",
+      "position": "surface",
+      "interval": {
+        "min": 25,
+        "max": 40
+      },
+      "volume": 0.6,
+      "pitch": {
+        "min": 0.8,
+        "max": 1.2
+      },
+      "volume-option": "betterthanambiance.waterRainVolume",
+      "distance-falloff": true,
+      "files": [
+        "betterthanambiance:rain_sounds_water"
+      ],
+      "muffled": {
+        "files": [
+          "betterthanambiance:rain_sounds_water"
+        ],
+        "volume-option": "betterthanambiance.waterMuffledVolume"
+      }
+    },
+    {
+      "name": "rain_lava",
+      "blocks": "lava",
+      "position": "surface",
+      "interval": {
+        "min": 25,
+        "max": 40
+      },
+      "volume": 0.6,
+      "pitch": {
+        "min": 0.8,
+        "max": 1.2
+      },
+      "volume-option": "betterthanambiance.lavaRainVolume",
+      "distance-falloff": true,
+      "files": [
+        "betterthanambiance:rain_sounds_lava"
+      ],
+      "muffled": {
+        "files": [
+          "betterthanambiance:rain_sounds_lava"
+        ],
+        "volume-option": "betterthanambiance.lavaMuffledVolume"
+      }
+    },
+    {
+      "name": "rain_noteblock",
+      "blocks": "noteblock",
+      "position": "surface",
+      "interval": {
+        "min": 25,
+        "max": 40
+      },
+      "volume": 0.6,
+      "pitch": {
+        "min": 0.8,
+        "max": 1.2
+      },
+      "volume-option": "betterthanambiance.noteblockRainVolume",
+      "distance-falloff": true,
+      "files": [
+        "betterthanambiance:rain_sounds_noteblock"
+      ],
+      "muffled": {
+        "files": [
+          "betterthanambiance:rain_sounds_noteblock"
+        ],
+        "volume-option": "betterthanambiance.noteblockMuffledVolume"
+      }
+    },
+    {
+      "name": "rain_stone",
+      "blocks": "stone",
+      "position": "surface",
+      "interval": {
+        "min": 25,
+        "max": 40
+      },
+      "volume": 0.6,
+      "pitch": {
+        "min": 0.8,
+        "max": 1.2
+      },
+      "volume-option": "betterthanambiance.stoneRainVolume",
+      "distance-falloff": true,
+      "files": [
+        "betterthanambiance:rain_sounds_stone"
+      ],
+      "muffled": {
+        "files": [
+          "betterthanambiance:rain_sounds_stone_muffled"
+        ],
+        "volume-option": "betterthanambiance.stoneMuffledVolume"
+      }
+    },
+    {
+      "name": "rain_wood",
+      "blocks": "wood",
+      "position": "surface",
+      "interval": {
+        "min": 25,
+        "max": 40
+      },
+      "volume": 0.6,
+      "pitch": {
+        "min": 0.8,
+        "max": 1.2
+      },
+      "volume-option": "betterthanambiance.woodRainVolume",
+      "distance-falloff": true,
+      "files": [],
+      "muffled": {
+        "files": [
+          "betterthanambiance:rain_sounds_wood_muffled"
+        ],
+        "volume-option": "betterthanambiance.woodMuffledVolume"
+      }
+    }
+  ]
+}
