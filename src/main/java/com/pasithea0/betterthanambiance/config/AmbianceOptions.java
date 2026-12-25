@@ -39,15 +39,51 @@ public final class AmbianceOptions {
 
 	public static final OptionBoolean USE_WEATHER_SOUNDS = new OptionBoolean(OptionIds.USE_WEATHER_SOUNDS, false);
 
+	// Rain itself, independent of the material it lands on
+	public static final OptionBoolean RAIN_ENABLED = new OptionBoolean(OptionIds.RAIN_ENABLED, true);
+
 	// Thunder
+	public static final OptionBoolean THUNDER_ENABLED = new OptionBoolean(OptionIds.THUNDER_ENABLED, true);
 	public static final OptionFloat THUNDER_VOLUME = new OptionFloat(OptionIds.THUNDER_VOLUME, 0.5f);
 
 	// Crickets / night ambience
+	public static final OptionBoolean CRICKETS_ENABLED = new OptionBoolean(OptionIds.CRICKETS_ENABLED, true);
 	public static final OptionFloat CRICKETS_VOLUME = new OptionFloat(OptionIds.CRICKETS_VOLUME, 1.0f);
 
 	// Underwater ambience
 	public static final OptionBoolean UNDERWATER_ENABLED = new OptionBoolean(OptionIds.UNDERWATER_ENABLED, true);
 	public static final OptionFloat UNDERWATER_VOLUME = new OptionFloat(OptionIds.UNDERWATER_VOLUME, 0.5f);
+
+	// Ambience families. Each family has a toggle and a volume, and the region data mutes a family through the
+	// toggle while scaling it through the volume.
+	public static final OptionBoolean BIRDS_ENABLED = new OptionBoolean(OptionIds.BIRDS_ENABLED, true);
+	public static final OptionFloat BIRDS_VOLUME = new OptionFloat(OptionIds.BIRDS_VOLUME, 0.7f);
+	public static final OptionBoolean CICADAS_ENABLED = new OptionBoolean(OptionIds.CICADAS_ENABLED, true);
+	public static final OptionFloat CICADAS_VOLUME = new OptionFloat(OptionIds.CICADAS_VOLUME, 0.6f);
+	public static final OptionBoolean CROWS_ENABLED = new OptionBoolean(OptionIds.CROWS_ENABLED, true);
+	public static final OptionFloat CROWS_VOLUME = new OptionFloat(OptionIds.CROWS_VOLUME, 0.6f);
+	public static final OptionBoolean DOVES_ENABLED = new OptionBoolean(OptionIds.DOVES_ENABLED, true);
+	public static final OptionFloat DOVES_VOLUME = new OptionFloat(OptionIds.DOVES_VOLUME, 0.6f);
+	public static final OptionBoolean FROGS_ENABLED = new OptionBoolean(OptionIds.FROGS_ENABLED, true);
+	public static final OptionFloat FROGS_VOLUME = new OptionFloat(OptionIds.FROGS_VOLUME, 0.6f);
+	public static final OptionBoolean OWLS_ENABLED = new OptionBoolean(OptionIds.OWLS_ENABLED, true);
+	public static final OptionFloat OWLS_VOLUME = new OptionFloat(OptionIds.OWLS_VOLUME, 0.6f);
+	public static final OptionBoolean SEAGULLS_ENABLED = new OptionBoolean(OptionIds.SEAGULLS_ENABLED, true);
+	public static final OptionFloat SEAGULLS_VOLUME = new OptionFloat(OptionIds.SEAGULLS_VOLUME, 0.6f);
+	public static final OptionBoolean WHALES_ENABLED = new OptionBoolean(OptionIds.WHALES_ENABLED, true);
+	public static final OptionFloat WHALES_VOLUME = new OptionFloat(OptionIds.WHALES_VOLUME, 0.5f);
+	public static final OptionBoolean WOLVES_ENABLED = new OptionBoolean(OptionIds.WOLVES_ENABLED, true);
+	public static final OptionFloat WOLVES_VOLUME = new OptionFloat(OptionIds.WOLVES_VOLUME, 0.6f);
+	public static final OptionBoolean CAVE_ENABLED = new OptionBoolean(OptionIds.CAVE_ENABLED, true);
+	public static final OptionFloat CAVE_VOLUME = new OptionFloat(OptionIds.CAVE_VOLUME, 0.7f);
+	public static final OptionBoolean WIND_ENABLED = new OptionBoolean(OptionIds.WIND_ENABLED, true);
+	public static final OptionFloat WIND_VOLUME = new OptionFloat(OptionIds.WIND_VOLUME, 0.6f);
+	public static final OptionBoolean OCEAN_ENABLED = new OptionBoolean(OptionIds.OCEAN_ENABLED, true);
+	public static final OptionFloat OCEAN_VOLUME = new OptionFloat(OptionIds.OCEAN_VOLUME, 0.7f);
+	public static final OptionBoolean SUSPENSE_ENABLED = new OptionBoolean(OptionIds.SUSPENSE_ENABLED, true);
+	public static final OptionFloat SUSPENSE_VOLUME = new OptionFloat(OptionIds.SUSPENSE_VOLUME, 0.5f);
+	public static final OptionBoolean SPECIAL_ENABLED = new OptionBoolean(OptionIds.SPECIAL_ENABLED, true);
+	public static final OptionFloat SPECIAL_VOLUME = new OptionFloat(OptionIds.SPECIAL_VOLUME, 0.6f);
 
 	private static final List<Option<?>> REGISTRATION_ORDER = List.of(
 		METAL_RAIN_VOLUME,
@@ -71,10 +107,41 @@ public final class AmbianceOptions {
 		PLASTIC_RAIN_VOLUME,
 		PLASTIC_MUFFLED_VOLUME,
 		USE_WEATHER_SOUNDS,
+		RAIN_ENABLED,
+		THUNDER_ENABLED,
 		THUNDER_VOLUME,
+		CRICKETS_ENABLED,
 		CRICKETS_VOLUME,
 		UNDERWATER_ENABLED,
-		UNDERWATER_VOLUME
+		UNDERWATER_VOLUME,
+		BIRDS_ENABLED,
+		BIRDS_VOLUME,
+		CICADAS_ENABLED,
+		CICADAS_VOLUME,
+		CROWS_ENABLED,
+		CROWS_VOLUME,
+		DOVES_ENABLED,
+		DOVES_VOLUME,
+		FROGS_ENABLED,
+		FROGS_VOLUME,
+		OWLS_ENABLED,
+		OWLS_VOLUME,
+		SEAGULLS_ENABLED,
+		SEAGULLS_VOLUME,
+		WHALES_ENABLED,
+		WHALES_VOLUME,
+		WOLVES_ENABLED,
+		WOLVES_VOLUME,
+		CAVE_ENABLED,
+		CAVE_VOLUME,
+		WIND_ENABLED,
+		WIND_VOLUME,
+		OCEAN_ENABLED,
+		OCEAN_VOLUME,
+		SUSPENSE_ENABLED,
+		SUSPENSE_VOLUME,
+		SPECIAL_ENABLED,
+		SPECIAL_VOLUME
 	);
 
 	/**
