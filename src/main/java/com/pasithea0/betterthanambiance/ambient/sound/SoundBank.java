@@ -2,7 +2,6 @@ package com.pasithea0.betterthanambiance.ambient.sound;
 
 import com.pasithea0.betterthanambiance.BetterThanAmbiance;
 import com.pasithea0.betterthanambiance.sound.SoundSystemAccess;
-import com.pasithea0.betterthanambiance.sound.VorbisCheck;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.sound.SoundEngine;
 import net.minecraft.core.sound.SoundCategory;
@@ -19,8 +18,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * a null check of its own, and no exception ever reaches the caller.</p>
  *
  * <p>Loops are played under an instance id ({@code betterthanambiance:<region>.<sound>}) so they can be faded and
- * stopped afterwards through {@link SoundSystemAccess}. A loop is only started when that reflective access works and the
- * asset is decodable Ogg Vorbis: a loop that cannot be faded or stopped would be stuck at its start volume forever.</p>
+ * stopped afterwards through {@link SoundSystemAccess}. A loop is only started when that reflective access works; an
+ * id is always stoppable, so nothing else has to be true first.</p>
  */
 public final class SoundBank {
 	/** Prefix of every instance id the engine creates. */
@@ -88,9 +87,9 @@ public final class SoundBank {
 				// A loop we cannot address afterwards could neither be faded nor stopped, so it is not started at all.
 				return;
 			}
-			if (!VorbisCheck.isVorbisSoundEvent(soundId)) {
-				return;
-			}
+			// No Ogg sniffing here: a sound event can map to many files (the imported library shares events across
+			// dozens of clips), so there is no single path to check. An instance id is always stoppable, and a clip
+			// that fails to decode simply never reports as playing.
 			if (DEBUG) {
 				BetterThanAmbiance.LOGGER.info("Ambient loop start {} ({}) volume={}", soundId, instanceId, startVolume);
 			}
