@@ -4,7 +4,6 @@ import com.pasithea0.betterthanambiance.config.AmbianceOptions;
 import com.pasithea0.betterthanambiance.core.AmbianceContext;
 import com.pasithea0.betterthanambiance.core.AmbianceLayer;
 import com.pasithea0.betterthanambiance.core.AmbianceRandom;
-import com.pasithea0.betterthanambiance.sound.AmbianceSounds;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.option.OptionFloat;
 import net.minecraft.client.sound.SoundEngine;
@@ -17,105 +16,53 @@ import net.minecraft.core.world.weather.IPrecipitation;
 import net.minecraft.core.world.weather.Weather;
 import net.minecraft.core.world.weather.Weathers;
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.EnumMap;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Random;
 
 /**
  * Plays a rain sound on the blocks the player can hear around them.
+ *
+ * <p>Every {@link #TICK_INTERVAL} ticks the surfaces around the player are scanned once; each material found that is not
+ * cooling down gets one of its surfaces picked at random and, if the sound is audible, played. The player's own cover
+ * decides whether the shielded variant of that material is used.</p>
  */
 public final class RainLayer implements AmbianceLayer {
 	private static final Random RANDOM = AmbianceRandom.RANDOM;
 
-	private static final int SEARCH_RADIUS = 6;
 	private static final float MIN_WEATHER_INTENSITY = 0.1f;
 	private static final float GLOBAL_GAIN = 2.0f;
+	private static final float MIN_AUDIBLE_VOLUME = 0.01f;
 
 	private static final int SOUND_COOLDOWN_MIN = 25;
 	private static final int SOUND_COOLDOWN_MAX = 40;
 	private static final int TICK_INTERVAL = 3;
 
-	private final Map<String, SoundData> activeSoundTypes = new HashMap<>();
+	private static final RainMaterial[] MATERIALS = RainMaterial.values();
+
+	/** Ticks left before a material may sound again; only materials with a running cooldown are in here. */
+	private final Map<RainMaterial, Integer> cooldowns = new EnumMap<>(RainMaterial.class);
+	/** Materials shielding the player right now, refilled on every scan so the loop never allocates. */
+	private final EnumSet<RainMaterial> coverMaterials = EnumSet.noneOf(RainMaterial.class);
 
 	private int tickCounter = 0;
 	private boolean lastRainState = false;
 
-	private Minecraft mc;
-	private World world;
-	private Player player;
-
-	private static class SoundData {
-		final int cooldown;
-		final long playTime;
-
-		SoundData(int cooldown) {
-			this.cooldown = cooldown;
-			this.playTime = System.currentTimeMillis();
-		}
-	}
-
-	private static class BlockPosition {
-		final int x, y, z;
-
-		BlockPosition(int x, int y, int z) {
-			this.x = x;
-			this.y = y;
-			this.z = z;
-		}
-
-		@Override
-		public boolean equals(Object obj) {
-			if (this == obj) return true;
-			if (!(obj instanceof BlockPosition)) return false;
-			BlockPosition pos = (BlockPosition) obj;
-			return x == pos.x && y == pos.y && z == pos.z;
-		}
-
-		@Override
-		public int hashCode() {
-			return Objects.hash(x, y, z);
-		}
-	}
-
-	private static class SoundCandidate {
-		final String soundName;
-		final BlockPosition position;
-
-		SoundCandidate(String soundName, BlockPosition position) {
-			this.soundName = soundName;
-			this.position = position;
-		}
-	}
-
 	@Override
 	public void tick(AmbianceContext ctx) {
-		this.mc = ctx.mc();
-		this.world = ctx.world();
-		this.player = ctx.player();
-		tickInternal();
-	}
+		Minecraft mc = ctx.mc();
+		World world = ctx.world();
+		Player player = ctx.player();
 
-	@Override
-	public void reset() {
-		cleanup();
-	}
+		tickCooldowns();
 
-	private void tickInternal() {
-		tickCounter++;
-
-		if (tickCounter % TICK_INTERVAL != 0) {
+		if (++tickCounter % TICK_INTERVAL != 0) {
 			return;
 		}
 
-		updateActiveSounds();
-
-		boolean currentlyRaining = isRaining();
-		float currentIntensity = currentlyRaining ? world.getWeatherManager().getWeatherIntensity() : 0.0f;
-
-		if (!currentlyRaining) {
+		if (!isRaining(world)) {
 			if (lastRainState) {
 				cleanup();
 				lastRainState = false;
@@ -123,130 +70,183 @@ public final class RainLayer implements AmbianceLayer {
 			return;
 		}
 
-		int playerX = (int) Math.floor(player.x);
-		int playerY = (int) Math.floor(player.y);
-		int playerZ = (int) Math.floor(player.z);
+		lastRainState = true;
 
-		if (activeSoundTypes.isEmpty()) {
-			playNextRainSound(playerX, playerY, playerZ, currentIntensity);
-		}
-
-		lastRainState = currentlyRaining;
-	}
-
-	private void playNextRainSound(int playerX, int playerY, int playerZ, float intensity) {
-		List<Integer> coveringBlocks = getCoveringBlocks(playerX, playerY, playerZ);
-		List<SoundCandidate> soundCandidates = findRainSounds(playerX, playerY, playerZ, coveringBlocks);
-		if (soundCandidates.isEmpty()) {
+		if (cooldowns.size() >= MATERIALS.length) {
 			return;
 		}
 
-		Map<String, List<SoundCandidate>> candidatesByType = new HashMap<>();
-		for (SoundCandidate candidate : soundCandidates) {
-			String materialType = getMaterialType(candidate.soundName);
-			if (materialType != null) {
-				candidatesByType.computeIfAbsent(materialType, k -> new ArrayList<>()).add(candidate);
+		float intensity = world.getWeatherManager().getWeatherIntensity();
+		int playerX = ctx.blockX();
+		int playerY = ctx.blockY();
+		int playerZ = ctx.blockZ();
+
+		collectCoverMaterials(world, playerX, playerY, playerZ);
+		List<RainSurfaceScanner.Surface> surfaces = RainSurfaceScanner.scan(world, playerX, playerY, playerZ);
+
+		if (surfaces.isEmpty()) {
+			return;
+		}
+
+		SoundCategory category = AmbianceOptions.category(SoundCategory.WEATHER_SOUNDS);
+
+		for (RainMaterial material : MATERIALS) {
+			if (cooldowns.containsKey(material)) {
+				continue;
+			}
+
+			RainSurfaceScanner.Surface surface = pickSurface(surfaces, material);
+			if (surface != null) {
+				playSurfaceSound(mc, world, player, category, material, surface, intensity);
+			}
+		}
+	}
+
+	@Override
+	public void reset() {
+		cleanup();
+		coverMaterials.clear();
+		lastRainState = false;
+	}
+
+	/** One uniform pick among the surfaces of this material, or null when the scan found none. */
+	private static RainSurfaceScanner.Surface pickSurface(List<RainSurfaceScanner.Surface> surfaces,
+		RainMaterial material) {
+		int count = 0;
+		for (RainSurfaceScanner.Surface surface : surfaces) {
+			if (surface.material() == material) {
+				count++;
 			}
 		}
 
-		for (List<SoundCandidate> candidates : candidatesByType.values()) {
-			if (!candidates.isEmpty()) {
-				SoundCandidate candidate = candidates.get(RANDOM.nextInt(candidates.size()));
-				if (shouldPlaySound(candidate.soundName, candidate.position)) {
-					boolean isUnderCover = !coveringBlocks.isEmpty();
-					playRainSound(candidate, intensity, isUnderCover);
-				}
+		if (count == 0) {
+			return null;
+		}
+
+		int wanted = RANDOM.nextInt(count);
+		for (RainSurfaceScanner.Surface surface : surfaces) {
+			if (surface.material() == material && wanted-- == 0) {
+				return surface;
 			}
 		}
+
+		return null;
 	}
 
-	private void updateActiveSounds() {
-		long currentTime = System.currentTimeMillis();
-		activeSoundTypes.entrySet().removeIf(entry -> {
-			SoundData sound = entry.getValue();
-			return currentTime - sound.playTime > sound.cooldown * 50;
-		});
-	}
+	private void playSurfaceSound(Minecraft mc, World world, Player player, SoundCategory category,
+		RainMaterial material, RainSurfaceScanner.Surface surface, float intensity) {
+		boolean covered = coverMaterials.contains(material.family());
+		String sound = material.soundFor(covered);
 
-	private boolean shouldPlaySound(String soundName, BlockPosition position) {
-		if (soundName == null || soundName.equals("ambient.weather.rain")) {
-			return false;
+		if (sound == null) {
+			return;
 		}
-		String materialType = getMaterialType(soundName);
-		if (materialType == null) {
-			return false;
-		}
-		return !activeSoundTypes.containsKey(materialType);
-	}
 
-	private void playRainSound(SoundCandidate candidate, float intensity, boolean isUnderCover) {
-		float baseVolume = calculateBaseVolume(intensity);
+		float volume = calculateVolume(player, surface, intensity, material, covered);
 
-		double dx = (candidate.position.x + 0.5) - player.x;
-		double dy = (candidate.position.y + 0.5) - player.y;
-		double dz = (candidate.position.z + 0.5) - player.z;
-		float distance = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
-
-		float distanceMultiplier = 1.0f / (1.0f + distance);
-		baseVolume *= distanceMultiplier;
-
-		float volume = applyVolumeModifiers(baseVolume, candidate.soundName, isUnderCover);
-
-		if (volume <= 0.01f) {
+		if (volume <= MIN_AUDIBLE_VOLUME) {
 			return;
 		}
 
 		float pitch = 0.8f + RANDOM.nextFloat() * 0.4f;
-
-		SoundCategory soundCategory = AmbianceOptions.category(SoundCategory.WEATHER_SOUNDS);
-		float x = (float) (candidate.position.x + 0.5);
-		float y = (float) (candidate.position.y + 0.5);
-		float z = (float) (candidate.position.z + 0.5);
+		float x = surface.x() + 0.5f;
+		float y = surface.y() + 0.5f;
+		float z = surface.z() + 0.5f;
 
 		SoundEngine snd = mc.sndManager;
 		if (snd != null) {
-			snd.playSoundAt(candidate.soundName, soundCategory, x, y, z, volume, pitch);
+			snd.playSoundAt(sound, category, x, y, z, volume, pitch);
 		} else {
-			world.playSoundEffect(null, soundCategory, x, y, z, candidate.soundName, volume, pitch);
+			world.playSoundEffect(null, category, x, y, z, sound, volume, pitch);
 		}
 
-		String materialType = getMaterialType(candidate.soundName);
-		if (materialType != null) {
-			int cooldown = RANDOM.nextInt(SOUND_COOLDOWN_MAX - SOUND_COOLDOWN_MIN + 1) + SOUND_COOLDOWN_MIN;
-			activeSoundTypes.put(materialType, new SoundData(cooldown));
-		}
+		cooldowns.put(material, AmbianceRandom.betweenInclusive(SOUND_COOLDOWN_MIN, SOUND_COOLDOWN_MAX));
 	}
 
-	private float calculateBaseVolume(float intensity) {
-		return 0.3f * intensity * intensity;
-	}
+	private static float calculateVolume(Player player, RainSurfaceScanner.Surface surface, float intensity,
+		RainMaterial material, boolean covered) {
+		double dx = (surface.x() + 0.5) - player.x;
+		double dy = (surface.y() + 0.5) - player.y;
+		double dz = (surface.z() + 0.5) - player.z;
+		float distance = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
 
-	private float applyVolumeModifiers(float baseVolume, String soundName, boolean isUnderCover) {
-		float volume = baseVolume;
-		volume *= getMaterialVolumeMultiplier(soundName);
+		float volume = 0.3f * intensity * intensity;
+		volume *= 1.0f / (1.0f + distance);
+		volume *= AmbianceOptions.volume(rainVolumeOption(material.family()));
 
-		if (isUnderCover) {
-			volume *= AmbianceOptions.volume(getMaterialMuffledOption(soundName));
+		if (covered) {
+			volume *= AmbianceOptions.volume(muffledVolumeOption(material.family()));
 		}
 
 		return volume * GLOBAL_GAIN;
 	}
 
-	private static OptionFloat getMaterialMuffledOption(String soundToPlay) {
-		if (soundToPlay.contains("metal")) return AmbianceOptions.METAL_MUFFLED_VOLUME;
-		if (soundToPlay.contains("glass")) return AmbianceOptions.GLASS_MUFFLED_VOLUME;
-		if (soundToPlay.contains("fabric")) return AmbianceOptions.FABRIC_MUFFLED_VOLUME;
-		if (soundToPlay.contains("lava")) return AmbianceOptions.LAVA_MUFFLED_VOLUME;
-		if (soundToPlay.contains("foliage")) return AmbianceOptions.FOLIAGE_MUFFLED_VOLUME;
-		if (soundToPlay.contains("water")) return AmbianceOptions.WATER_MUFFLED_VOLUME;
-		if (soundToPlay.contains("noteblock")) return AmbianceOptions.NOTEBLOCK_MUFFLED_VOLUME;
-		if (soundToPlay.contains("stone")) return AmbianceOptions.STONE_MUFFLED_VOLUME;
-		if (soundToPlay.contains("wood")) return AmbianceOptions.WOOD_MUFFLED_VOLUME;
-		if (soundToPlay.contains("plastic")) return AmbianceOptions.PLASTIC_MUFFLED_VOLUME;
-		return null;
+	private static OptionFloat rainVolumeOption(RainMaterial family) {
+		return switch (family) {
+			case METAL -> AmbianceOptions.METAL_RAIN_VOLUME;
+			case GLASS -> AmbianceOptions.GLASS_RAIN_VOLUME;
+			case FABRIC -> AmbianceOptions.FABRIC_RAIN_VOLUME;
+			case LAVA -> AmbianceOptions.LAVA_RAIN_VOLUME;
+			case FOLIAGE -> AmbianceOptions.FOLIAGE_RAIN_VOLUME;
+			case WATER -> AmbianceOptions.WATER_RAIN_VOLUME;
+			case NOTEBLOCK -> AmbianceOptions.NOTEBLOCK_RAIN_VOLUME;
+			case STONE -> AmbianceOptions.STONE_RAIN_VOLUME;
+			case WOOD -> AmbianceOptions.WOOD_RAIN_VOLUME;
+			case PLASTIC -> AmbianceOptions.PLASTIC_RAIN_VOLUME;
+			default -> null;
+		};
 	}
 
-	private boolean isRaining() {
+	private static OptionFloat muffledVolumeOption(RainMaterial family) {
+		return switch (family) {
+			case METAL -> AmbianceOptions.METAL_MUFFLED_VOLUME;
+			case GLASS -> AmbianceOptions.GLASS_MUFFLED_VOLUME;
+			case FABRIC -> AmbianceOptions.FABRIC_MUFFLED_VOLUME;
+			case LAVA -> AmbianceOptions.LAVA_MUFFLED_VOLUME;
+			case FOLIAGE -> AmbianceOptions.FOLIAGE_MUFFLED_VOLUME;
+			case WATER -> AmbianceOptions.WATER_MUFFLED_VOLUME;
+			case NOTEBLOCK -> AmbianceOptions.NOTEBLOCK_MUFFLED_VOLUME;
+			case STONE -> AmbianceOptions.STONE_MUFFLED_VOLUME;
+			case WOOD -> AmbianceOptions.WOOD_MUFFLED_VOLUME;
+			case PLASTIC -> AmbianceOptions.PLASTIC_MUFFLED_VOLUME;
+			default -> null;
+		};
+	}
+
+	/**
+	 * Materials of the blocks between the player's head and the sky in the player's own column. Filled once per scan.
+	 */
+	private void collectCoverMaterials(World world, int playerX, int playerY, int playerZ) {
+		coverMaterials.clear();
+
+		int rainLevel = world.findTopSolidBlock(playerX, playerZ);
+
+		if (playerY >= rainLevel - 1) {
+			return;
+		}
+
+		for (int y = playerY + 1; y <= rainLevel; y++) {
+			int blockId = world.getBlockId(playerX, y, playerZ);
+
+			if (blockId <= 0 || blockId >= Blocks.solid.length) {
+				continue;
+			}
+
+			if (!Blocks.solid[blockId]) {
+				Block<?> block = Blocks.blocksList[blockId];
+				if (block == null || !block.isSolidRender()) {
+					continue;
+				}
+			}
+
+			RainMaterial material = BlockRainMaterials.materialOf(blockId);
+			if (material != null) {
+				coverMaterials.add(material.family());
+			}
+		}
+	}
+
+	private static boolean isRaining(World world) {
 		Weather currentWeather = world.getCurrentWeather();
 		if (currentWeather == null || !(currentWeather instanceof IPrecipitation)) {
 			return false;
@@ -257,172 +257,25 @@ public final class RainLayer implements AmbianceLayer {
 			return false;
 		}
 
-		float intensity = world.getWeatherManager().getWeatherIntensity();
-		return intensity > MIN_WEATHER_INTENSITY;
+		return world.getWeatherManager().getWeatherIntensity() > MIN_WEATHER_INTENSITY;
 	}
 
-	private List<Integer> getCoveringBlocks(int playerX, int playerY, int playerZ) {
-		List<Integer> coveringBlocks = new ArrayList<>();
-		int rainLevel = world.findTopSolidBlock(playerX, playerZ);
-
-		if (playerY >= rainLevel - 1) {
-			return coveringBlocks;
+	private void tickCooldowns() {
+		if (cooldowns.isEmpty()) {
+			return;
 		}
 
-		for (int y = playerY + 1; y <= rainLevel; y++) {
-			int blockId = world.getBlockId(playerX, y, playerZ);
-			if (blockId > 0 && blockId < Blocks.solid.length) {
-				if (Blocks.solid[blockId]) {
-					coveringBlocks.add(blockId);
-				} else {
-					Block<?> block = Blocks.blocksList[blockId];
-					if (block != null && block.isSolidRender()) {
-						coveringBlocks.add(blockId);
-					}
-				}
+		cooldowns.entrySet().removeIf(entry -> {
+			int remaining = entry.getValue() - 1;
+			if (remaining <= 0) {
+				return true;
 			}
-		}
-
-		return coveringBlocks;
-	}
-
-	private List<SoundCandidate> findRainSounds(int centerX, int centerY, int centerZ, List<Integer> coveringBlocks) {
-		List<SoundCandidate> candidates = new ArrayList<>();
-		int radiusSquared = SEARCH_RADIUS * SEARCH_RADIUS;
-		boolean isUnderCover = !coveringBlocks.isEmpty();
-
-		for (int x = centerX - SEARCH_RADIUS; x <= centerX + SEARCH_RADIUS; x++) {
-			for (int z = centerZ - SEARCH_RADIUS; z <= centerZ + SEARCH_RADIUS; z++) {
-				for (int y = centerY - SEARCH_RADIUS; y <= centerY + SEARCH_RADIUS; y++) {
-					int dx = x - centerX;
-					int dy = y - centerY;
-					int dz = z - centerZ;
-					int distanceSquared = dx * dx + dy * dy + dz * dz;
-
-					if (distanceSquared > radiusSquared) {
-						continue;
-					}
-
-					int surfaceY = world.findTopSolidBlock(x, z);
-
-					if (y != surfaceY - 1) {
-						continue;
-					}
-
-					if (world.canBlockBeRainedOn(x, surfaceY, z)) {
-						int blockId = world.getBlockId(x, y, z);
-
-						boolean effectivelyUnderCover = isUnderCover &&
-							coveringBlocks.stream().anyMatch(coverId ->
-								BlockTypeMappings.getMaterialType(coverId) == BlockTypeMappings.getMaterialType(blockId));
-
-						String sound = getRainSoundForBlock(blockId, effectivelyUnderCover);
-
-						if (sound != null && !sound.equals("ambient.weather.rain")) {
-							candidates.add(new SoundCandidate(sound, new BlockPosition(x, y, z)));
-						}
-					}
-				}
-			}
-		}
-
-		return candidates;
-	}
-
-	private String getRainSoundForBlock(int blockId, boolean isUnderCover) {
-		if (blockId <= 0) {
-			return null;
-		}
-
-		if (BlockTypeMappings.METAL_BLOCKS.contains(blockId)) {
-			return isUnderCover ? AmbianceSounds.RAIN_SOUNDS_METAL_MUFFLED
-				: AmbianceSounds.RAIN_SOUNDS_METAL;
-		}
-
-		if (BlockTypeMappings.METAL_BLOCKS_THIN.contains(blockId)) {
-			return isUnderCover ? AmbianceSounds.RAIN_SOUNDS_METAL_THIN : null;
-		}
-
-		if (BlockTypeMappings.GLASS_BLOCKS.contains(blockId)) {
-			return isUnderCover ? AmbianceSounds.RAIN_SOUNDS_GLASS_MUFFLED
-				: AmbianceSounds.RAIN_SOUNDS_GLASS;
-		}
-
-		if (BlockTypeMappings.FABRIC_BLOCKS.contains(blockId)) {
-			return isUnderCover ? AmbianceSounds.RAIN_SOUNDS_FABRIC_MUFFLED
-				: AmbianceSounds.RAIN_SOUNDS_FABRIC;
-		}
-
-		if (BlockTypeMappings.FABRIC_BLOCKS_THIN.contains(blockId)) {
-			return isUnderCover ? AmbianceSounds.RAIN_SOUNDS_FABRIC_THIN : null;
-		}
-
-		if (BlockTypeMappings.FOLIAGE_BLOCKS.contains(blockId)) {
-			return AmbianceSounds.RAIN_SOUNDS_FOLIAGE;
-		}
-
-		if (BlockTypeMappings.WATER_BLOCKS.contains(blockId)) {
-			return AmbianceSounds.RAIN_SOUNDS_WATER;
-		}
-
-		if (BlockTypeMappings.LAVA_BLOCKS.contains(blockId)) {
-			return AmbianceSounds.RAIN_SOUNDS_LAVA;
-		}
-
-		if (BlockTypeMappings.NOTEBLOCK_BLOCKS.contains(blockId)) {
-			return AmbianceSounds.RAIN_SOUNDS_NOTEBLOCK;
-		}
-
-		if (BlockTypeMappings.STONE_BLOCKS.contains(blockId)) {
-			return isUnderCover ? AmbianceSounds.RAIN_SOUNDS_STONE_MUFFLED
-				: AmbianceSounds.RAIN_SOUNDS_STONE;
-		}
-
-		if (BlockTypeMappings.WOOD_BLOCKS.contains(blockId)) {
-			return isUnderCover ? AmbianceSounds.RAIN_SOUNDS_WOOD_MUFFLED : null;
-		}
-
-		if (BlockTypeMappings.PLASTIC_BLOCKS.contains(blockId)) {
-			return AmbianceSounds.RAIN_SOUNDS_PLASTIC;
-		}
-
-		return null;
-	}
-
-	private float getMaterialVolumeMultiplier(String soundToPlay) {
-		return AmbianceOptions.volume(getMaterialVolumeOption(soundToPlay));
-	}
-
-	private static OptionFloat getMaterialVolumeOption(String soundToPlay) {
-		if (soundToPlay.contains("metal")) return AmbianceOptions.METAL_RAIN_VOLUME;
-		if (soundToPlay.contains("glass")) return AmbianceOptions.GLASS_RAIN_VOLUME;
-		if (soundToPlay.contains("fabric")) return AmbianceOptions.FABRIC_RAIN_VOLUME;
-		if (soundToPlay.contains("lava")) return AmbianceOptions.LAVA_RAIN_VOLUME;
-		if (soundToPlay.contains("foliage")) return AmbianceOptions.FOLIAGE_RAIN_VOLUME;
-		if (soundToPlay.contains("water")) return AmbianceOptions.WATER_RAIN_VOLUME;
-		if (soundToPlay.contains("noteblock")) return AmbianceOptions.NOTEBLOCK_RAIN_VOLUME;
-		if (soundToPlay.contains("stone")) return AmbianceOptions.STONE_RAIN_VOLUME;
-		if (soundToPlay.contains("wood")) return AmbianceOptions.WOOD_RAIN_VOLUME;
-		if (soundToPlay.contains("plastic")) return AmbianceOptions.PLASTIC_RAIN_VOLUME;
-		return null;
-	}
-
-	private static String getMaterialType(String soundName) {
-		if (soundName == null) return null;
-		if (soundName.contains("metal")) return "metal";
-		if (soundName.contains("glass")) return "glass";
-		if (soundName.contains("fabric")) return "fabric";
-		if (soundName.contains("lava")) return "lava";
-		if (soundName.contains("foliage")) return "foliage";
-		if (soundName.contains("water")) return "water";
-		if (soundName.contains("noteblock")) return "noteblock";
-		if (soundName.contains("stone")) return "stone";
-		if (soundName.contains("wood")) return "wood";
-		if (soundName.contains("plastic")) return "plastic";
-		return null;
+			entry.setValue(remaining);
+			return false;
+		});
 	}
 
 	private void cleanup() {
-		activeSoundTypes.clear();
+		cooldowns.clear();
 	}
 }
