@@ -5,10 +5,8 @@ import com.pasithea0.betterthanambiance.core.AmbianceContext;
 import com.pasithea0.betterthanambiance.core.AmbianceLayer;
 import com.pasithea0.betterthanambiance.core.AmbianceRandom;
 import com.pasithea0.betterthanambiance.sound.AmbianceSounds;
-import net.minecraft.client.Minecraft;
-import net.minecraft.core.entity.player.Player;
+import net.minecraft.client.sound.SoundEngine;
 import net.minecraft.core.sound.SoundCategory;
-import net.minecraft.core.world.World;
 import net.minecraft.core.world.weather.Weathers;
 
 import java.util.Random;
@@ -19,78 +17,62 @@ import java.util.Random;
 public final class ThunderLayer implements AmbianceLayer {
 	private static final Random RANDOM = AmbianceRandom.RANDOM;
 
-	private int nextThunderTick = getRandomDelay();
+	private static final float CLOSE_THUNDER_CHANCE = 0.6f;
+	private static final float CLOSE_OFFSET_BLOCKS = 16.0f;
+	private static final float DISTANT_OFFSET_BLOCKS = 48.0f;
+	private static final float BASE_VOLUME = 0.8f;
+	private static final float INTENSITY_VOLUME = 0.2f;
+	private static final float BASE_PITCH = 0.9f;
+	private static final float PITCH_SPREAD = 0.2f;
 
-	private Minecraft mc;
-	private World world;
-	private Player player;
-
-	private static int getRandomDelay() {
-		return (30 * 20) + RANDOM.nextInt((200 - 30) * 20);
-	}
+	private int nextThunderTick = ThunderSchedule.initialDelay(RANDOM);
 
 	@Override
 	public void tick(AmbianceContext ctx) {
-		this.mc = ctx.mc();
-		this.world = ctx.world();
-		this.player = ctx.player();
-		tickInternal();
-	}
-
-	private void tickInternal() {
-		if (world.getCurrentWeather() != Weathers.OVERWORLD_STORM) {
-			nextThunderTick = getRandomDelay();
+		if (ctx.world().getCurrentWeather() != Weathers.OVERWORLD_STORM) {
+			nextThunderTick = ThunderSchedule.initialDelay(RANDOM);
 			return;
 		}
 
-		float intensity = world.getWeatherManager().getWeatherIntensity();
+		float intensity = ctx.world().getWeatherManager().getWeatherIntensity();
 
-		if (intensity <= 0.4f) {
+		if (!ThunderSchedule.countsDown(intensity)) {
 			return;
 		}
 
-		nextThunderTick--;
-
-		if (intensity > 0.7f) {
-			nextThunderTick--;
-		}
-		if (intensity > 0.9f) {
-			nextThunderTick--;
-		}
-
+		nextThunderTick = ThunderSchedule.advance(nextThunderTick, intensity);
 		if (nextThunderTick > 0) {
 			return;
 		}
 
-		if (RANDOM.nextFloat() > (0.3f + intensity * 0.7f)) {
-			nextThunderTick = 20 + RANDOM.nextInt(120);
+		if (!ThunderSchedule.roll(RANDOM, intensity)) {
+			nextThunderTick = ThunderSchedule.retryDelay(RANDOM);
 			return;
 		}
 
-		playRandomThunder(intensity);
+		playThunder(ctx, intensity);
 
-		int baseMin = intensity > 0.8f ? 10 * 20 : 30 * 20;
-		int baseMax = intensity > 0.8f ? 90 * 20 : 200 * 20;
-
-		nextThunderTick = baseMin + RANDOM.nextInt(baseMax - baseMin);
+		nextThunderTick = ThunderSchedule.postPlayDelay(RANDOM, intensity);
 	}
 
-	private void playRandomThunder(float intensity) {
-		boolean isClose = RANDOM.nextFloat() < 0.6f;
+	private void playThunder(AmbianceContext ctx, float intensity) {
+		boolean isClose = RANDOM.nextFloat() < CLOSE_THUNDER_CHANCE;
 		String sound = isClose ? AmbianceSounds.THUNDER_CLOSE : AmbianceSounds.THUNDER_DISTANT;
 
-		float baseVolume = 0.8f + (intensity * 0.2f);
-		baseVolume *= AmbianceOptions.volume(AmbianceOptions.THUNDER_VOLUME);
+		float volume = (BASE_VOLUME + intensity * INTENSITY_VOLUME) * AmbianceOptions.volume(AmbianceOptions.THUNDER_VOLUME);
+		float pitch = BASE_PITCH + RANDOM.nextFloat() * PITCH_SPREAD;
 
-		float pitch = 0.9f + RANDOM.nextFloat() * 0.2f;
+		float range = isClose ? CLOSE_OFFSET_BLOCKS : DISTANT_OFFSET_BLOCKS;
+		float x = (float) ctx.player().x + (RANDOM.nextFloat() - 0.5f) * range * 2;
+		float z = (float) ctx.player().z + (RANDOM.nextFloat() - 0.5f) * range * 2;
+		float y = (float) ctx.player().y;
+
+		SoundEngine snd = ctx.mc().sndManager;
+		if (snd == null) {
+			return;
+		}
 
 		SoundCategory category = AmbianceOptions.category(SoundCategory.WEATHER_SOUNDS);
-
-		float range = isClose ? 16.0f : 48.0f;
-		float x = (float) player.x + (RANDOM.nextFloat() - 0.5f) * range * 2;
-		float z = (float) player.z + (RANDOM.nextFloat() - 0.5f) * range * 2;
-		float y = (float) player.y;
-
-		mc.sndManager.playSoundAt(sound, category, x, y, z, baseVolume, pitch);
+		snd.playSoundAt(sound, category, x, y, z, volume, pitch);
 	}
 }
