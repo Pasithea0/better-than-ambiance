@@ -230,13 +230,21 @@ public final class AmbianceOptions {
 		return option != null ? option.value : null;
 	}
 
-	/** Sets a float or boolean option by id; unknown ids and types are ignored. */
+	/**
+	 * Sets a float or boolean option by id and tells its control about it; unknown ids and types are ignored.
+	 *
+	 * <p>{@code Option.set} only stores the value, while every row on the options page keeps its own copy in a slider
+	 * widget and refreshes on {@link Option#onUpdate()}. Without that call a preset changes the stored settings but the
+	 * page keeps showing the old numbers until each row is touched.</p>
+	 */
 	public static void set(String id, Object value) {
 		Option<?> option = id != null ? ById.OPTIONS.get(id) : null;
 		if (option instanceof OptionFloat floating && value instanceof Number number) {
-			floating.value = number.floatValue();
+			floating.set(number.floatValue());
+			floating.onUpdate();
 		} else if (option instanceof OptionBoolean toggle && value instanceof Boolean flag) {
-			toggle.value = flag;
+			toggle.set(flag);
+			toggle.onUpdate();
 		}
 	}
 

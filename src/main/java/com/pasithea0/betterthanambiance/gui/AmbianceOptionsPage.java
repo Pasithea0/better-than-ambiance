@@ -1,6 +1,7 @@
 package com.pasithea0.betterthanambiance.gui;
 
 import com.pasithea0.betterthanambiance.config.AmbianceOptions;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Screen;
 import net.minecraft.client.gui.options.ScreenOptions;
 import net.minecraft.client.gui.options.components.BooleanOptionComponent;
@@ -22,6 +23,13 @@ public final class AmbianceOptionsPage {
 	private static OptionsPage page;
 
 	private AmbianceOptionsPage() {
+	}
+
+	/** Re-reads every row from its option: a preset rewrites them all at once, so the page has to be told. */
+	static void refresh(Minecraft client) {
+		if (page != null && client != null) {
+			page.initComponents(client);
+		}
 	}
 
 	/** Adds the page to the options screen once; later calls are no-ops. */
