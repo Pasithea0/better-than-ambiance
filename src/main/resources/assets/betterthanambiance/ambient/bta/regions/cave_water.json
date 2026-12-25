@@ -1,0 +1,33 @@
+{
+  "name": "cave_water",
+  "priority": 61,
+  "condition": {
+    "sky-light": {
+      "max": 4,
+      "fade": 2
+    },
+    "features": [
+      {
+        "group": "water",
+        "min": 0.01
+      }
+    ],
+    "mute-option": "betterthanambiance.caveEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "cave_water",
+      "position": "player",
+      "interval": {
+        "min": 300,
+        "max": 900
+      },
+      "volume": 0.45,
+      "volume-option": "betterthanambiance.caveVolume",
+      "files": [
+        "betterthanambiance:cave_water"
+      ]
+    }
+  ]
+}

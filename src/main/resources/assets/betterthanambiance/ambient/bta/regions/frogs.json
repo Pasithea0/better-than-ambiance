@@ -1,0 +1,33 @@
+{
+  "name": "frogs",
+  "priority": 53,
+  "condition": {
+    "day": false,
+    "temperature": {
+      "min": 0.6
+    },
+    "features": [
+      {
+        "group": "water",
+        "min": 0.02
+      }
+    ],
+    "mute-option": "betterthanambiance.frogsEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "frogs",
+      "position": "player",
+      "interval": {
+        "min": 400,
+        "max": 1200
+      },
+      "volume": 0.5,
+      "volume-option": "betterthanambiance.frogsVolume",
+      "files": [
+        "betterthanambiance:frogs"
+      ]
+    }
+  ]
+}

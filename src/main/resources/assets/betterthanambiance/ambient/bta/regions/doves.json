@@ -1,0 +1,29 @@
+{
+  "name": "doves",
+  "priority": 52,
+  "condition": {
+    "day": true,
+    "weather": [
+      "clear"
+    ],
+    "biome-type": "surface",
+    "mute-option": "betterthanambiance.dovesEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "doves",
+      "position": "player",
+      "interval": {
+        "min": 1400,
+        "max": 3200
+      },
+      "chance": 0.45,
+      "volume": 0.5,
+      "volume-option": "betterthanambiance.dovesVolume",
+      "files": [
+        "betterthanambiance:doves"
+      ]
+    }
+  ]
+}

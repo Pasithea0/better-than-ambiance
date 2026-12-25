@@ -1,0 +1,29 @@
+{
+  "name": "wind_light",
+  "priority": 50,
+  "condition": {
+    "air": {
+      "min": 0.35
+    },
+    "sky": {
+      "min": 0.4
+    },
+    "mute-option": "betterthanambiance.windEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "wind_light",
+      "position": "player",
+      "interval": {
+        "min": 400,
+        "max": 1000
+      },
+      "volume": 0.4,
+      "volume-option": "betterthanambiance.windVolume",
+      "files": [
+        "betterthanambiance:wind_light"
+      ]
+    }
+  ]
+}

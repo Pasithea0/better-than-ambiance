@@ -6,7 +6,8 @@
       "min": 5,
       "max": 20,
       "ramp": true
-    }
+    },
+    "mute-option": "betterthanambiance.underwaterEnabled"
   },
   "volume": 1.0,
   "sounds": [

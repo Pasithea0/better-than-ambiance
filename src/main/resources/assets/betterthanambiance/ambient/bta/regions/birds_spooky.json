@@ -1,0 +1,31 @@
+{
+  "name": "birds_spooky",
+  "priority": 51,
+  "condition": {
+    "day": false,
+    "air": {
+      "min": 0.3
+    },
+    "sky": {
+      "min": 0.15
+    },
+    "mute-option": "betterthanambiance.birdsEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "birds_spooky",
+      "position": "player",
+      "interval": {
+        "min": 900,
+        "max": 2000
+      },
+      "chance": 0.5,
+      "volume": 0.45,
+      "volume-option": "betterthanambiance.birdsVolume",
+      "files": [
+        "betterthanambiance:birds_spooky"
+      ]
+    }
+  ]
+}

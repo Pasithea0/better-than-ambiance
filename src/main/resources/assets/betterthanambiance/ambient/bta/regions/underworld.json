@@ -1,0 +1,34 @@
+{
+  "name": "underworld",
+  "priority": 62,
+  "condition": {
+    "relative-height": {
+      "max": -10,
+      "fade": 5
+    },
+    "features": [
+      {
+        "group": "lava",
+        "min": 0.05
+      }
+    ],
+    "mute-option": "betterthanambiance.caveEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "underworld",
+      "position": "player",
+      "interval": {
+        "min": 900,
+        "max": 2400
+      },
+      "chance": 0.5,
+      "volume": 0.45,
+      "volume-option": "betterthanambiance.caveVolume",
+      "files": [
+        "betterthanambiance:underworld"
+      ]
+    }
+  ]
+}
