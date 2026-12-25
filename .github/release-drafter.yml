@@ -14,6 +14,11 @@ version-template: '$MAJOR.$MINOR.$PATCH'
 category-template: '### $TITLE'
 
 categories:
+  # v8 form of `exclude-labels: [skip-changelog]`: drop the change entirely.
+  - type: 'pre-exclude'
+    when:
+      label: 'skip-changelog'
+
   - title: ':boom: Breaking changes'
     semver-increment: major
     when:
