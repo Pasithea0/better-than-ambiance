@@ -73,11 +73,13 @@ categories:
   # Catch-all: an empty `when` collects the changes no category above matched.
   - title: ':package: Other changes'
 
-change-template: '- $TITLE @$AUTHOR (#$NUMBER)'
+# v8 template variables: $CHANGE_TITLE / $CHANGE_REFERENCE / $CHANGE_AUTHORS.
+change-template: '- $CHANGE_TITLE ($CHANGE_REFERENCE) $CHANGE_AUTHORS'
 change-title-escapes: '\<*_&'
 
-exclude-labels:
-  - skip-changelog
+# This repository releases straight from commits on 8.0, not through pull requests, so
+# commits have to be collected explicitly; without this the draft says "No changes".
+include-commits: true
 
 template: |
   ## What's New
