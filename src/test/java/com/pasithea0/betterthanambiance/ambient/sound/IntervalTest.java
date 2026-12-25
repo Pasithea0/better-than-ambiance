@@ -76,17 +76,17 @@ class IntervalTest {
 	}
 
 	@Test
-	void aFreshActivationIsSeededWithAFullInterval() {
+	void aFreshActivationIsSeededWithALeadInInsideTheMinimumInterval() {
 		Interval interval = new Interval();
 		interval.activate(25.0, 40.0, new Random(1L));
 
 		assertTrue(interval.isScheduled());
-		assertFalse(interval.isDue(), "a sound must not fire on the tick its condition comes true");
-		assertTrue(interval.ticks() >= 25 && interval.ticks() <= 40);
+		assertTrue(interval.ticks() >= 0 && interval.ticks() <= 25,
+			"the first sound of a region arrives within one minimum interval: " + interval.ticks());
 	}
 
 	@Test
-	void deactivationMakesTheNextActivationWaitAFullInterval() {
+	void deactivationMakesTheNextActivationPayAFreshLeadIn() {
 		Random random = new Random(1L);
 		Interval interval = new Interval();
 		interval.seed(1);
@@ -99,8 +99,7 @@ class IntervalTest {
 
 		interval.activate(25.0, 40.0, random);
 		assertTrue(interval.isScheduled());
-		assertFalse(interval.isDue());
-		assertTrue(interval.ticks() >= 25 && interval.ticks() <= 40);
+		assertTrue(interval.ticks() >= 0 && interval.ticks() <= 25);
 	}
 
 	@Test

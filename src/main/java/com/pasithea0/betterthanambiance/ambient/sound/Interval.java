@@ -7,12 +7,13 @@ import java.util.Random;
  *
  * <p>The timer has three states: unscheduled (nothing has been rolled yet), counting down, and due. A due timer stays at
  * zero until the channel spends the roll and seeds the next interval, so the channel retries a roll it could not
- * complete — a surface sound with no surface in range, say — on the following tick instead of losing the attempt.</p>
+ * complete (a surface sound with no surface in range, say) on the following tick instead of losing the attempt.</p>
  *
- * <p><strong>The activation rule.</strong> A sound is seeded with a full random interval the moment it becomes active,
- * so it never fires on the first tick its condition comes true: a region that flickers on and off cannot machine-gun a
- * sound. Deactivating clears the timer instead of keeping it, which means the next activation waits a full interval
- * again rather than firing immediately on the leftover count.</p>
+ * <p><strong>The activation rule.</strong> A sound is seeded with a short lead-in, a random count between zero and the
+ * minimum interval, the moment it becomes active. The first sound of a newly valid region therefore arrives within one
+ * interval rather than after it, while a region that flickers on and off still cannot machine-gun: the lead-in is
+ * bounded by the minimum interval, and every later roll is a full interval. Deactivating clears the timer instead of
+ * keeping it, so the next activation pays a fresh lead-in rather than inheriting a leftover count.</p>
  */
 public final class Interval {
 	/** No interval has been rolled: the sound is inactive, or was just deactivated. */
@@ -59,12 +60,12 @@ public final class Interval {
 	}
 
 	/**
-	 * Called every tick while the sound's condition holds. An unscheduled timer — the first tick of an activation, or
-	 * the first tick after deactivation — is seeded with a full interval first, which is the activation rule.
+	 * Called every tick while the sound's condition holds. An unscheduled timer (the first tick of an activation, or
+	 * the first tick after deactivation) is seeded with a lead-in of {@code 0..min} ticks, which is the activation rule.
 	 */
 	public void activate(double min, double max, Random random) {
 		if (!isScheduled()) {
-			seed(min, max, random);
+			seed(0.0, Math.max(0.0, min), random);
 		}
 	}
 
@@ -80,7 +81,7 @@ public final class Interval {
 		return ticks == 0;
 	}
 
-	/** Called when the sound's condition stops holding: the next activation waits a whole interval. */
+	/** Called when the sound's condition stops holding: the next activation pays a fresh lead-in. */
 	public void deactivate() {
 		ticks = NOT_SCHEDULED;
 	}

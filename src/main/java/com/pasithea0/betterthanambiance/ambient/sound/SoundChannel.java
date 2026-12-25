@@ -235,9 +235,10 @@ public final class SoundChannel {
 	/**
 	 * Counts the interval down and rolls when it elapses.
 	 *
-	 * <p>An activation seeds a full interval first, so a sound never fires on the tick its condition comes true. When a
-	 * roll cannot be played — no surface in range — the timer is spent; when the chosen state simply has no files, the
-	 * timer stays at zero so the next tick tries again at another surface.</p>
+	 * <p>An activation starts with a lead-in of at most one minimum interval, so the first sound of a newly valid region
+	 * arrives quickly; later rolls use the full interval. When a roll cannot be played (no surface in range) the timer is
+	 * spent; when the chosen state simply has no files, the timer stays at zero so the next tick tries another
+	 * surface.</p>
 	 */
 	private void tickOneShot(AmbianceContext ctx, double selectionVolume) {
 		Range intervalRange = definition.interval();
