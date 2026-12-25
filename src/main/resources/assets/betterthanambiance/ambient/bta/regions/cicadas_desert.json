@@ -1,0 +1,30 @@
+{
+  "name": "cicadas_desert",
+  "priority": 52,
+  "condition": {
+    "day": true,
+    "weather": [
+      "clear"
+    ],
+    "temperature": {
+      "min": 0.9
+    },
+    "mute-option": "betterthanambiance.cicadasEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "cicadas_desert",
+      "position": "player",
+      "interval": {
+        "min": 600,
+        "max": 1400
+      },
+      "volume": 0.5,
+      "volume-option": "betterthanambiance.cicadasVolume",
+      "files": [
+        "betterthanambiance:cicadas_desert"
+      ]
+    }
+  ]
+}

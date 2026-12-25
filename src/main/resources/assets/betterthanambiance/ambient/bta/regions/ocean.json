@@ -1,0 +1,30 @@
+{
+  "name": "ocean",
+  "priority": 55,
+  "condition": {
+    "biome-type": "surface",
+    "features": [
+      {
+        "group": "water",
+        "min": 0.12
+      }
+    ],
+    "mute-option": "betterthanambiance.oceanEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "ocean",
+      "position": "player",
+      "interval": {
+        "min": 800,
+        "max": 1800
+      },
+      "volume": 0.45,
+      "volume-option": "betterthanambiance.oceanVolume",
+      "files": [
+        "betterthanambiance:ocean"
+      ]
+    }
+  ]
+}

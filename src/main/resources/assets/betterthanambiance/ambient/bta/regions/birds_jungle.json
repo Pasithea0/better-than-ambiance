@@ -1,0 +1,29 @@
+{
+  "name": "birds_jungle",
+  "priority": 50,
+  "condition": {
+    "day": true,
+    "temperature": {
+      "min": 0.7
+    },
+    "biome-type": "surface",
+    "mute-option": "betterthanambiance.birdsEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "birds_jungle",
+      "position": "player",
+      "interval": {
+        "min": 500,
+        "max": 1200
+      },
+      "chance": 0.7,
+      "volume": 0.6,
+      "volume-option": "betterthanambiance.birdsVolume",
+      "files": [
+        "betterthanambiance:birds_jungle"
+      ]
+    }
+  ]
+}

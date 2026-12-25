@@ -1,0 +1,29 @@
+{
+  "name": "wind_height",
+  "priority": 52,
+  "condition": {
+    "air": {
+      "min": 0.5
+    },
+    "height": {
+      "min": 85
+    },
+    "mute-option": "betterthanambiance.windEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "wind_height",
+      "position": "player",
+      "interval": {
+        "min": 500,
+        "max": 1200
+      },
+      "volume": 0.45,
+      "volume-option": "betterthanambiance.windVolume",
+      "files": [
+        "betterthanambiance:wind_heavy"
+      ]
+    }
+  ]
+}

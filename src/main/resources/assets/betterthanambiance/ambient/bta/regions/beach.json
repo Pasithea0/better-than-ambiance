@@ -1,0 +1,36 @@
+{
+  "name": "beach",
+  "priority": 56,
+  "condition": {
+    "biome-type": "surface",
+    "features": [
+      {
+        "group": "water",
+        "min": 0.03
+      }
+    ],
+    "bad-features": [
+      {
+        "group": "water",
+        "min": 0.18
+      }
+    ],
+    "mute-option": "betterthanambiance.oceanEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "beach",
+      "position": "player",
+      "interval": {
+        "min": 600,
+        "max": 1500
+      },
+      "volume": 0.5,
+      "volume-option": "betterthanambiance.oceanVolume",
+      "files": [
+        "betterthanambiance:beach"
+      ]
+    }
+  ]
+}

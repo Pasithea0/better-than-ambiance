@@ -1,0 +1,31 @@
+{
+  "name": "cave",
+  "priority": 60,
+  "condition": {
+    "sky-light": {
+      "max": 5,
+      "fade": 2
+    },
+    "relative-height": {
+      "max": -8,
+      "fade": 5
+    },
+    "mute-option": "betterthanambiance.caveEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "cave",
+      "position": "player",
+      "interval": {
+        "min": 700,
+        "max": 1800
+      },
+      "volume": 0.5,
+      "volume-option": "betterthanambiance.caveVolume",
+      "files": [
+        "betterthanambiance:cave"
+      ]
+    }
+  ]
+}

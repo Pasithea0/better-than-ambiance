@@ -1,0 +1,35 @@
+{
+  "name": "birds_day",
+  "priority": 50,
+  "condition": {
+    "day": true,
+    "weather": [
+      "clear"
+    ],
+    "biome-type": "surface",
+    "air": {
+      "min": 0.2
+    },
+    "sky": {
+      "min": 0.3
+    },
+    "mute-option": "betterthanambiance.birdsEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "birds_day",
+      "position": "player",
+      "interval": {
+        "min": 700,
+        "max": 1600
+      },
+      "chance": 0.7,
+      "volume": 0.55,
+      "volume-option": "betterthanambiance.birdsVolume",
+      "files": [
+        "betterthanambiance:birds_day"
+      ]
+    }
+  ]
+}

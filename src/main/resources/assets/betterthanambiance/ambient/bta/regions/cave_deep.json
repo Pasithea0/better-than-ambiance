@@ -1,0 +1,30 @@
+{
+  "name": "cave_deep",
+  "priority": 61,
+  "condition": {
+    "relative-height": {
+      "max": -22,
+      "fade": 6
+    },
+    "sky": {
+      "max": 0.1
+    },
+    "mute-option": "betterthanambiance.caveEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "cave_deep",
+      "position": "player",
+      "interval": {
+        "min": 900,
+        "max": 2200
+      },
+      "volume": 0.5,
+      "volume-option": "betterthanambiance.caveVolume",
+      "files": [
+        "betterthanambiance:cave_deep"
+      ]
+    }
+  ]
+}

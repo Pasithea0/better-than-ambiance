@@ -1,0 +1,32 @@
+{
+  "name": "wind_leaves",
+  "priority": 51,
+  "condition": {
+    "sky": {
+      "min": 0.2
+    },
+    "features": [
+      {
+        "group": "foliage",
+        "min": 0.03
+      }
+    ],
+    "mute-option": "betterthanambiance.windEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "wind_leaves",
+      "position": "player",
+      "interval": {
+        "min": 500,
+        "max": 1200
+      },
+      "volume": 0.45,
+      "volume-option": "betterthanambiance.windVolume",
+      "files": [
+        "betterthanambiance:wind_leaves"
+      ]
+    }
+  ]
+}

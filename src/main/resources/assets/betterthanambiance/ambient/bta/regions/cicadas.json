@@ -1,0 +1,31 @@
+{
+  "name": "cicadas",
+  "priority": 52,
+  "condition": {
+    "day": true,
+    "weather": [
+      "clear"
+    ],
+    "temperature": {
+      "min": 0.6
+    },
+    "biome-type": "surface",
+    "mute-option": "betterthanambiance.cicadasEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "cicadas",
+      "position": "player",
+      "interval": {
+        "min": 600,
+        "max": 1400
+      },
+      "volume": 0.5,
+      "volume-option": "betterthanambiance.cicadasVolume",
+      "files": [
+        "betterthanambiance:cicadas"
+      ]
+    }
+  ]
+}

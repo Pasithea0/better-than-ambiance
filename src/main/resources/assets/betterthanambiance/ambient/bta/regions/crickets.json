@@ -6,7 +6,8 @@
       "max": 3,
       "fade": 2
     },
-    "standing-on": "firefly"
+    "standing-on": "firefly",
+    "mute-option": "betterthanambiance.cricketsEnabled"
   },
   "volume": 1.0,
   "sounds": [
