@@ -27,6 +27,5 @@ public class BetterThanAmbianceClient implements ClientStartEntrypoint, OptionsI
 	@Override
 	public void initOptions() {
 		AmbianceOptions.register();
-		AmbianceOptionsPage.register();
 	}
 }
