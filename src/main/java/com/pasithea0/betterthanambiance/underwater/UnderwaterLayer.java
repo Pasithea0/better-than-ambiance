@@ -1,400 +1,232 @@
 package com.pasithea0.betterthanambiance.underwater;
 
-import com.pasithea0.betterthanambiance.BetterThanAmbiance;
 import com.pasithea0.betterthanambiance.config.AmbianceOptions;
 import com.pasithea0.betterthanambiance.core.AmbianceContext;
 import com.pasithea0.betterthanambiance.core.AmbianceLayer;
 import com.pasithea0.betterthanambiance.core.AmbianceRandom;
-import com.pasithea0.betterthanambiance.rain.BlockTypeMappings;
 import com.pasithea0.betterthanambiance.sound.AmbianceSounds;
-import net.minecraft.client.Minecraft;
+import com.pasithea0.betterthanambiance.sound.SoundSystemAccess;
+import com.pasithea0.betterthanambiance.sound.VorbisCheck;
 import net.minecraft.client.sound.SoundEngine;
-import net.minecraft.core.entity.player.Player;
+import net.minecraft.core.block.Block;
+import net.minecraft.core.block.Blocks;
 import net.minecraft.core.sound.SoundCategory;
 import net.minecraft.core.world.World;
+import net.minecraft.core.world.pos.TilePos;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.lang.reflect.Method;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.Arrays;
 import java.util.Random;
 
 /**
- * Underwater ambience: a looping bed whose volume follows the depth, plus occasional one-shots.
+ * Underwater ambience: a looping bed whose volume follows how deep the player's head is, plus occasional one-shots.
+ *
+ * <p>Depth is measured at the player's eye: if the eye block is water, the depth is 1 plus the run of water blocks
+ * directly above it, stopping at the first non-water block. That makes a body of water count as deep as the water
+ * actually over the head, so a cave lake under the ocean is as deep as the lake, not as deep as the ocean above it.
  */
 public final class UnderwaterLayer implements AmbianceLayer {
 	private static final Random RANDOM = AmbianceRandom.RANDOM;
 
-	private static final Map<String, Boolean> cachedVorbisAssets = new HashMap<>();
-	private static final Map<String, Boolean> cachedVorbisWarnings = new HashMap<>();
-
-	private static Object soundSystem = null;
-	private static Method playingMethod = null;
-	private static Method stopMethod = null;
-	private static Method setVolumeMethod = null;
-	private static boolean reflectionInitialized = false;
-
-	private static final float ADDITIONS_CHANCE = 0.70f;
-	private static final float RARE_CHANCE = 0.09f;
-	private static final float ULTRA_RARE_CHANCE = 0.01f;
-
-	private static final int ADDITIONS_INTERVAL_MIN_TICKS = 80;
-	private static final int ADDITIONS_INTERVAL_MAX_TICKS = 140;
-
-	private static final int RARE_INTERVAL_MIN_TICKS = 160;
-	private static final int RARE_INTERVAL_MAX_TICKS = 260;
-
-	private static final int ULTRA_RARE_INTERVAL_MIN_TICKS = 320;
-	private static final int ULTRA_RARE_INTERVAL_MAX_TICKS = 520;
-
-	private static final int MIN_DEPTH_FOR_AMBIENCE = 5;
-	private static final int FULL_DEPTH_FOR_AMBIENCE = 20;
-
-	private static final String[] LOOP_AMBIENCE_SOUNDS = {
-		AmbianceSounds.UNDERWATER_AMBIENCE
-	};
-
-	private static final String[] ADDITION_SOUNDS = {
-		AmbianceSounds.BUBBLES_1,
-		AmbianceSounds.BUBBLES_2,
-		AmbianceSounds.BUBBLES_3,
-		AmbianceSounds.BUBBLES_4,
-		AmbianceSounds.BUBBLES_5,
-		AmbianceSounds.BUBBLES_6,
-		AmbianceSounds.UNDERWATER_ANIMAL_1
-	};
-
-	private static final String[] RARE_SOUNDS = {
-		AmbianceSounds.UNDERWATER_BASS_WHALE_1,
-		AmbianceSounds.UNDERWATER_BASS_WHALE_2,
-		AmbianceSounds.UNDERWATER_CRACKLES_1,
-		AmbianceSounds.UNDERWATER_CRACKLES_2,
-		AmbianceSounds.UNDERWATER_DRIPLETS_1,
-		AmbianceSounds.UNDERWATER_DRIPLETS_2,
-		AmbianceSounds.UNDERWATER_EARTH_CRACK,
-		AmbianceSounds.UNDERWATER_ANIMAL_2
-	};
-
-	private static final String[] ULTRA_RARE_SOUNDS = {
-		AmbianceSounds.UNDERWATER_DARK_1,
-		AmbianceSounds.UNDERWATER_DARK_2,
-		AmbianceSounds.UNDERWATER_DARK_3,
-		AmbianceSounds.UNDERWATER_DARK_4
-	};
-
-	private static final String AMBIENCE_LOOP_ID = "betterthanambiance_underwater_ambience";
+	private static final String LOOP_SOUND_ID = AmbianceSounds.UNDERWATER_AMBIENCE;
+	private static final String LOOP_INSTANCE_ID = "betterthanambiance_underwater_ambience";
+	private static final float LOOP_BASE_VOLUME = 0.65f;
 
 	private static final float FADE_IN_SPEED = 0.005f;
 	private static final float FADE_OUT_SPEED = 0.02f;
 
-	private Minecraft mc;
-	private World world;
-	private Player player;
+	/** Fade level above which the loop may be started. */
+	private static final float START_THRESHOLD = 0.05f;
+	/** Depth volume at or below which the loop fades out and stops. */
+	private static final float TARGET_STOP_THRESHOLD = 0.01f;
+	/** The volume the loop is started with, before the first setVolume arrives. */
+	private static final float START_VOLUME = 0.001f;
+	/** A one-shot quieter than this is not worth a sound channel. */
+	private static final float MIN_AUDIBLE_VOLUME = 0.01f;
 
-	private boolean wasUnderwater = false;
-	private int additionsCooldownTicks = 0;
-	private int rareCooldownTicks = 0;
-	private int ultraRareCooldownTicks = 0;
-	private float ambienceFadeVolume = 0.0f;
-	private float ambienceTargetVolume = 0.0f;
-	private int eyeY = 0;
+	private final int[] groupCooldowns = new int[UnderwaterSound.Group.values().length];
 
-	private static void initSoundSystem() {
-		if (reflectionInitialized) return;
-		reflectionInitialized = true;
-		try {
-			Method getter = SoundEngine.class.getMethod("getSoundSystem");
-			soundSystem = getter.invoke(null);
-			if (soundSystem == null) {
-				BetterThanAmbiance.LOGGER.warn("SoundEngine.getSoundSystem() returned null");
-				return;
-			}
-			Class<?> ssClass = soundSystem.getClass();
-			playingMethod = ssClass.getMethod("playing", String.class);
-			stopMethod = ssClass.getMethod("stop", String.class);
-			setVolumeMethod = ssClass.getMethod("setVolume", String.class, float.class);
-			BetterThanAmbiance.LOGGER.info("Hooked into SoundSystem via getSoundSystem()");
-		} catch (Exception e) {
-			BetterThanAmbiance.LOGGER.warn("Failed to get SoundSystem: {}", e.getMessage());
-		}
-	}
-
-	private static boolean isPlaying() {
-		if (soundSystem == null || playingMethod == null) return false;
-		try {
-			return (Boolean) playingMethod.invoke(soundSystem, AMBIENCE_LOOP_ID);
-		} catch (Exception e) {
-			return false;
-		}
-	}
-
-	private static void stopAmbience() {
-		if (soundSystem == null || stopMethod == null) return;
-		try {
-			stopMethod.invoke(soundSystem, AMBIENCE_LOOP_ID);
-		} catch (Exception e) {
-		}
-	}
-
-	private static void setAmbienceVolume(float volume) {
-		if (soundSystem == null || setVolumeMethod == null) return;
-		try {
-			setVolumeMethod.invoke(soundSystem, AMBIENCE_LOOP_ID, volume);
-		} catch (Exception e) {
-		}
-	}
+	private boolean wasUnderwater;
+	private float ambienceFadeVolume;
+	private float ambienceTargetVolume;
 
 	@Override
 	public void tick(AmbianceContext ctx) {
-		this.mc = ctx.mc();
-		this.world = ctx.world();
-		this.player = ctx.player();
-		this.eyeY = ctx.eyeY();
-		tickInternal();
-	}
-
-	private void tickInternal() {
 		if (!AmbianceOptions.underwaterEnabled()) {
 			reset();
 			return;
 		}
 
-		initSoundSystem();
-
-		boolean underwater = isPlayerHeadUnderwater();
-		if (!underwater) {
+		int depth = measureDepth(ctx);
+		if (depth <= 0) {
 			if (wasUnderwater) {
 				reset();
 			}
-			wasUnderwater = false;
 			return;
 		}
 
 		if (!wasUnderwater) {
-			additionsCooldownTicks = AmbianceRandom.betweenInclusive(ADDITIONS_INTERVAL_MIN_TICKS, ADDITIONS_INTERVAL_MAX_TICKS);
-			rareCooldownTicks = AmbianceRandom.betweenInclusive(RARE_INTERVAL_MIN_TICKS, RARE_INTERVAL_MAX_TICKS);
-			ultraRareCooldownTicks = AmbianceRandom.betweenInclusive(ULTRA_RARE_INTERVAL_MIN_TICKS, ULTRA_RARE_INTERVAL_MAX_TICKS);
+			startCooldowns();
 			ambienceFadeVolume = 0.0f;
+			wasUnderwater = true;
 		}
 
-		wasUnderwater = true;
+		ambienceTargetVolume = UnderwaterDepth.volumeForDepth(depth);
+		updateAmbienceLoop(ctx);
 
-		int surfaceY = getSurfaceY();
-		int depth = surfaceY - eyeY;
-		ambienceTargetVolume = calculateDepthVolume(depth);
-
-		updateAmbienceLoop();
-
-		if (additionsCooldownTicks-- <= 0) {
-			if (RANDOM.nextFloat() < ADDITIONS_CHANCE) {
-				playRandomFromGroup(ADDITION_SOUNDS, ambienceFadeVolume);
-			}
-			additionsCooldownTicks = AmbianceRandom.betweenInclusive(ADDITIONS_INTERVAL_MIN_TICKS, ADDITIONS_INTERVAL_MAX_TICKS);
+		for (UnderwaterSound.Group group : UnderwaterSound.Group.values()) {
+			tickGroup(ctx, group);
 		}
-
-		if (rareCooldownTicks-- <= 0) {
-			if (RANDOM.nextFloat() < RARE_CHANCE) {
-				playRandomFromGroup(RARE_SOUNDS, ambienceFadeVolume);
-			}
-			rareCooldownTicks = AmbianceRandom.betweenInclusive(RARE_INTERVAL_MIN_TICKS, RARE_INTERVAL_MAX_TICKS);
-		}
-
-		if (ultraRareCooldownTicks-- <= 0) {
-			if (RANDOM.nextFloat() < ULTRA_RARE_CHANCE) {
-				playRandomFromGroup(ULTRA_RARE_SOUNDS, ambienceFadeVolume);
-			}
-			ultraRareCooldownTicks = AmbianceRandom.betweenInclusive(ULTRA_RARE_INTERVAL_MIN_TICKS, ULTRA_RARE_INTERVAL_MAX_TICKS);
-		}
-	}
-
-	private void updateAmbienceLoop() {
-		if (soundSystem == null) return;
-
-		boolean playing = isPlaying();
-
-		if (ambienceTargetVolume <= 0.01f) {
-			if (playing) {
-				ambienceFadeVolume -= FADE_OUT_SPEED;
-				if (ambienceFadeVolume <= 0.0f) {
-					ambienceFadeVolume = 0.0f;
-					stopAmbience();
-				} else {
-					setAmbienceVolume(calculateFinalVolume());
-				}
-			}
-			return;
-		}
-
-		if (ambienceFadeVolume < ambienceTargetVolume) {
-			ambienceFadeVolume = Math.min(ambienceFadeVolume + FADE_IN_SPEED, ambienceTargetVolume);
-		} else if (ambienceFadeVolume > ambienceTargetVolume) {
-			ambienceFadeVolume = Math.max(ambienceFadeVolume - FADE_OUT_SPEED, ambienceTargetVolume);
-		}
-
-		if (!playing) {
-			String sound = pickVorbisSoundOrNull(LOOP_AMBIENCE_SOUNDS);
-			if (sound != null && ambienceFadeVolume > 0.05f) {
-				SoundCategory category = AmbianceOptions.category(SoundCategory.WORLD_SOUNDS);
-				mc.sndManager.playSoundWithIdAtPos(sound, category,
-					(float) player.x, (float) player.y, (float) player.z,
-					0.001f, 1.0f, AMBIENCE_LOOP_ID);
-				setAmbienceVolume(calculateFinalVolume());
-			}
-		} else {
-			setAmbienceVolume(calculateFinalVolume());
-		}
-	}
-
-	private float calculateFinalVolume() {
-		return getVolume(AmbianceSounds.UNDERWATER_AMBIENCE) * getUnderwaterVolumeMultiplier() * ambienceFadeVolume;
-	}
-
-	private static float calculateDepthVolume(int depth) {
-		if (depth < MIN_DEPTH_FOR_AMBIENCE) {
-			return 0.0f;
-		}
-		if (depth >= FULL_DEPTH_FOR_AMBIENCE) {
-			return 1.0f;
-		}
-		return (float) (depth - MIN_DEPTH_FOR_AMBIENCE) / (float) (FULL_DEPTH_FOR_AMBIENCE - MIN_DEPTH_FOR_AMBIENCE);
-	}
-
-	private int getSurfaceY() {
-		int x = (int) Math.floor(player.x);
-		int z = (int) Math.floor(player.z);
-		for (int y = world.getHeightBlocks() - 1; y >= 0; y--) {
-			if (BlockTypeMappings.WATER_BLOCKS.contains(world.getBlockId(x, y, z))) {
-				return y + 1;
-			}
-		}
-		return eyeY;
-	}
-
-	private boolean isPlayerHeadUnderwater() {
-		int x = (int) Math.floor(player.x);
-		int z = (int) Math.floor(player.z);
-		return BlockTypeMappings.WATER_BLOCKS.contains(world.getBlockId(x, eyeY, z));
-	}
-
-	private void playRandomFromGroup(String[] group, float depthMultiplier) {
-		if (group.length == 0) {
-			return;
-		}
-
-		String sound = pickVorbisSoundOrNull(group);
-		if (sound == null) {
-			return;
-		}
-		float volume = getVolume(sound) * getUnderwaterVolumeMultiplier() * depthMultiplier;
-		if (volume <= 0.01f) {
-			return;
-		}
-
-		SoundCategory category = AmbianceOptions.category(SoundCategory.WORLD_SOUNDS);
-		mc.sndManager.playSoundAt(
-			sound,
-			category,
-			(float) player.x,
-			(float) player.y,
-			(float) player.z,
-			volume,
-			1.0f
-		);
-	}
-
-	private static String pickVorbisSoundOrNull(String[] group) {
-		for (int attempt = 0; attempt < group.length; attempt++) {
-			String sound = group[RANDOM.nextInt(group.length)];
-			if (isSoundEventVorbis(sound)) {
-				return sound;
-			}
-		}
-		return null;
-	}
-
-	private static boolean isSoundEventVorbis(String soundEventId) {
-		if (soundEventId == null) {
-			return false;
-		}
-		Boolean cached = cachedVorbisAssets.get(soundEventId);
-		if (cached != null) {
-			return cached;
-		}
-
-		String assetPath = soundEventIdToAssetPath(soundEventId);
-		boolean isVorbis = isAssetVorbis(assetPath);
-		cachedVorbisAssets.put(soundEventId, isVorbis);
-
-		if (!isVorbis && !Boolean.TRUE.equals(cachedVorbisWarnings.get(soundEventId))) {
-			cachedVorbisWarnings.put(soundEventId, true);
-			BetterThanAmbiance.LOGGER.warn("Skipping non-Vorbis OGG asset for {}: {}", soundEventId, assetPath);
-		}
-
-		return isVorbis;
-	}
-
-	private static String soundEventIdToAssetPath(String soundEventId) {
-		int index = soundEventId.indexOf(':');
-		String key = index >= 0 ? soundEventId.substring(index + 1) : soundEventId;
-		return "/assets/" + BetterThanAmbiance.MOD_ID + "/sounds/" + key + ".ogg";
-	}
-
-	private static boolean isAssetVorbis(String classpathAssetPath) {
-		try (InputStream in = UnderwaterLayer.class.getResourceAsStream(classpathAssetPath)) {
-			if (in == null) {
-				return false;
-			}
-			byte[] buffer = new byte[4096];
-			int len = in.read(buffer);
-			if (len <= 0) {
-				return false;
-			}
-			for (int i = 0; i <= len - 6; i++) {
-				if (buffer[i] == 'v'
-					&& buffer[i + 1] == 'o'
-					&& buffer[i + 2] == 'r'
-					&& buffer[i + 3] == 'b'
-					&& buffer[i + 4] == 'i'
-					&& buffer[i + 5] == 's') {
-					return true;
-				}
-			}
-			return false;
-		} catch (IOException e) {
-			return false;
-		}
-	}
-
-	private static float getVolume(String sound) {
-		if (AmbianceSounds.UNDERWATER_AMBIENCE.equals(sound)) return 0.65f;
-
-		if (AmbianceSounds.UNDERWATER_BASS_WHALE_1.equals(sound)) return 0.45f;
-		if (AmbianceSounds.UNDERWATER_BASS_WHALE_2.equals(sound)) return 0.50f;
-
-		if (AmbianceSounds.UNDERWATER_CRACKLES_1.equals(sound)) return 0.70f;
-
-		if (AmbianceSounds.UNDERWATER_DRIPLETS_1.equals(sound)) return 0.50f;
-		if (AmbianceSounds.UNDERWATER_DRIPLETS_2.equals(sound)) return 0.50f;
-
-		if (AmbianceSounds.UNDERWATER_DARK_2.equals(sound)) return 0.70f;
-
-		return 1.0f;
-	}
-
-	private float getUnderwaterVolumeMultiplier() {
-		return AmbianceOptions.volume(AmbianceOptions.UNDERWATER_VOLUME);
 	}
 
 	@Override
 	public void reset() {
 		wasUnderwater = false;
-		additionsCooldownTicks = 0;
-		rareCooldownTicks = 0;
-		ultraRareCooldownTicks = 0;
+		Arrays.fill(groupCooldowns, 0);
 		ambienceFadeVolume = 0.0f;
 		ambienceTargetVolume = 0.0f;
 
-		stopAmbience();
+		SoundSystemAccess.stop(LOOP_INSTANCE_ID);
+	}
+
+	/**
+	 * Depth in blocks, where 0 means the head is not in water. The eye block itself counts as the first block; the run
+	 * of water above it is counted until the first block that is not water.
+	 */
+	private static int measureDepth(AmbianceContext ctx) {
+		World world = ctx.world();
+		int eyeY = ctx.eyeY();
+		TilePos pos = new TilePos(ctx.blockX(), eyeY, ctx.blockZ());
+		if (!isWater(world, pos)) {
+			return 0;
+		}
+		return 1 + UnderwaterDepth.waterAbove(eyeY, world.getHeightBlocks(), y -> {
+			pos.y = y;
+			return isWater(world, pos);
+		});
+	}
+
+	/**
+	 * Water is recognised by block identity against the two fluid blocks, not by hardcoded ids, so a reshuffled block
+	 * list cannot silently break the measurement. One reused {@link TilePos} keeps the per-block cost to a field write.
+	 */
+	private static boolean isWater(World world, TilePos pos) {
+		Block<?> block = world.getBlockType(pos);
+		return block != null && isWaterBlockId(block.id());
+	}
+
+	/** Water blocks are the flowing and still fluid blocks registered in {@link Blocks#blocksList}. */
+	private static boolean isWaterBlockId(int blockId) {
+		if (blockId < 0 || blockId >= Blocks.blocksList.length) {
+			return false;
+		}
+		Block<?> block = Blocks.blocksList[blockId];
+		return block == Blocks.FLUID_WATER_FLOWING || block == Blocks.FLUID_WATER_STILL;
+	}
+
+	private void startCooldowns() {
+		UnderwaterSound.Group[] groups = UnderwaterSound.Group.values();
+		for (int index = 0; index < groups.length; index++) {
+			groupCooldowns[index] = AmbianceRandom.betweenInclusive(groups[index].minIntervalTicks(), groups[index].maxIntervalTicks());
+		}
+	}
+
+	private void updateAmbienceLoop(AmbianceContext ctx) {
+		// Without a sound system the loop could be started but neither faded nor stopped, so it is not started at all.
+		if (!SoundSystemAccess.available()) {
+			return;
+		}
+
+		boolean playing = SoundSystemAccess.playing(LOOP_INSTANCE_ID);
+
+		if (ambienceTargetVolume <= TARGET_STOP_THRESHOLD) {
+			if (playing) {
+				ambienceFadeVolume -= FADE_OUT_SPEED;
+				if (ambienceFadeVolume <= 0.0f) {
+					ambienceFadeVolume = 0.0f;
+					SoundSystemAccess.stop(LOOP_INSTANCE_ID);
+				} else {
+					SoundSystemAccess.setVolume(LOOP_INSTANCE_ID, loopVolume());
+				}
+			}
+			return;
+		}
+
+		ambienceFadeVolume = approach(ambienceFadeVolume, ambienceTargetVolume);
+
+		if (playing) {
+			SoundSystemAccess.setVolume(LOOP_INSTANCE_ID, loopVolume());
+			return;
+		}
+
+		if (ambienceFadeVolume <= START_THRESHOLD) {
+			return;
+		}
+		if (!VorbisCheck.isVorbisSoundEvent(LOOP_SOUND_ID)) {
+			return;
+		}
+		SoundEngine soundEngine = ctx.mc().sndManager;
+		if (soundEngine == null) {
+			return;
+		}
+
+		soundEngine.playSoundWithIdAtPos(
+			LOOP_SOUND_ID,
+			AmbianceOptions.category(SoundCategory.WORLD_SOUNDS),
+			(float) ctx.player().x, (float) ctx.player().y, (float) ctx.player().z,
+			START_VOLUME, 1.0f, LOOP_INSTANCE_ID
+		);
+		SoundSystemAccess.setVolume(LOOP_INSTANCE_ID, loopVolume());
+	}
+
+	private float approach(float current, float target) {
+		if (current < target) {
+			return Math.min(current + FADE_IN_SPEED, target);
+		}
+		if (current > target) {
+			return Math.max(current - FADE_OUT_SPEED, target);
+		}
+		return current;
+	}
+
+	private void tickGroup(AmbianceContext ctx, UnderwaterSound.Group group) {
+		int index = group.ordinal();
+		if (groupCooldowns[index]-- > 0) {
+			return;
+		}
+		if (RANDOM.nextFloat() < group.chance()) {
+			playRandomFromGroup(ctx, group);
+		}
+		groupCooldowns[index] = AmbianceRandom.betweenInclusive(group.minIntervalTicks(), group.maxIntervalTicks());
+	}
+
+	private void playRandomFromGroup(AmbianceContext ctx, UnderwaterSound.Group group) {
+		UnderwaterSound sound = UnderwaterSound.random(group, RANDOM);
+		if (sound == null) {
+			return;
+		}
+		float volume = scaledVolume(sound.baseVolume(), ambienceFadeVolume);
+		if (volume <= MIN_AUDIBLE_VOLUME) {
+			return;
+		}
+		SoundEngine soundEngine = ctx.mc().sndManager;
+		if (soundEngine == null) {
+			return;
+		}
+
+		soundEngine.playSoundAt(
+			sound.id(),
+			AmbianceOptions.category(SoundCategory.WORLD_SOUNDS),
+			(float) ctx.player().x, (float) ctx.player().y, (float) ctx.player().z,
+			volume, 1.0f
+		);
+	}
+
+	private float loopVolume() {
+		return scaledVolume(LOOP_BASE_VOLUME, ambienceFadeVolume);
+	}
+
+	/** The one volume chain every underwater sound goes through: base mix, player option, then depth. */
+	private static float scaledVolume(float baseVolume, float depthMultiplier) {
+		return baseVolume * AmbianceOptions.volume(AmbianceOptions.UNDERWATER_VOLUME) * depthMultiplier;
 	}
 }
