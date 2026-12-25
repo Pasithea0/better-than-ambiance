@@ -147,6 +147,46 @@ class SoundDefinitionJsonTest {
 	}
 
 	@Test
+	void aManagedClipParsesItsLengthAndFades() {
+		SoundDefinition sound = GSON.fromJson("{\"name\": \"clip\", \"files\": [\"betterthanambiance:bubbles_1\"],"
+			+ " \"length\": 2400, \"fade-in\": 40, \"fade-out\": 60}", SoundDefinition.class);
+
+		assertEquals(2400, sound.length());
+		assertEquals(40, sound.fadeIn());
+		assertEquals(60, sound.fadeOut());
+	}
+
+	@Test
+	void theCamelCaseFadeSpellingsAreAcceptedToo() {
+		SoundDefinition sound = GSON.fromJson("{\"name\": \"clip\", \"files\": [\"betterthanambiance:bubbles_1\"],"
+			+ " \"length\": 1200, \"fadeIn\": 20, \"fadeOut\": 30}", SoundDefinition.class);
+
+		assertEquals(1200, sound.length());
+		assertEquals(20, sound.fadeIn());
+		assertEquals(30, sound.fadeOut());
+	}
+
+	@Test
+	void aDefinitionWithoutALengthKeepsTheFireAndForgetOneShot() {
+		SoundDefinition sound = GSON.fromJson(
+			"{\"name\": \"bare\", \"files\": [\"betterthanambiance:bubbles_1\"]}", SoundDefinition.class);
+
+		assertEquals(0, sound.length(), "no length means a one-shot, not a zero-tick clip");
+		assertEquals(0, sound.fadeIn());
+		assertEquals(0, sound.fadeOut());
+	}
+
+	@Test
+	void aNegativeLengthOrFadeIsTreatedAsNone() {
+		SoundDefinition sound = GSON.fromJson("{\"name\": \"clip\", \"files\": [\"betterthanambiance:bubbles_1\"],"
+			+ " \"length\": -5, \"fade-in\": -2, \"fade-out\": -3}", SoundDefinition.class);
+
+		assertEquals(0, sound.length());
+		assertEquals(0, sound.fadeIn());
+		assertEquals(0, sound.fadeOut());
+	}
+
+	@Test
 	void aBareDefinitionFallsBackToTheDocumentedDefaults() {
 		SoundDefinition sound = GSON.fromJson(
 			"{\"name\": \"bare\", \"files\": [\"betterthanambiance:bubbles_1\"]}", SoundDefinition.class);
