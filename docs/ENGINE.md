@@ -267,6 +267,15 @@ one per sound definition.
 The rain surface scan stays a scanner, because only it knows which material a rained-on surface is
 made of. It is asked only while a `surface` sound is due, never every tick.
 
+Known simplifications in the migrated data, to revisit when the engine grows:
+
+- Thunder is two sounds (close at offset 16, distant at offset 48) that schedule independently,
+  instead of one roll that picks close or distant. Overlap is possible, and rare.
+- The underwater one-shots use one base volume per group (bubbles 0.9, rare 0.6, ultra 0.8) rather
+  than the old per-file table (0.45 to 0.7). Nesting is unchanged.
+- Wood rain has no uncovered sound, so `files` is empty and only `muffled.files` is filled. That is
+  the first reason the loader allows an empty `files` array.
+
 ## Verification
 
 - Unit tests: JSON parsing of every shipped engine file, condition/range maths, blockgroup
