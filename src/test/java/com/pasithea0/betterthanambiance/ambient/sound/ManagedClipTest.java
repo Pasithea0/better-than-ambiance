@@ -214,4 +214,41 @@ class ManagedClipTest {
 		assertEquals(0.0, clip.gain(-1.0), 0.0);
 		assertEquals(0.0, clip.gain(Double.NaN), 0.0);
 	}
+
+	@Test
+	void resumingRestoresTheFullLength() {
+		ManagedClip clip = clip(400, 40, 60);
+		play(clip, 100);
+
+		clip.beginFadeOut();
+		clip.resume();
+
+		while (clip.elapsed() < 399) {
+			clip.tick();
+		}
+		assertFalse(clip.isFinished(), "a resumed clip must not end at the shortened point");
+		clip.tick();
+		assertTrue(clip.isFinished(), "a resumed clip still ends at its own length");
+	}
+
+	@Test
+	void resumingRampsBackUpInsteadOfJumping() {
+		ManagedClip clip = clip(400, 40, 60);
+		play(clip, 100);
+		assertEquals(1.0, clip.gain(1.0), EPSILON);
+
+		clip.beginFadeOut();
+		clip.tick();
+		double faded = clip.gain(1.0);
+		assertTrue(faded < 1.0, "the fade-out must have started: " + faded);
+
+		clip.resume();
+		clip.tick();
+		double resumed = clip.gain(1.0);
+		assertTrue(resumed < 1.0, "the clip comes back over a ramp, not instantly: " + resumed);
+		assertTrue(resumed < faded, "the ramp starts from silence again: " + resumed);
+
+		play(clip, 60);
+		assertEquals(1.0, clip.gain(1.0), EPSILON);
+	}
 }

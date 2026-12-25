@@ -34,6 +34,9 @@ public final class ManagedClip {
 	private boolean started;
 	private int elapsed;
 
+	/** When set, the clip is ramping back up after a cancelled fade-out; the ramp runs from here. */
+	private int resumedAt = -1;
+
 	/** A clip of {@code length} ticks, fading in over {@code fadeIn} and out over the last {@code fadeOut} ticks. */
 	public ManagedClip(int length, int fadeIn, int fadeOut) {
 		this.length = Math.max(length, 0);
@@ -77,6 +80,19 @@ public final class ManagedClip {
 		end = Math.min(end, elapsed + Math.max(fadeTicks, 0));
 	}
 
+	/**
+	 * Cancels a {@link #beginFadeOut}: the clip plays to its own length again and ramps back up over the fade-out
+	 * window, so a region that blinks off for a moment does not truncate the clip. Calling this on a clip that was never
+	 * shortened changes nothing.
+	 */
+	public void resume() {
+		if (!started || end >= length) {
+			return;
+		}
+		end = length;
+		resumedAt = elapsed;
+	}
+
 	/** Ticks played so far, from 0 up to the clip's end. */
 	public int elapsed() {
 		return elapsed;
@@ -114,7 +130,16 @@ public final class ManagedClip {
 		if (!started || elapsed >= end) {
 			return 0.0;
 		}
-		return DistanceVolume.clamp(wanted * fadeInRamp() * fadeOutRamp());
+		return DistanceVolume.clamp(wanted * fadeInRamp() * fadeOutRamp() * resumeRamp());
+	}
+
+	/** How much of the target is allowed while ramping back up after a cancelled fade-out; 1 when never resumed. */
+	private double resumeRamp() {
+		if (!(fadeOut > 0.0) || resumedAt < 0) {
+			return 1.0;
+		}
+		double ramp = (elapsed - resumedAt) / fadeOut;
+		return ramp < 1.0 ? Math.max(ramp, 0.0) : 1.0;
 	}
 
 	/** How much of the target the fade-in allows right now: 0 at the start, 1 from the end of the fade on. */

@@ -291,6 +291,9 @@ public final class SoundChannel {
 		if (clip != null) {
 			if (wanted) {
 				clipFadeTarget = target;
+				// A region that blinks off for a scan or two shortens the clip; if it is wanted again before the fade
+				// runs out, let the clip play its full length and ramp back up instead of ending early.
+				clip.resume();
 			} else {
 				// The region stopped applying or the sound went inaudible: keep the last audible target and let the
 				// fade-out ramp walk it down, instead of zeroing the gain on this very tick.

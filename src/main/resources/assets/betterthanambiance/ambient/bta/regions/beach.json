@@ -6,13 +6,13 @@
     "features": [
       {
         "group": "water",
-        "min": 0.004
+        "min": 0.003
       }
     ],
     "bad-features": [
       {
         "group": "water",
-        "min": 0.02
+        "min": 0.05
       }
     ],
     "mute-option": "betterthanambiance.oceanEnabled"
@@ -31,7 +31,7 @@
         "min": 150,
         "max": 450
       },
-      "volume": 0.35,
+      "volume": 0.4,
       "volume-option": "betterthanambiance.oceanVolume",
       "files": [
         "betterthanambiance:beach"

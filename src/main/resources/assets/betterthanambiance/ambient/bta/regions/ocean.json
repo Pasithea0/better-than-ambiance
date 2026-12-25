@@ -6,7 +6,7 @@
     "features": [
       {
         "group": "water",
-        "min": 0.015
+        "min": 0.008
       }
     ],
     "mute-option": "betterthanambiance.oceanEnabled"
