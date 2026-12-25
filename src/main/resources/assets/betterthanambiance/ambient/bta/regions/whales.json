@@ -8,7 +8,7 @@
     "features": [
       {
         "group": "water",
-        "min": 0.2
+        "min": 0.05
       }
     ],
     "mute-option": "betterthanambiance.whalesEnabled"
@@ -19,8 +19,8 @@
       "name": "whales",
       "position": "player",
       "interval": {
-        "min": 1200,
-        "max": 3000
+        "min": 800,
+        "max": 2000
       },
       "chance": 0.4,
       "volume": 0.5,

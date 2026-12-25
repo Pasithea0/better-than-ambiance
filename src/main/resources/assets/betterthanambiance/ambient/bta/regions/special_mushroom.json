@@ -15,8 +15,8 @@
       "name": "special_mushroom",
       "position": "player",
       "interval": {
-        "min": 900,
-        "max": 2000
+        "min": 600,
+        "max": 1200
       },
       "chance": 0.5,
       "volume": 0.5,

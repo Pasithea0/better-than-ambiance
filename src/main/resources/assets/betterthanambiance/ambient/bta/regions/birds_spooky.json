@@ -17,8 +17,8 @@
       "name": "birds_spooky",
       "position": "player",
       "interval": {
-        "min": 900,
-        "max": 2000
+        "min": 600,
+        "max": 1500
       },
       "chance": 0.5,
       "volume": 0.45,

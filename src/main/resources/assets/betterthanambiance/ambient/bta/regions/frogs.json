@@ -9,7 +9,7 @@
     "features": [
       {
         "group": "water",
-        "min": 0.02
+        "min": 0.004
       }
     ],
     "mute-option": "betterthanambiance.frogsEnabled"
@@ -20,8 +20,8 @@
       "name": "frogs",
       "position": "player",
       "interval": {
-        "min": 400,
-        "max": 1200
+        "min": 200,
+        "max": 700
       },
       "volume": 0.5,
       "volume-option": "betterthanambiance.frogsVolume",

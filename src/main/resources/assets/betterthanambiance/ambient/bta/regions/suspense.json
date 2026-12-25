@@ -17,8 +17,8 @@
       "name": "suspense",
       "position": "player",
       "interval": {
-        "min": 1400,
-        "max": 3600
+        "min": 900,
+        "max": 2400
       },
       "chance": 0.35,
       "volume": 0.35,

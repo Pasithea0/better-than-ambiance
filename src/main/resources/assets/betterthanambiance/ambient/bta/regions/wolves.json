@@ -15,8 +15,8 @@
       "name": "wolves",
       "position": "player",
       "interval": {
-        "min": 900,
-        "max": 2600
+        "min": 600,
+        "max": 1800
       },
       "chance": 0.45,
       "volume": 0.5,

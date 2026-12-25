@@ -16,8 +16,8 @@
       "name": "wind_height",
       "position": "player",
       "interval": {
-        "min": 500,
-        "max": 1200
+        "min": 300,
+        "max": 800
       },
       "volume": 0.45,
       "volume-option": "betterthanambiance.windVolume",

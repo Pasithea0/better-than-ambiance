@@ -18,8 +18,8 @@
       "name": "cave",
       "position": "player",
       "interval": {
-        "min": 700,
-        "max": 1800
+        "min": 400,
+        "max": 1200
       },
       "volume": 0.5,
       "volume-option": "betterthanambiance.caveVolume",

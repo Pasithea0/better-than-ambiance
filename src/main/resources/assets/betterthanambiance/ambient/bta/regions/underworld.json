@@ -9,7 +9,7 @@
     "features": [
       {
         "group": "lava",
-        "min": 0.05
+        "min": 0.01
       }
     ],
     "mute-option": "betterthanambiance.caveEnabled"
@@ -20,8 +20,8 @@
       "name": "underworld",
       "position": "player",
       "interval": {
-        "min": 900,
-        "max": 2400
+        "min": 600,
+        "max": 1500
       },
       "chance": 0.5,
       "volume": 0.45,

@@ -12,8 +12,8 @@
       "name": "crows",
       "position": "player",
       "interval": {
-        "min": 1200,
-        "max": 3000
+        "min": 700,
+        "max": 1800
       },
       "chance": 0.4,
       "volume": 0.5,

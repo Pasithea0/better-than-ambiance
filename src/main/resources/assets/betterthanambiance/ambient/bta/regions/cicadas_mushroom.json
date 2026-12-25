@@ -15,8 +15,8 @@
       "name": "cicadas_mushroom",
       "position": "player",
       "interval": {
-        "min": 600,
-        "max": 1400
+        "min": 300,
+        "max": 900
       },
       "volume": 0.5,
       "volume-option": "betterthanambiance.cicadasVolume",

@@ -6,7 +6,7 @@
     "features": [
       {
         "group": "water",
-        "min": 0.12
+        "min": 0.03
       }
     ],
     "mute-option": "betterthanambiance.oceanEnabled"
@@ -17,8 +17,8 @@
       "name": "ocean",
       "position": "player",
       "interval": {
-        "min": 800,
-        "max": 1800
+        "min": 400,
+        "max": 1000
       },
       "volume": 0.45,
       "volume-option": "betterthanambiance.oceanVolume",

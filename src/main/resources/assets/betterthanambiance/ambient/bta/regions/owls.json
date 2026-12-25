@@ -15,8 +15,8 @@
       "name": "owls",
       "position": "player",
       "interval": {
-        "min": 600,
-        "max": 1800
+        "min": 400,
+        "max": 1200
       },
       "chance": 0.6,
       "volume": 0.5,

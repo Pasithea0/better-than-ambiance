@@ -15,8 +15,8 @@
       "name": "birds_jungle",
       "position": "player",
       "interval": {
-        "min": 500,
-        "max": 1200
+        "min": 300,
+        "max": 900
       },
       "chance": 0.7,
       "volume": 0.6,

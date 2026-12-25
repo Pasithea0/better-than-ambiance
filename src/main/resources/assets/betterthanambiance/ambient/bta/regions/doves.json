@@ -15,8 +15,8 @@
       "name": "doves",
       "position": "player",
       "interval": {
-        "min": 1400,
-        "max": 3200
+        "min": 800,
+        "max": 2000
       },
       "chance": 0.45,
       "volume": 0.5,

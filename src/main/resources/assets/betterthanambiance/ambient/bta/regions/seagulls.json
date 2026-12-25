@@ -7,7 +7,7 @@
     "features": [
       {
         "group": "water",
-        "min": 0.08
+        "min": 0.02
       }
     ],
     "mute-option": "betterthanambiance.seagullsEnabled"
@@ -18,8 +18,8 @@
       "name": "seagulls",
       "position": "player",
       "interval": {
-        "min": 500,
-        "max": 1400
+        "min": 300,
+        "max": 900
       },
       "volume": 0.5,
       "volume-option": "betterthanambiance.seagullsVolume",
