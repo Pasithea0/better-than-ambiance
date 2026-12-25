@@ -63,6 +63,9 @@ dependencies {
 
 	implementation(libs.commonsLang3)
 	include(libs.commonsLang3)
+
+	testImplementation(libs.junitJupiter)
+	testRuntimeOnly(libs.junitPlatformLauncher)
 }
 java {
 	toolchain {
@@ -110,7 +113,10 @@ tasks {
 		}
 	}
 	withType<Javadoc>().configureEach { options.encoding = "UTF-8" }
-	withType<Test>().configureEach { defaultCharacterEncoding = "UTF-8" }
+	withType<Test>().configureEach {
+		defaultCharacterEncoding = "UTF-8"
+		useJUnitPlatform()
+	}
 	withType<Jar>().configureEach {
 		licenseFile?.let {
 			from(it) {
