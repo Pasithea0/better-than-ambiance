@@ -9,6 +9,7 @@ import com.pasithea0.betterthanambiance.core.AmbianceContext;
 import net.minecraft.core.block.Block;
 import net.minecraft.core.block.Blocks;
 import net.minecraft.core.block.material.Material;
+import net.minecraft.core.block.material.MaterialLiquid;
 import net.minecraft.core.enums.LightLayer;
 import net.minecraft.core.world.World;
 import net.minecraft.core.world.biome.Biome;
@@ -34,8 +35,8 @@ import java.util.Map;
  * no previous snapshot (the first tick of a session) the slow part runs anyway.</p>
  *
  * <p>Every formula lives in a helper without Minecraft types ({@link AirPocketWeights}, {@link AirMath},
- * {@link SkyMath}, {@link BiomeMath}, {@link HeightMath}), because a test may not load a Minecraft class. What is left
- * here is the reading and the looping.</p>
+ * {@link AirPassability}, {@link AirFeatures}, {@link SkyMath}, {@link BiomeMath}, {@link HeightMath}), because a test
+ * may not load a Minecraft class. What is left here is the reading and the looping.</p>
  *
  * <p>Distances in the air pocket scan are Chebyshev distances, matching the cube the breadth-first fill walks; see
  * {@link AirPocketWeights}. The scan allocates nothing per block: a reused {@link BitSet} marks visited positions, the
@@ -270,11 +271,11 @@ public final class BtaEnvironmentScanner implements EnvironmentScanner {
 	}
 
 	/**
-	 * The air pocket: a breadth-first flood fill from the eye through everything that is not solid, capped at
+	 * The air pocket: a breadth-first flood fill from the eye through everything a player could breathe in, capped at
 	 * {@code air-pocket-count} positions. Weighting each visited position by its distance band and dividing by the
 	 * weight of the whole reachable cube gives how large the hollow around the player is; the sky bonus then says
-	 * whether that hollow is open to the weather or buried. Solid blocks on the frontier add to their blockgroup's
-	 * feature strength on the way out.
+	 * whether that hollow is open to the weather or buried. Every block the fill refuses to enter is a face and adds
+	 * to its blockgroup's feature strength on the way out, which now includes the water and lava the fill stops at.
 	 */
 	private void scanAir(World world, int eyeX, int eyeY, int eyeZ, SlowScan scan) {
 		int cap = queue.length;
@@ -344,8 +345,7 @@ public final class BtaEnvironmentScanner implements EnvironmentScanner {
 		scan.air = AirMath.value(visitedWeight, normalizer, skyBonus * skyWeight, settings.airMin(), settings.airMax());
 
 		for (int index = 0; index < featureNames.length; index++) {
-			double strength = normalizer > 0.0 ? featureCounts[index] / normalizer : 0.0;
-			scan.features.put(featureNames[index], clamp01(strength));
+			scan.features.put(featureNames[index], AirFeatures.strength(featureCounts[index], normalizer));
 		}
 	}
 
@@ -407,8 +407,11 @@ public final class BtaEnvironmentScanner implements EnvironmentScanner {
 	}
 
 	/**
-	 * A block the flood fill can walk through: air, anything that does not block motion (plants, torches, rails), and
-	 * liquids, which block motion but are swum through, so a lake is one pocket rather than a floor.
+	 * A block the flood fill can walk through: only what a player could breathe in. Air passes, and so does anything
+	 * that neither blocks motion nor holds a liquid (plants, torches, rails). A liquid does not pass: water and lava
+	 * both report that they do not block motion, so a motion test alone would walk straight through an ocean, never
+	 * reach its floor, and count the sea as air. Stopping at the liquid instead makes it a frontier face, which is
+	 * where {@link #addFeature} counts it.
 	 */
 	private static boolean isPassable(int blockId) {
 		if (blockId < 0 || blockId >= Blocks.blocksList.length) {
@@ -425,10 +428,23 @@ public final class BtaEnvironmentScanner implements EnvironmentScanner {
 			return true;
 		}
 
-		return !material.blocksMotion() || material.isLiquid();
+		return AirPassability.passable(AirPassability.classify(isLiquid(material), material.blocksMotion()));
 	}
 
-	/** Adds the distance weight of a frontier block to every group that holds it. */
+	/**
+	 * Recognises a liquid by its material type rather than by block id, so water, lava, acid and any liquid a mod
+	 * adds are all caught. {@code MaterialLiquid} is the type every liquid material in BTA uses, and {@code
+	 * isLiquid()} is the flag it overrides, so a modded material that only flips the flag is caught as well. Nothing
+	 * here needs the fluid id constants, which keeps the rule working if the block list is reshuffled.
+	 */
+	private static boolean isLiquid(Material material) {
+		return material instanceof MaterialLiquid || material.isLiquid();
+	}
+
+	/**
+	 * Adds the distance weight of a frontier block to every group that holds it. A liquid reaches this on the face
+	 * where the fill stopped, weighted by the same band as any other block the fill cannot walk into.
+	 */
 	private void addFeature(int blockId, int distance) {
 		if (blockId < 0 || blockId >= featureGroupByBlock.length) {
 			return;
@@ -439,14 +455,7 @@ public final class BtaEnvironmentScanner implements EnvironmentScanner {
 			return;
 		}
 
-		int weight = AirPocketWeights.weightFor(distance, bands);
-		if (weight == 0) {
-			return;
-		}
-
-		for (int index : indexes) {
-			featureCounts[index] += weight;
-		}
+		AirFeatures.add(featureCounts, indexes, distance, bands);
 	}
 
 	/** Packed position of a Chebyshev offset inside the visited cube. */
@@ -461,13 +470,6 @@ public final class BtaEnvironmentScanner implements EnvironmentScanner {
 	/** The biome type the settings allow, falling back to the engine's default type. */
 	private String typeOrDefault(String wanted) {
 		return settings.biomeTypes().contains(wanted) ? wanted : settings.defaultBiomeType();
-	}
-
-	private static double clamp01(double value) {
-		if (value <= 0.0) {
-			return 0.0;
-		}
-		return value >= 1.0 ? 1.0 : value;
 	}
 
 	/**
