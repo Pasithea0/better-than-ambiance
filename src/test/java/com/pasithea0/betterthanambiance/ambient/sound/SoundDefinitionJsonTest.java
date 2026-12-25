@@ -92,8 +92,10 @@ class SoundDefinitionJsonTest {
 		assertEquals(4000.0, close.interval().max, EPSILON);
 		assertEquals(0.6, close.chance(), EPSILON);
 		assertEquals(0.4, distant.chance(), EPSILON);
-		assertEquals(5, close.files().length);
-		assertEquals(3, distant.files().length);
+		// One sound event per spread: sounds.json groups the five close files and the three distant ones under
+		// 'thunder_close' and 'thunder_distant', so the engine asks for the event, not for a file index.
+		assertEquals(1, close.files().length);
+		assertEquals(1, distant.files().length);
 		assertEquals(0.9, close.pitch().min, EPSILON);
 		assertEquals(1.1, close.pitch().max, EPSILON);
 		assertNull(close.muffled(), "a nearby sound never has a muffled state");

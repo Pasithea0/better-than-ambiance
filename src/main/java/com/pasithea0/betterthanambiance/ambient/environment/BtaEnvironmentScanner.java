@@ -6,7 +6,6 @@ import com.pasithea0.betterthanambiance.ambient.EngineScanSettings.AirPocketGrou
 import com.pasithea0.betterthanambiance.ambient.block.BlockGroup;
 import com.pasithea0.betterthanambiance.ambient.block.BlockGroups;
 import com.pasithea0.betterthanambiance.core.AmbianceContext;
-import com.pasithea0.betterthanambiance.underwater.UnderwaterDepth;
 import net.minecraft.core.block.Block;
 import net.minecraft.core.block.Blocks;
 import net.minecraft.core.block.material.Material;
@@ -384,7 +383,7 @@ public final class BtaEnvironmentScanner implements EnvironmentScanner {
 			return 0;
 		}
 
-		return 1 + UnderwaterDepth.waterAbove(eyeY, world.getHeightBlocks(), y -> {
+		return 1 + WaterDepth.waterAbove(eyeY, world.getHeightBlocks(), y -> {
 			probePos.y = y;
 			return isWater(world, probePos);
 		});
