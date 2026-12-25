@@ -1,11 +1,9 @@
 # Release Drafter configuration -- https://github.com/release-drafter/release-drafter
 #
 # Every push to 8.0 rewrites a single draft release with the changes since the last release.
-# Publishing that draft tags the version and gives release.yml something to attach the jars to;
-# nothing here publishes on its own.
-#
-# The version scheme is plain semver (2.2.0), so unlike the TU-BTA repo the drafter can compute
-# the tag itself: v$RESOLVED_VERSION. Publishing the draft is enough.
+# Publishing that draft is the whole release: release.yml reads the tag as the version, writes
+# mod_version into gradle.properties, builds and attaches the jars, then commits the version back
+# to 8.0. Nothing here publishes on its own.
 
 tag-prefix: v
 name-template: 'v$RESOLVED_VERSION'
@@ -73,11 +71,13 @@ categories:
   # Catch-all: an empty `when` collects the changes no category above matched.
   - title: ':package: Other changes'
 
-change-template: '- $TITLE @$AUTHOR (#$NUMBER)'
+# v8 template variables: $CHANGE_TITLE / $CHANGE_REFERENCE / $CHANGE_AUTHORS.
+change-template: '- $CHANGE_TITLE ($CHANGE_REFERENCE) $CHANGE_AUTHORS'
 change-title-escapes: '\<*_&'
 
-exclude-labels:
-  - skip-changelog
+# This repository releases straight from commits on 8.0, not through pull requests, so
+# commits have to be collected explicitly; without this the draft says "No changes".
+include-commits: true
 
 template: |
   ## What's New
