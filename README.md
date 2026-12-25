@@ -46,9 +46,9 @@ Extra
 ## Installation
 
 ### Prerequisites
-- **BTA!**
+- **BTA! 8.0.1**
 - [**Babric**](https://github.com/Turnip-Labs/babric-instance-repo/releases)
-- **HalpLibe** (included with Babric)
+- **HalpLibe 6.2.0** or newer (included with Babric)
 
 ### Steps
 1. Download the latest release from the [Releases](https://github.com/Pasithea0/better-than-ambiance/releases) page

@@ -27,7 +27,7 @@ public final class CricketLayer implements AmbianceLayer {
 			return;
 		}
 
-		Block blockUnder = ctx.world().getBlock(ctx.blockX(), ctx.blockY() - 1, ctx.blockZ());
+		Block<?> blockUnder = ctx.world().getBlock(ctx.blockX(), ctx.blockY() - 1, ctx.blockZ());
 		if (blockUnder == null || !blockUnder.hasTag(BlockTags.FIREFLIES_CAN_SPAWN)) {
 			return;
 		}

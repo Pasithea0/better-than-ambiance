@@ -73,11 +73,14 @@ public final class BlockRainMaterials {
 		put(materials, RainMaterial.WATER, 270, Blocks.FLUID_WATER_FLOWING);
 		put(materials, RainMaterial.WATER, 271, Blocks.FLUID_WATER_STILL);
 
-		// Lava: flowing, still, magma, nether coal ore, block of nether coal, wet pumice.
+		// Lava: flowing, still, magma, the netherrack cobbles, nether coal ore, block of nether coal, wet pumice.
 		put(materials, RainMaterial.LAVA, 272, Blocks.FLUID_LAVA_FLOWING);
 		put(materials, RainMaterial.LAVA, 273, Blocks.FLUID_LAVA_STILL);
-		// Id 801 was igneous cobbled netherrack in BTA 7.3; that block is gone in 8.0 and 801 is magma.
 		put(materials, RainMaterial.LAVA, 801, Blocks.MAGMA);
+		// The block the table used to call "igneous cobbled netherrack" is plain cobbled netherrack in BTA 8,
+		// and the old id 801 now belongs to magma. 800 is the block this entry was always meant to name.
+		put(materials, RainMaterial.LAVA, 800, Blocks.COBBLE_NETHERRACK);
+		put(materials, RainMaterial.LAVA, 802, Blocks.COBBLE_NETHERRACK_CRYSTALLINE);
 		put(materials, RainMaterial.LAVA, 420, Blocks.ORE_NETHERCOAL_NETHERRACK);
 		put(materials, RainMaterial.LAVA, 436, Blocks.BLOCK_NETHER_COAL);
 		put(materials, RainMaterial.LAVA, 233, Blocks.PUMICE_WET);
