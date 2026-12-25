@@ -1,0 +1,31 @@
+{
+  "name": "wolves",
+  "priority": 54,
+  "condition": {
+    "day": false,
+    "temperature": {
+      "max": 0.35
+    },
+    "biome-type": "surface",
+    "mute-option": "betterthanambiance.wolvesEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "wolves",
+      "position": "nearby",
+      "offset": 24,
+      "distance-falloff": false,
+      "interval": {
+        "min": 500,
+        "max": 1600
+      },
+      "volume": 0.4,
+      "volume-option": "betterthanambiance.wolvesVolume",
+      "files": [
+        "betterthanambiance:wolves"
+      ],
+      "chance": 0.5
+    }
+  ]
+}

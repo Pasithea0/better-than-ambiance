@@ -1,0 +1,36 @@
+{
+  "name": "birds_day",
+  "priority": 50,
+  "condition": {
+    "day": true,
+    "weather": [
+      "clear"
+    ],
+    "biome-type": "surface",
+    "sky": {
+      "min": 0.2
+    },
+    "mute-option": "betterthanambiance.birdsEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "birds_day",
+      "position": "nearby",
+      "offset": 9,
+      "distance-falloff": false,
+      "length": 400,
+      "fade-in": 40,
+      "fade-out": 60,
+      "interval": {
+        "min": 150,
+        "max": 450
+      },
+      "volume": 0.35,
+      "volume-option": "betterthanambiance.birdsVolume",
+      "files": [
+        "betterthanambiance:birds_day"
+      ]
+    }
+  ]
+}

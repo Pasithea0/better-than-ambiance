@@ -1,0 +1,37 @@
+{
+	"name": "base",
+	"priority": 2,
+	"condition": {
+		"weather": ["rain", "storm"],
+		"weather-intensity": { "min": 0.1 },
+		"biome-type": "surface",
+		"standing-on": "stone",
+		"mute-option": "betterthanambiance.underwaterEnabled"
+	},
+	"sounds": [
+		{
+			"name": "stone_drip",
+			"files": ["betterthanambiance:rain_sounds_stone"],
+			"muffled": {
+				"files": ["betterthanambiance:rain_sounds_stone_muffled"],
+				"volume-option": "betterthanambiance.stoneMuffledVolume"
+			},
+			"position": "surface",
+			"blocks": "stone",
+			"interval": { "min": 25, "max": 40 },
+			"volume": 0.6,
+			"pitch": { "min": 0.8, "max": 1.2 },
+			"distance-falloff": false,
+			"volume-option": "betterthanambiance.stoneRainVolume"
+		},
+		{
+			"name": "wood_drip",
+			"files": [],
+			"muffled": {
+				"files": ["betterthanambiance:rain_sounds_wood_muffled"]
+			},
+			"position": "surface",
+			"blocks": "stone"
+		}
+	]
+}

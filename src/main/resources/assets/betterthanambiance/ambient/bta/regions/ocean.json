@@ -1,0 +1,35 @@
+{
+  "name": "ocean",
+  "priority": 55,
+  "condition": {
+    "biome-type": "surface",
+    "features": [
+      {
+        "group": "water",
+        "min": 0.008
+      }
+    ],
+    "mute-option": "betterthanambiance.oceanEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "ocean",
+      "position": "nearby",
+      "offset": 12,
+      "distance-falloff": false,
+      "length": 400,
+      "fade-in": 50,
+      "fade-out": 80,
+      "interval": {
+        "min": 150,
+        "max": 450
+      },
+      "volume": 0.35,
+      "volume-option": "betterthanambiance.oceanVolume",
+      "files": [
+        "betterthanambiance:ocean"
+      ]
+    }
+  ]
+}

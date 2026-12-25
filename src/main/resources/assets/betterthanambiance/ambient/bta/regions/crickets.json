@@ -1,0 +1,29 @@
+{
+  "name": "crickets",
+  "priority": 30,
+  "condition": {
+    "light": {
+      "max": 3,
+      "fade": 2
+    },
+    "standing-on": "firefly",
+    "mute-option": "betterthanambiance.cricketsEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "crickets_background",
+      "position": "player",
+      "interval": {
+        "min": 200,
+        "max": 200
+      },
+      "chance": 1.0,
+      "files": [
+        "betterthanambiance:crickets_background"
+      ],
+      "volume": 0.4,
+      "volume-option": "betterthanambiance.cricketsVolume"
+    }
+  ]
+}

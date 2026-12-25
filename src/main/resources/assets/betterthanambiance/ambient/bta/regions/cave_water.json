@@ -1,0 +1,38 @@
+{
+  "name": "cave_water",
+  "priority": 61,
+  "condition": {
+    "sky-light": {
+      "max": 4,
+      "fade": 2
+    },
+    "features": [
+      {
+        "group": "water",
+        "min": 0.002
+      }
+    ],
+    "mute-option": "betterthanambiance.caveEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "cave_water",
+      "position": "nearby",
+      "offset": 5,
+      "distance-falloff": false,
+      "length": 300,
+      "fade-in": 40,
+      "fade-out": 60,
+      "interval": {
+        "min": 200,
+        "max": 600
+      },
+      "volume": 0.28,
+      "volume-option": "betterthanambiance.caveVolume",
+      "files": [
+        "betterthanambiance:cave_water"
+      ]
+    }
+  ]
+}

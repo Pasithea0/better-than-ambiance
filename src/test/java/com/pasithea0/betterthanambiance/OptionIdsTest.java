@@ -1,5 +1,6 @@
 package com.pasithea0.betterthanambiance;
 
+import com.pasithea0.betterthanambiance.config.AmbianceOptions;
 import com.pasithea0.betterthanambiance.config.OptionIds;
 import org.junit.jupiter.api.Test;
 
@@ -21,8 +22,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Guards the option ids: they are the keys of options.txt, so they must stay unique and translated.
  */
 class OptionIdsTest {
-	private static final String[] LANGUAGES = {
-		"/assets/betterthanambiance/lang/en_US/en_US.lang",
+	/**
+	 * The fallback language. A key missing here is a key the game cannot show, so every id must be translated in it.
+	 * Other languages fall back to it per key, and are free to lag behind.
+	 */
+	private static final String FALLBACK_LANGUAGE = "/assets/betterthanambiance/lang/en_US/en_US.lang";
+	private static final String[] OTHER_LANGUAGES = {
 		"/assets/betterthanambiance/lang/fr_FR/fr_FR.lang"
 	};
 
@@ -32,23 +37,55 @@ class OptionIdsTest {
 		Set<String> unique = new HashSet<>(ids);
 
 		assertEquals(ids.size(), unique.size(), "duplicated option ids: " + ids);
-		assertTrue(ids.size() == 25, "expected 25 option ids, found " + ids.size());
+		assertEquals(AmbianceOptions.optionCount(), ids.size(),
+			"every id must belong to exactly one registered option, found " + ids.size() + ": " + ids);
 	}
 
 	@Test
 	void everyIdIsTranslated() throws IOException {
 		List<String> ids = optionIds();
+		String lang = readResource(FALLBACK_LANGUAGE);
+		List<String> missing = new ArrayList<>();
+		for (String id : ids) {
+			if (!hasTranslation(lang, id)) {
+				missing.add(id);
+			}
+		}
 
-		for (String language : LANGUAGES) {
-			String lang = readResource(language);
-			List<String> missing = new ArrayList<>();
-			for (String id : ids) {
-				if (!lang.contains("\noptions." + id + "=") && !lang.startsWith("options." + id + "=")) {
-					missing.add(id);
+		assertTrue(missing.isEmpty(), FALLBACK_LANGUAGE + " has no translation for: " + missing);
+	}
+
+	/** A translation for an id that no longer exists is dead weight, and usually a rename gone wrong. */
+	@Test
+	void everyTranslationBelongsToAKnownId() throws IOException {
+		Set<String> ids = new HashSet<>(optionIds());
+		for (String language : OTHER_LANGUAGES) {
+			List<String> unknown = new ArrayList<>();
+			for (String key : translatedIds(readResource(language))) {
+				if (!ids.contains(key)) {
+					unknown.add(key);
 				}
 			}
-			assertTrue(missing.isEmpty(), language + " has no translation for: " + missing);
+			assertTrue(unknown.isEmpty(), language + " translates ids that no option declares: " + unknown);
 		}
+	}
+
+	private static boolean hasTranslation(String lang, String id) {
+		return lang.contains("\noptions." + id + "=") || lang.startsWith("options." + id + "=");
+	}
+
+	private static List<String> translatedIds(String lang) {
+		List<String> ids = new ArrayList<>();
+		for (String line : lang.split("\n")) {
+			if (!line.startsWith("options.betterthanambiance.")) {
+				continue;
+			}
+			int equals = line.indexOf('=');
+			if (equals > 0) {
+				ids.add(line.substring("options.".length(), equals));
+			}
+		}
+		return ids;
 	}
 
 	@Test

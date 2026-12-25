@@ -1,0 +1,38 @@
+{
+  "name": "frogs",
+  "priority": 53,
+  "condition": {
+    "day": false,
+    "temperature": {
+      "min": 0.6
+    },
+    "features": [
+      {
+        "group": "water",
+        "min": 0.002
+      }
+    ],
+    "mute-option": "betterthanambiance.frogsEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "frogs",
+      "position": "nearby",
+      "offset": 7,
+      "distance-falloff": false,
+      "length": 250,
+      "fade-in": 40,
+      "fade-out": 60,
+      "interval": {
+        "min": 200,
+        "max": 700
+      },
+      "volume": 0.3,
+      "volume-option": "betterthanambiance.frogsVolume",
+      "files": [
+        "betterthanambiance:frogs"
+      ]
+    }
+  ]
+}

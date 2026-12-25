@@ -1,0 +1,56 @@
+{
+  "name": "thunder",
+  "priority": 20,
+  "condition": {
+    "weather": [
+      "storm"
+    ],
+    "weather-intensity": {
+      "min": 0.4
+    },
+    "mute-option": "betterthanambiance.thunderEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "thunder_close",
+      "position": "nearby",
+      "offset": 16,
+      "distance-falloff": false,
+      "interval": {
+        "min": 600,
+        "max": 4000
+      },
+      "chance": 0.6,
+      "files": [
+        "betterthanambiance:thunder_close"
+      ],
+      "volume": 0.9,
+      "pitch": {
+        "min": 0.9,
+        "max": 1.1
+      },
+      "volume-option": "betterthanambiance.thunderVolume"
+    },
+    {
+      "name": "thunder_distant",
+      "position": "nearby",
+      "offset": 48,
+      "distance-falloff": false,
+      "interval": {
+        "min": 600,
+        "max": 4000
+      },
+      "chance": 0.4,
+      "files": [
+        "betterthanambiance:thunder_distant"
+      ],
+      "volume": 0.8,
+      "pitch": {
+        "min": 0.9,
+        "max": 1.1
+      },
+      "volume-option": "betterthanambiance.thunderVolume"
+    }
+  ]
+}

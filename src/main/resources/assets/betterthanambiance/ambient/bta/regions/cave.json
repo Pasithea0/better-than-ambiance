@@ -1,0 +1,36 @@
+{
+  "name": "cave",
+  "priority": 60,
+  "condition": {
+    "sky-light": {
+      "max": 5,
+      "fade": 2
+    },
+    "relative-height": {
+      "max": -8,
+      "fade": 5
+    },
+    "mute-option": "betterthanambiance.caveEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "cave",
+      "position": "nearby",
+      "offset": 6,
+      "distance-falloff": false,
+      "length": 450,
+      "fade-in": 60,
+      "fade-out": 80,
+      "interval": {
+        "min": 250,
+        "max": 800
+      },
+      "volume": 0.32,
+      "volume-option": "betterthanambiance.caveVolume",
+      "files": [
+        "betterthanambiance:cave"
+      ]
+    }
+  ]
+}

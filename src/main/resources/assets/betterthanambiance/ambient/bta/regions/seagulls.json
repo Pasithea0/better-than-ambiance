@@ -1,0 +1,34 @@
+{
+  "name": "seagulls",
+  "priority": 54,
+  "condition": {
+    "day": true,
+    "biome-type": "surface",
+    "features": [
+      {
+        "group": "water",
+        "min": 0.01
+      }
+    ],
+    "mute-option": "betterthanambiance.seagullsEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "seagulls",
+      "position": "nearby",
+      "offset": 16,
+      "distance-falloff": false,
+      "interval": {
+        "min": 400,
+        "max": 1200
+      },
+      "volume": 0.4,
+      "volume-option": "betterthanambiance.seagullsVolume",
+      "files": [
+        "betterthanambiance:seagulls"
+      ],
+      "chance": 0.6
+    }
+  ]
+}

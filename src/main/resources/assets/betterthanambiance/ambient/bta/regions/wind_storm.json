@@ -1,0 +1,34 @@
+{
+  "name": "wind_storm",
+  "priority": 52,
+  "condition": {
+    "weather": [
+      "storm"
+    ],
+    "underwater": {
+      "max": 0
+    },
+    "mute-option": "betterthanambiance.windEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "wind_heavy",
+      "position": "nearby",
+      "offset": 0,
+      "distance-falloff": false,
+      "length": 400,
+      "fade-in": 40,
+      "fade-out": 70,
+      "interval": {
+        "min": 150,
+        "max": 450
+      },
+      "volume": 0.3,
+      "volume-option": "betterthanambiance.windVolume",
+      "files": [
+        "betterthanambiance:wind_heavy"
+      ]
+    }
+  ]
+}

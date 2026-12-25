@@ -1,4 +1,464 @@
 {
+  "beach": {
+    "subtitle": "subtitles.betterthanambiance.beach",
+    "sounds": [
+      {
+        "name": "as/water/beach.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/water/beach2.ogg",
+        "stream": true
+      }
+    ]
+  },
+  "birds_day": {
+    "subtitle": "subtitles.betterthanambiance.birds_day",
+    "sounds": [
+      {
+        "name": "as/animals/bird/bird-ambience1.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/bird/bird-ambience2.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/bird/bird-ambience3.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/bird/bird-ambience4.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/bird/bird-ambience5.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/bird/bird-ambience6.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/bird/bird-ambience7.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/bird/bird-ambience8.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/bird/bird-ambience9.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/bird/bird-ambience10.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/bird/bird-ambience11.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/bird/bird-ambience-warm1.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/bird/bird-ambience-warm2.ogg",
+        "stream": true
+      }
+    ]
+  },
+  "birds_jungle": {
+    "subtitle": "subtitles.betterthanambiance.birds_jungle",
+    "sounds": [
+      {
+        "name": "as/animals/bird/bird-ambience-jungle.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/bird/bird-ambience-jungle2.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/bird/bird-ambience-jungle-night.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/bird/bird-ambience-jungle-night2.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/bird/bird-ambience-huge1.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/bird/bird-ambience-huge2.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/bird/bird-ambience-huge3.ogg",
+        "stream": true
+      }
+    ]
+  },
+  "birds_spooky": {
+    "subtitle": "subtitles.betterthanambiance.birds_spooky",
+    "sounds": [
+      {
+        "name": "as/animals/bird/bird-ambience-spooky.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/bird/bird-ambience-spooky2.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/bird/bird-ambience-spooky3.ogg",
+        "stream": true
+      }
+    ]
+  },
+  "bubbles_1": {
+    "subtitle": "subtitles.betterthanambiance.bubbles_1",
+    "sounds": [
+      "bubbles_1.ogg"
+    ]
+  },
+  "bubbles_2": {
+    "subtitle": "subtitles.betterthanambiance.bubbles_2",
+    "sounds": [
+      "bubbles_2.ogg"
+    ]
+  },
+  "bubbles_3": {
+    "subtitle": "subtitles.betterthanambiance.bubbles_3",
+    "sounds": [
+      "bubbles_3.ogg"
+    ]
+  },
+  "bubbles_4": {
+    "subtitle": "subtitles.betterthanambiance.bubbles_4",
+    "sounds": [
+      "bubbles_4.ogg"
+    ]
+  },
+  "bubbles_5": {
+    "subtitle": "subtitles.betterthanambiance.bubbles_5",
+    "sounds": [
+      "bubbles_5.ogg"
+    ]
+  },
+  "bubbles_6": {
+    "subtitle": "subtitles.betterthanambiance.bubbles_6",
+    "sounds": [
+      "bubbles_6.ogg"
+    ]
+  },
+  "cave": {
+    "subtitle": "subtitles.betterthanambiance.cave",
+    "sounds": [
+      {
+        "name": "as/cave/cave1.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/cave/cave2.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/cave/cave3.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/cave/cave-large1.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/cave/cave-large2.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/cave/cave-lush.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/cave/cave-sulfur.ogg",
+        "stream": true
+      }
+    ]
+  },
+  "cave_deep": {
+    "subtitle": "subtitles.betterthanambiance.cave_deep",
+    "sounds": [
+      {
+        "name": "as/cave/cave-deep1.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/cave/cave-deep2.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/cave/deep-dark.ogg",
+        "stream": true
+      }
+    ]
+  },
+  "cave_water": {
+    "subtitle": "subtitles.betterthanambiance.cave_water",
+    "sounds": [
+      {
+        "name": "as/cave/cave-water1.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/cave/cave-water2.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/cave/cave-water3.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/cave/cave-water4.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/cave/cave-water5.ogg",
+        "stream": true
+      }
+    ]
+  },
+  "cicadas": {
+    "subtitle": "subtitles.betterthanambiance.cicadas",
+    "sounds": [
+      {
+        "name": "as/animals/cicadas/cicadas.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/cicadas/cicadas-night.ogg",
+        "stream": true
+      }
+    ]
+  },
+  "cicadas_desert": {
+    "subtitle": "subtitles.betterthanambiance.cicadas_desert",
+    "sounds": [
+      {
+        "name": "as/animals/cicadas/cicadas-desert1.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/cicadas/cicadas-desert2.ogg",
+        "stream": true
+      }
+    ]
+  },
+  "crickets_1": {
+    "subtitle": "subtitles.betterthanambiance.crickets_1",
+    "sounds": [
+      "crickets_1.ogg"
+    ]
+  },
+  "crickets_2": {
+    "subtitle": "subtitles.betterthanambiance.crickets_2",
+    "sounds": [
+      "crickets_2.ogg"
+    ]
+  },
+  "crickets_background": {
+    "subtitle": "subtitles.betterthanambiance.crickets_background",
+    "sounds": [
+      "crickets_background.ogg"
+    ]
+  },
+  "crows": {
+    "subtitle": "subtitles.betterthanambiance.crows",
+    "sounds": [
+      {
+        "name": "as/animals/crow/crow1.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/crow/crow2.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/crow/crow3.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/crow/crow4.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/crow/crow5.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/crow/crow6.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/crow/crow7.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/crow/crow8.ogg",
+        "stream": true
+      }
+    ]
+  },
+  "doves": {
+    "subtitle": "subtitles.betterthanambiance.doves",
+    "sounds": [
+      {
+        "name": "as/animals/dove/mouring_dove1.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/dove/mouring_dove2.ogg",
+        "stream": true
+      }
+    ]
+  },
+  "frogs": {
+    "subtitle": "subtitles.betterthanambiance.frogs",
+    "sounds": [
+      {
+        "name": "as/animals/frog/frog1.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/frog/frog2.ogg",
+        "stream": true
+      }
+    ]
+  },
+  "frogs_cave": {
+    "subtitle": "subtitles.betterthanambiance.frogs_cave",
+    "sounds": [
+      {
+        "name": "as/animals/frog/frog-cave1.ogg",
+        "stream": true
+      }
+    ]
+  },
+  "ocean": {
+    "subtitle": "subtitles.betterthanambiance.ocean",
+    "sounds": [
+      {
+        "name": "as/water/ocean.ogg",
+        "stream": true
+      }
+    ]
+  },
+  "owls": {
+    "subtitle": "subtitles.betterthanambiance.owls",
+    "sounds": [
+      {
+        "name": "as/animals/owl/owl1.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/owl/owl2.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/owl/owl3.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/owl/owl4.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/owl/owl5.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/owl/owl6.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/owl/owl7.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/owl/owl8.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/owl/owl9.ogg",
+        "stream": true
+      }
+    ]
+  },
+  "rain_sounds_fabric": {
+    "subtitle": "subtitles.betterthanambiance.rain_sounds_fabric",
+    "sounds": [
+      "rain_sounds_fabric_1.ogg",
+      "rain_sounds_fabric_2.ogg",
+      "rain_sounds_fabric_3.ogg"
+    ]
+  },
+  "rain_sounds_fabric_muffled": {
+    "subtitle": "subtitles.betterthanambiance.rain_sounds_fabric_muffled",
+    "sounds": [
+      "rain_sounds_fabric_muffled_1.ogg",
+      "rain_sounds_fabric_muffled_2.ogg",
+      "rain_sounds_fabric_muffled_3.ogg",
+      "rain_sounds_fabric_muffled_4.ogg"
+    ]
+  },
+  "rain_sounds_fabric_thin": {
+    "subtitle": "subtitles.betterthanambiance.rain_sounds_fabric_thin",
+    "sounds": [
+      "rain_sounds_fabric_thin_1.ogg"
+    ]
+  },
+  "rain_sounds_foliage": {
+    "subtitle": "subtitles.betterthanambiance.rain_sounds_foliage",
+    "sounds": [
+      "rain_sounds_foliage_1.ogg",
+      "rain_sounds_foliage_2.ogg",
+      "rain_sounds_foliage_3.ogg",
+      "rain_sounds_foliage_4.ogg"
+    ]
+  },
+  "rain_sounds_glass": {
+    "subtitle": "subtitles.betterthanambiance.rain_sounds_glass",
+    "sounds": [
+      "rain_sounds_glass_1.ogg",
+      "rain_sounds_glass_2.ogg",
+      "rain_sounds_glass_3.ogg",
+      "rain_sounds_glass_4.ogg",
+      "rain_sounds_glass_5.ogg",
+      "rain_sounds_glass_6.ogg"
+    ]
+  },
+  "rain_sounds_glass_muffled": {
+    "subtitle": "subtitles.betterthanambiance.rain_sounds_glass_muffled",
+    "sounds": [
+      "rain_sounds_glass_muffled_1.ogg",
+      "rain_sounds_glass_muffled_2.ogg",
+      "rain_sounds_glass_muffled_3.ogg",
+      "rain_sounds_glass_muffled_4.ogg",
+      "rain_sounds_glass_muffled_5.ogg"
+    ]
+  },
+  "rain_sounds_lava": {
+    "subtitle": "subtitles.betterthanambiance.rain_sounds_lava",
+    "sounds": [
+      "rain_sounds_lava_1.ogg",
+      "rain_sounds_lava_2.ogg",
+      "rain_sounds_lava_3.ogg",
+      "rain_sounds_lava_4.ogg",
+      "rain_sounds_lava_5.ogg"
+    ]
+  },
   "rain_sounds_metal": {
     "subtitle": "subtitles.betterthanambiance.rain_sounds_metal",
     "sounds": [
@@ -25,96 +485,6 @@
       "rain_sounds_metal_thin_2.ogg"
     ]
   },
-  "rain_sounds_fabric": {
-    "subtitle": "subtitles.betterthanambiance.rain_sounds_fabric",
-    "sounds": [
-      "rain_sounds_fabric_1.ogg",
-      "rain_sounds_fabric_2.ogg",
-      "rain_sounds_fabric_3.ogg"
-    ]
-  },
-  "rain_sounds_fabric_muffled": {
-    "subtitle": "subtitles.betterthanambiance.rain_sounds_fabric_muffled",
-    "sounds": [
-      "rain_sounds_fabric_muffled_1.ogg",
-      "rain_sounds_fabric_muffled_2.ogg",
-      "rain_sounds_fabric_muffled_3.ogg",
-      "rain_sounds_fabric_muffled_4.ogg"
-    ]
-  },
-  "rain_sounds_fabric_thin": {
-    "subtitle": "subtitles.betterthanambiance.rain_sounds_fabric_thin",
-    "sounds": [
-      "rain_sounds_fabric_thin_1.ogg"
-    ]
-  },
-  "rain_sounds_glass": {
-    "subtitle": "subtitles.betterthanambiance.rain_sounds_glass",
-    "sounds": [
-      "rain_sounds_glass_1.ogg",
-      "rain_sounds_glass_2.ogg",
-      "rain_sounds_glass_3.ogg",
-      "rain_sounds_glass_4.ogg",
-      "rain_sounds_glass_5.ogg",
-      "rain_sounds_glass_6.ogg"
-    ]
-  },
-  "rain_sounds_glass_muffled": {
-    "subtitle": "subtitles.betterthanambiance.rain_sounds_glass_muffled",
-    "sounds": [
-      "rain_sounds_glass_muffled_1.ogg",
-      "rain_sounds_glass_muffled_2.ogg",
-      "rain_sounds_glass_muffled_3.ogg",
-      "rain_sounds_glass_muffled_4.ogg",
-      "rain_sounds_glass_muffled_5.ogg"
-    ]
-  },
-  "rain_sounds_foliage": {
-    "subtitle": "subtitles.betterthanambiance.rain_sounds_foliage",
-    "sounds": [
-      "rain_sounds_foliage_1.ogg",
-      "rain_sounds_foliage_2.ogg",
-      "rain_sounds_foliage_3.ogg",
-      "rain_sounds_foliage_4.ogg"
-    ]
-  },
-  "rain_sounds_water": {
-    "subtitle": "subtitles.betterthanambiance.rain_sounds_water",
-    "sounds": [
-      "rain_sounds_water_1.ogg",
-      "rain_sounds_water_2.ogg",
-      "rain_sounds_water_3.ogg"
-    ]
-  },
-  "rain_sounds_stone": {
-    "subtitle": "subtitles.betterthanambiance.rain_sounds_stone",
-    "sounds": [
-      "rain_sounds_stone_1.ogg",
-      "rain_sounds_stone_2.ogg"
-    ]
-  },
-  "rain_sounds_stone_muffled": {
-    "subtitle": "subtitles.betterthanambiance.rain_sounds_stone_muffled",
-    "sounds": [
-      "rain_sounds_stone_muffled_1.ogg",
-      "rain_sounds_stone_muffled_2.ogg"
-    ]
-  },
-  "rain_sounds_wood_muffled": {
-    "subtitle": "subtitles.betterthanambiance.rain_sounds_wood_muffled",
-    "sounds": [
-      "rain_sounds_wood_muffled_1.ogg",
-      "rain_sounds_wood_muffled_2.ogg",
-      "rain_sounds_wood_muffled_3.ogg"
-    ]
-  },
-  "rain_sounds_plastic": {
-    "subtitle": "subtitles.betterthanambiance.rain_sounds_plastic",
-    "sounds": [
-      "rain_sounds_plastic_1.ogg",
-      "rain_sounds_plastic_2.ogg"
-    ]
-  },
   "rain_sounds_noteblock": {
     "subtitle": "subtitles.betterthanambiance.rain_sounds_noteblock",
     "sounds": [
@@ -136,14 +506,97 @@
       "rain_sounds_noteblock_16.ogg"
     ]
   },
-  "rain_sounds_lava": {
-    "subtitle": "subtitles.betterthanambiance.rain_sounds_lava",
+  "rain_sounds_plastic": {
+    "subtitle": "subtitles.betterthanambiance.rain_sounds_plastic",
     "sounds": [
-      "rain_sounds_lava_1.ogg",
-      "rain_sounds_lava_2.ogg",
-      "rain_sounds_lava_3.ogg",
-      "rain_sounds_lava_4.ogg",
-      "rain_sounds_lava_5.ogg"
+      "rain_sounds_plastic_1.ogg",
+      "rain_sounds_plastic_2.ogg"
+    ]
+  },
+  "rain_sounds_stone": {
+    "subtitle": "subtitles.betterthanambiance.rain_sounds_stone",
+    "sounds": [
+      "rain_sounds_stone_1.ogg",
+      "rain_sounds_stone_2.ogg"
+    ]
+  },
+  "rain_sounds_stone_muffled": {
+    "subtitle": "subtitles.betterthanambiance.rain_sounds_stone_muffled",
+    "sounds": [
+      "rain_sounds_stone_muffled_1.ogg",
+      "rain_sounds_stone_muffled_2.ogg"
+    ]
+  },
+  "rain_sounds_water": {
+    "subtitle": "subtitles.betterthanambiance.rain_sounds_water",
+    "sounds": [
+      "rain_sounds_water_1.ogg",
+      "rain_sounds_water_2.ogg",
+      "rain_sounds_water_3.ogg"
+    ]
+  },
+  "rain_sounds_wood_muffled": {
+    "subtitle": "subtitles.betterthanambiance.rain_sounds_wood_muffled",
+    "sounds": [
+      "rain_sounds_wood_muffled_1.ogg",
+      "rain_sounds_wood_muffled_2.ogg",
+      "rain_sounds_wood_muffled_3.ogg"
+    ]
+  },
+  "seagulls": {
+    "subtitle": "subtitles.betterthanambiance.seagulls",
+    "sounds": [
+      {
+        "name": "as/animals/seagull/seagull1.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/seagull/seagull2.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/seagull/seagull3.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/seagull/seagull4.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/seagull/seagull5.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/seagull/seagull-long.ogg",
+        "stream": true
+      }
+    ]
+  },
+  "suspense_end": {
+    "subtitle": "subtitles.betterthanambiance.suspense_end",
+    "sounds": [
+      {
+        "name": "as/suspense/end.ogg",
+        "stream": true
+      }
+    ]
+  },
+  "suspense_nether": {
+    "subtitle": "subtitles.betterthanambiance.suspense_nether",
+    "sounds": [
+      {
+        "name": "as/suspense/nether.ogg",
+        "stream": true
+      }
+    ]
+  },
+  "suspense_pale": {
+    "subtitle": "subtitles.betterthanambiance.suspense_pale",
+    "sounds": [
+      {
+        "name": "as/suspense/pale-garden.ogg",
+        "stream": true
+      }
     ]
   },
   "thunder_close": {
@@ -166,94 +619,208 @@
   },
   "underwater_ambience": {
     "subtitle": "subtitles.betterthanambiance.underwater_ambience",
-    "sounds": ["underwater_ambience.ogg"]
-  },
-  "bubbles_1": {
-    "subtitle": "subtitles.betterthanambiance.bubbles_1",
-    "sounds": ["bubbles_1.ogg"]
-  },
-  "bubbles_2": {
-    "subtitle": "subtitles.betterthanambiance.bubbles_2",
-    "sounds": ["bubbles_2.ogg"]
-  },
-  "bubbles_3": {
-    "subtitle": "subtitles.betterthanambiance.bubbles_3",
-    "sounds": ["bubbles_3.ogg"]
-  },
-  "bubbles_4": {
-    "subtitle": "subtitles.betterthanambiance.bubbles_4",
-    "sounds": ["bubbles_4.ogg"]
-  },
-  "bubbles_5": {
-    "subtitle": "subtitles.betterthanambiance.bubbles_5",
-    "sounds": ["bubbles_5.ogg"]
-  },
-  "bubbles_6": {
-    "subtitle": "subtitles.betterthanambiance.bubbles_6",
-    "sounds": ["bubbles_6.ogg"]
+    "sounds": [
+      "underwater_ambience.ogg"
+    ]
   },
   "underwater_animal_1": {
     "subtitle": "subtitles.betterthanambiance.underwater_animal_1",
-    "sounds": ["underwater_animal_1.ogg"]
+    "sounds": [
+      "underwater_animal_1.ogg"
+    ]
   },
   "underwater_animal_2": {
     "subtitle": "subtitles.betterthanambiance.underwater_animal_2",
-    "sounds": ["underwater_animal_2.ogg"]
+    "sounds": [
+      "underwater_animal_2.ogg"
+    ]
   },
   "underwater_bass_whale_1": {
     "subtitle": "subtitles.betterthanambiance.underwater_bass_whale_1",
-    "sounds": ["underwater_bass_whale_1.ogg"]
+    "sounds": [
+      "underwater_bass_whale_1.ogg"
+    ]
   },
   "underwater_bass_whale_2": {
     "subtitle": "subtitles.betterthanambiance.underwater_bass_whale_2",
-    "sounds": ["underwater_bass_whale_2.ogg"]
+    "sounds": [
+      "underwater_bass_whale_2.ogg"
+    ]
   },
   "underwater_crackles_1": {
     "subtitle": "subtitles.betterthanambiance.underwater_crackles_1",
-    "sounds": ["underwater_crackles_1.ogg"]
+    "sounds": [
+      "underwater_crackles_1.ogg"
+    ]
   },
   "underwater_crackles_2": {
     "subtitle": "subtitles.betterthanambiance.underwater_crackles_2",
-    "sounds": ["underwater_crackles_2.ogg"]
-  },
-  "underwater_driplets_1": {
-    "subtitle": "subtitles.betterthanambiance.underwater_driplets_1",
-    "sounds": ["underwater_driplets_1.ogg"]
-  },
-  "underwater_driplets_2": {
-    "subtitle": "subtitles.betterthanambiance.underwater_driplets_2",
-    "sounds": ["underwater_driplets_2.ogg"]
-  },
-  "underwater_earth_crack": {
-    "subtitle": "subtitles.betterthanambiance.underwater_earth_crack",
-    "sounds": ["underwater_earth_crack.ogg"]
+    "sounds": [
+      "underwater_crackles_2.ogg"
+    ]
   },
   "underwater_dark_1": {
     "subtitle": "subtitles.betterthanambiance.underwater_dark_1",
-    "sounds": ["underwater_dark_1.ogg"]
+    "sounds": [
+      "underwater_dark_1.ogg"
+    ]
   },
   "underwater_dark_2": {
     "subtitle": "subtitles.betterthanambiance.underwater_dark_2",
-    "sounds": ["underwater_dark_2.ogg"]
+    "sounds": [
+      "underwater_dark_2.ogg"
+    ]
   },
   "underwater_dark_3": {
     "subtitle": "subtitles.betterthanambiance.underwater_dark_3",
-    "sounds": ["underwater_dark_3.ogg"]
+    "sounds": [
+      "underwater_dark_3.ogg"
+    ]
   },
   "underwater_dark_4": {
     "subtitle": "subtitles.betterthanambiance.underwater_dark_4",
-    "sounds": ["underwater_dark_4.ogg"]
+    "sounds": [
+      "underwater_dark_4.ogg"
+    ]
   },
-  "crickets_background": {
-    "subtitle": "subtitles.betterthanambiance.crickets_background",
-    "sounds": ["crickets_background.ogg"]
+  "underwater_driplets_1": {
+    "subtitle": "subtitles.betterthanambiance.underwater_driplets_1",
+    "sounds": [
+      "underwater_driplets_1.ogg"
+    ]
   },
-  "crickets_1": {
-    "subtitle": "subtitles.betterthanambiance.crickets_1",
-    "sounds": ["crickets_1.ogg"]
+  "underwater_driplets_2": {
+    "subtitle": "subtitles.betterthanambiance.underwater_driplets_2",
+    "sounds": [
+      "underwater_driplets_2.ogg"
+    ]
   },
-  "crickets_2": {
-    "subtitle": "subtitles.betterthanambiance.crickets_2",
-    "sounds": ["crickets_2.ogg"]
+  "underwater_earth_crack": {
+    "subtitle": "subtitles.betterthanambiance.underwater_earth_crack",
+    "sounds": [
+      "underwater_earth_crack.ogg"
+    ]
+  },
+  "underworld": {
+    "subtitle": "subtitles.betterthanambiance.underworld",
+    "sounds": [
+      {
+        "name": "as/cave/underworld.ogg",
+        "stream": true
+      }
+    ]
+  },
+  "whales": {
+    "subtitle": "subtitles.betterthanambiance.whales",
+    "sounds": [
+      {
+        "name": "as/animals/whale/whale1.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/whale/whale2.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/whale/whale3.ogg",
+        "stream": true
+      }
+    ]
+  },
+  "wind_heavy": {
+    "subtitle": "subtitles.betterthanambiance.wind_heavy",
+    "sounds": [
+      {
+        "name": "as/wind/heavy-wind.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/wind/heavy-wind2.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/wind/howling-wind.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/wind/mesa.ogg",
+        "stream": true
+      }
+    ]
+  },
+  "wind_leaves": {
+    "subtitle": "subtitles.betterthanambiance.wind_leaves",
+    "sounds": [
+      {
+        "name": "as/wind/wind-in-leaves.ogg",
+        "stream": true
+      }
+    ]
+  },
+  "wind_light": {
+    "subtitle": "subtitles.betterthanambiance.wind_light",
+    "sounds": [
+      {
+        "name": "as/wind/light-wind.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/wind/light-wind2.ogg",
+        "stream": true
+      }
+    ]
+  },
+  "wolves": {
+    "subtitle": "subtitles.betterthanambiance.wolves",
+    "sounds": [
+      {
+        "name": "as/animals/wolf/wolf1.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/wolf/wolf2.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/wolf/wolf3.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/wolf/wolf4.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/wolf/wolf5.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/wolf/wolf6.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/wolf/wolf7.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/wolf/wolf8.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/wolf/wolf9.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/wolf/wolf10.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/wolf/long-wolf1.ogg",
+        "stream": true
+      },
+      {
+        "name": "as/animals/wolf/long-wolf2.ogg",
+        "stream": true
+      }
+    ]
   }
 }

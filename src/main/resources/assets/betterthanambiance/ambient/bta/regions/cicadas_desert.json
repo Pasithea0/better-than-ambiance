@@ -1,0 +1,35 @@
+{
+  "name": "cicadas_desert",
+  "priority": 52,
+  "condition": {
+    "day": true,
+    "weather": [
+      "clear"
+    ],
+    "temperature": {
+      "min": 0.9
+    },
+    "mute-option": "betterthanambiance.cicadasEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "cicadas_desert",
+      "position": "nearby",
+      "offset": 8,
+      "distance-falloff": false,
+      "length": 300,
+      "fade-in": 40,
+      "fade-out": 60,
+      "interval": {
+        "min": 200,
+        "max": 600
+      },
+      "volume": 0.3,
+      "volume-option": "betterthanambiance.cicadasVolume",
+      "files": [
+        "betterthanambiance:cicadas_desert"
+      ]
+    }
+  ]
+}

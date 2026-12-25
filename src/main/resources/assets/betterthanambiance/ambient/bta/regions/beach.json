@@ -1,0 +1,41 @@
+{
+  "name": "beach",
+  "priority": 56,
+  "condition": {
+    "biome-type": "surface",
+    "features": [
+      {
+        "group": "water",
+        "min": 0.003
+      }
+    ],
+    "bad-features": [
+      {
+        "group": "water",
+        "min": 0.05
+      }
+    ],
+    "mute-option": "betterthanambiance.oceanEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "beach",
+      "position": "nearby",
+      "offset": 12,
+      "distance-falloff": false,
+      "length": 400,
+      "fade-in": 50,
+      "fade-out": 80,
+      "interval": {
+        "min": 150,
+        "max": 450
+      },
+      "volume": 0.4,
+      "volume-option": "betterthanambiance.oceanVolume",
+      "files": [
+        "betterthanambiance:beach"
+      ]
+    }
+  ]
+}

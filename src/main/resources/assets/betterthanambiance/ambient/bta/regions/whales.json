@@ -1,0 +1,29 @@
+{
+  "name": "whales",
+  "priority": 55,
+  "condition": {
+    "underwater": {
+      "min": 8
+    },
+    "mute-option": "betterthanambiance.whalesEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "whales",
+      "position": "nearby",
+      "offset": 24,
+      "distance-falloff": false,
+      "interval": {
+        "min": 700,
+        "max": 2000
+      },
+      "volume": 0.4,
+      "volume-option": "betterthanambiance.whalesVolume",
+      "files": [
+        "betterthanambiance:whales"
+      ],
+      "chance": 0.5
+    }
+  ]
+}

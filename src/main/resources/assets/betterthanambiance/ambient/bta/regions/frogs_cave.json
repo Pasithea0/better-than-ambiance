@@ -1,0 +1,35 @@
+{
+  "name": "frogs_cave",
+  "priority": 61,
+  "condition": {
+    "sky-light": {
+      "max": 4,
+      "fade": 2
+    },
+    "features": [
+      {
+        "group": "water",
+        "min": 0.002
+      }
+    ],
+    "mute-option": "betterthanambiance.frogsEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "frogs_cave",
+      "position": "nearby",
+      "offset": 6,
+      "distance-falloff": false,
+      "interval": {
+        "min": 500,
+        "max": 1400
+      },
+      "volume": 0.3,
+      "volume-option": "betterthanambiance.frogsVolume",
+      "files": [
+        "betterthanambiance:frogs_cave"
+      ]
+    }
+  ]
+}

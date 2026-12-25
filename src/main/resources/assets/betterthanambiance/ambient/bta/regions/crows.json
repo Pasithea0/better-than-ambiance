@@ -1,0 +1,28 @@
+{
+  "name": "crows",
+  "priority": 52,
+  "condition": {
+    "day": true,
+    "biome-type": "surface",
+    "mute-option": "betterthanambiance.crowsEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "crows",
+      "position": "nearby",
+      "offset": 16,
+      "distance-falloff": false,
+      "interval": {
+        "min": 600,
+        "max": 1600
+      },
+      "volume": 0.45,
+      "volume-option": "betterthanambiance.crowsVolume",
+      "files": [
+        "betterthanambiance:crows"
+      ],
+      "chance": 0.5
+    }
+  ]
+}

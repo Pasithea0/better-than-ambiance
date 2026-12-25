@@ -1,0 +1,38 @@
+{
+  "name": "underworld",
+  "priority": 62,
+  "condition": {
+    "relative-height": {
+      "max": -10,
+      "fade": 5
+    },
+    "features": [
+      {
+        "group": "lava",
+        "min": 0.01
+      }
+    ],
+    "mute-option": "betterthanambiance.caveEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "underworld",
+      "position": "nearby",
+      "offset": 6,
+      "distance-falloff": false,
+      "length": 400,
+      "fade-in": 80,
+      "fade-out": 100,
+      "interval": {
+        "min": 400,
+        "max": 1100
+      },
+      "volume": 0.25,
+      "volume-option": "betterthanambiance.caveVolume",
+      "files": [
+        "betterthanambiance:underworld"
+      ]
+    }
+  ]
+}

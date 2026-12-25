@@ -1,0 +1,36 @@
+{
+  "name": "suspense",
+  "priority": 70,
+  "condition": {
+    "sky": {
+      "max": 0.02
+    },
+    "relative-height": {
+      "max": -25,
+      "fade": 5
+    },
+    "mute-option": "betterthanambiance.suspenseEnabled"
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "suspense_nether",
+      "position": "nearby",
+      "offset": 4,
+      "distance-falloff": false,
+      "length": 500,
+      "fade-in": 100,
+      "fade-out": 120,
+      "interval": {
+        "min": 600,
+        "max": 1600
+      },
+      "volume": 0.28,
+      "volume-option": "betterthanambiance.suspenseVolume",
+      "files": [
+        "betterthanambiance:suspense_nether"
+      ],
+      "chance": 0.5
+    }
+  ]
+}
