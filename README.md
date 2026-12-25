@@ -88,6 +88,17 @@ The mod itself targets **Java 17**, so the build needs a Java 17 toolchain as we
 
 The development setup will automatically download all required dependencies and launch Minecraft with your mod loaded for testing.
 
+## Releasing
+
+1. Bump `mod_version` in `gradle.properties` and commit it to `8.0`.
+2. Pushing to `8.0` rewrites the draft release with everything since the last tag.
+3. Publish the draft. `release.yml` checks the tag against `mod_version`, builds, attaches
+   `betterthanambiance-<version>.jar`, the sources jar and `sha256sums.txt`, then reads the release
+   back to confirm the assets are there.
+
+To rebuild a release's jars (for example after a failed run), run the **Release** workflow by hand
+with that tag as the input.
+
 ## License
 
 This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.

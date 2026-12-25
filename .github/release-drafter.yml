@@ -1,0 +1,89 @@
+# Release Drafter configuration -- https://github.com/release-drafter/release-drafter
+#
+# Every push to 8.0 rewrites a single draft release with the changes since the last release.
+# Publishing that draft tags the version and gives release.yml something to attach the jars to;
+# nothing here publishes on its own.
+#
+# The version scheme is plain semver (2.2.0), so unlike the TU-BTA repo the drafter can compute
+# the tag itself: v$RESOLVED_VERSION. Publishing the draft is enough.
+
+tag-prefix: v
+name-template: 'v$RESOLVED_VERSION'
+tag-template: 'v$RESOLVED_VERSION'
+version-template: '$MAJOR.$MINOR.$PATCH'
+category-template: '### $TITLE'
+
+categories:
+  - title: ':boom: Breaking changes'
+    semver-increment: major
+    when:
+      conventional:
+        breaking: true
+
+  - title: ':tada: New features'
+    semver-increment: minor
+    when:
+      conventional:
+        type: feat
+
+  - title: ':loud_sound: Sound and mixing'
+    when:
+      conventional:
+        types:
+          - sound
+          - audio
+
+  - title: ':bug: Bug fixes'
+    when:
+      - conventional:
+          type: fix
+      - labels:
+          - bug
+
+  - title: ':zap: Performance and refactors'
+    when:
+      conventional:
+        types:
+          - perf
+          - refactor
+
+  - title: ':memo: Documentation'
+    when:
+      - conventional:
+          type: docs
+      - labels:
+          - documentation
+
+  - title: ':gear: Maintenance'
+    when:
+      conventional:
+        types:
+          - chore
+          - build
+          - ci
+          - test
+          - style
+          - revert
+
+  # Catch-all: an empty `when` collects the changes no category above matched.
+  - title: ':package: Other changes'
+
+change-template: '- $TITLE @$AUTHOR (#$NUMBER)'
+change-title-escapes: '\<*_&'
+
+exclude-labels:
+  - skip-changelog
+
+template: |
+  ## What's New
+
+  $CHANGES
+
+  ## Install
+
+  1. Drop the jar into `mods/` of a BTA 8.0.1 Babric instance.
+  2. HalpLibe 6.2.0+ is required and ships with Babric.
+
+  ## Checksums
+
+  `sha256sums.txt` next to the jars lists the hashes.
