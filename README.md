@@ -90,11 +90,13 @@ The development setup will automatically download all required dependencies and 
 
 ## Releasing
 
-1. Bump `mod_version` in `gradle.properties` and commit it to `8.0`.
-2. Pushing to `8.0` rewrites the draft release with everything since the last tag.
-3. Publish the draft. `release.yml` checks the tag against `mod_version`, builds, attaches
-   `betterthanambiance-<version>.jar`, the sources jar and `sha256sums.txt`, then reads the release
-   back to confirm the assets are there.
+1. Pushing to `8.0` rewrites the draft release with everything since the last tag. Edit its notes
+   if you want to.
+2. Publish the draft, tagged `v2.2.0`. That is the whole release.
+
+`release.yml` takes the version from the tag, writes `mod_version = 2.2.0` into `gradle.properties`,
+builds, attaches `betterthanambiance-<version>.jar`, the sources jar and `sha256sums.txt`, reads the
+release back to confirm the assets landed, and commits the version bump to `8.0`.
 
 To rebuild a release's jars (for example after a failed run), run the **Release** workflow by hand
 with that tag as the input.
