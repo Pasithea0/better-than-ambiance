@@ -1,4 +1,4 @@
-package com.pasithea0.betterthanambiance;
+package com.pasithea0.betterthanambiance.rain;
 
 import java.util.HashSet;
 import java.util.Set;

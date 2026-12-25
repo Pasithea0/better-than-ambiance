@@ -9,8 +9,8 @@
     "Pasithea0"
   ],
   "contact": {
-    "homepage": "https://github.com/Pasithea0/better-than-rain",
-    "sources": "https://github.com/Pasithea0/better-than-rain"
+    "homepage": "https://github.com/Pasithea0/better-than-ambiance",
+    "sources": "https://github.com/Pasithea0/better-than-ambiance"
   },
 
 	"icon": "icon.png",
@@ -19,26 +19,22 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-			"com.pasithea0.betterthanambiance.BetterThanAmbianceMod"
+			"com.pasithea0.betterthanambiance.BetterThanAmbiance"
     ],
 		"beforeGameStart": [
-			"com.pasithea0.betterthanambiance.BetterThanAmbianceMod"
-		],
-		"afterGameStart": [
-			"com.pasithea0.betterthanambiance.BetterThanAmbianceMod"
+			"com.pasithea0.betterthanambiance.BetterThanAmbiance"
 		],
 		"recipesReady": [
-			"com.pasithea0.betterthanambiance.BetterThanAmbianceMod"
+			"com.pasithea0.betterthanambiance.BetterThanAmbiance"
 		],
 		"beforeClientStart": [
-			"com.pasithea0.betterthanambiance.BetterThanAmbianceMod"
+			"com.pasithea0.betterthanambiance.client.BetterThanAmbianceClient"
 		],
 		"afterClientStart": [
-			"com.pasithea0.betterthanambiance.BetterThanAmbianceMod",
-			"com.pasithea0.betterthanambiance.gui.GuiOptionsPageBetterThanAmbiance"
+			"com.pasithea0.betterthanambiance.client.BetterThanAmbianceClient"
 		],
 		"initOptions": [
-			"com.pasithea0.betterthanambiance.BetterThanAmbianceMod"
+			"com.pasithea0.betterthanambiance.client.BetterThanAmbianceClient"
 		]
 	},
   "mixins": [
@@ -48,7 +44,8 @@
   "depends": {
 		"fabricloader": ">=${fabricloader}",
 		"minecraft": "*",
-		"java": ">=${java}"
+		"java": ">=${java}",
+		"halplibe": ">=6.0.2"
   },
   "suggests": {
 		"modmenu": ">=${modmenu}"
