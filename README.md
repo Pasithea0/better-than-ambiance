@@ -103,9 +103,7 @@ wind, ocean, beach and suspense clips.
 
 The samples are unmodified copies of the upstream files. The license text is in
 [`licenses/AmbientSounds-LGPL-3.0.txt`](licenses/AmbientSounds-LGPL-3.0.txt), and
-[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) lists exactly what was taken and what was left out: the
-mod's own rain, thunder, cricket and underwater sounds were not duplicated, and the upstream warden sample
-has no equivalent creature in BTA.
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) lists exactly what was taken and what was left out.
 
 If you enjoy these sounds, give the original mod a try on a modern version of Minecraft. The library, and
 much of the tuning, comes from it.
@@ -113,20 +111,6 @@ much of the tuning, comes from it.
 ### Other
 
 - Rain ambiance inspired by [Cool Rain by Jaiz](https://modrinth.com/mod/coolrain).
-
-## How it works
-
-Three layers, all data driven:
-
-1. An **environment scan** measures the air pocket around the player, the sky above, the average height,
-   the biome, the weather, the liquids nearby and the blocks in reach.
-2. **Region conditions** decide whether a region applies, and how strongly.
-3. **Sound channels** play the result as faded, looped beds or as positioned one-shots, one instance per
-   sound, with the gaps between plays scaled by the player's frequency sliders.
-
-Regions, block groups and the tuning live under
-`src/main/resources/assets/betterthanambiance/ambient/bta/`, and the format is written down in
-[`docs/ENGINE.md`](docs/ENGINE.md).
 
 ## Development
 
@@ -162,7 +146,7 @@ The development setup will automatically download all required dependencies and 
 
 ## Releasing
 
-1. Pushing to `8.0` rewrites the draft release with everything since the last tag. Edit its notes
+1. Pushing to the primary branch rewrites the draft release with everything since the last tag. Edit its notes
    if you want to.
 2. Publish the draft, tagged `v2.2.0`. That is the whole release.
 

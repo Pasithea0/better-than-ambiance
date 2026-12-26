@@ -5,6 +5,8 @@ AmbientSounds: an environment scan feeds condition evaluation, which drives fadi
 Adding a new ambience (water bodies, birds, cave drips, wind) is a JSON file plus sound assets, not a
 new Java class.
 
+This engine does not copy or directly use any code from CreativeMD's AmbientSounds but it does use it as a blueprint and design philosophy. This mod would not be possible without it.
+
 ## The three layers
 
 ```
@@ -263,28 +265,6 @@ layer because it is a Minecraft type.
 
 `SoundChannel` (sound layer) owns one sound definition's fade state and is created by the runtime,
 one per sound definition.
-
-## Migration of the current features
-
-| Today | After |
-|---|---|
-| `RainLayer` + `BlockRainMaterials` + `RainSurfaceScanner` | one `rain` region whose sounds are `position: surface` one-shots per material blockgroup, interval 25..40 |
-| `ThunderLayer` | a `thunder` region: `position: nearby`, `offset` per close/distant file, interval 600..4000, chance `0.3 + 0.7 * intensity` |
-| `CricketLayer` | a `crickets` region: `standing-on: firefly`, `light: {max: 3}`, `interval: 200` |
-| `UnderwaterLayer` | an `underwater` region: `loop: true`, `underwater: {min: 5, fade: 15}`, `mute-option` from the existing toggle |
-| volume options | `volume-option` / `mute-option` on the definitions, same option ids as today |
-
-The rain surface scan stays a scanner, because only it knows which material a rained-on surface is
-made of. It is asked only while a `surface` sound is due, never every tick.
-
-Known simplifications in the migrated data, to revisit when the engine grows:
-
-- Thunder is two sounds (close at offset 16, distant at offset 48) that schedule independently,
-  instead of one roll that picks close or distant. Overlap is possible, and rare.
-- The underwater one-shots use one base volume per group (bubbles 0.9, rare 0.6, ultra 0.8) rather
-  than the old per-file table (0.45 to 0.7). Nesting is unchanged.
-- Wood rain has no uncovered sound, so `files` is empty and only `muffled.files` is filled. That is
-  the first reason the loader allows an empty `files` array.
 
 ## Verification
 
