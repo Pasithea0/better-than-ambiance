@@ -76,7 +76,7 @@ stops applying fades out instead of cutting off.
 
 ### Demo video!
 
-[![Better Than Ambiance Demo](https://i.vimeocdn.com/video/2038877204-c6f8ad98c2b00f05547a75265512860cf3c30446f2e45f1ad3fdd25f3d350c6e-d?mw=800&mh=450&q=70)](https://vimeo.com/1102976873?share=copy)
+[![Better Than Ambiance Demo](https://i.vimeocdn.com/video/2241891408-22cb5360ae02f542d1e39b5a1ddea60e6c815d6114cac590e7cdc7ca176d5997-d?mw=800&mh=450&q=70)](https://vimeo.com/1258012593?share=copy)
 
 ## Installation
 
