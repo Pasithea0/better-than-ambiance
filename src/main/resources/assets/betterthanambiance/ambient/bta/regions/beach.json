@@ -29,8 +29,8 @@
       "fade-in": 50,
       "fade-out": 80,
       "interval": {
-        "min": 112,
-        "max": 338
+        "min": 67,
+        "max": 203
       },
       "volume": 0.4,
       "volume-option": "betterthanambiance.oceanVolume",

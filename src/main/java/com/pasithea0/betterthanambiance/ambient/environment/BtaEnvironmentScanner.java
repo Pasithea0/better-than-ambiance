@@ -311,7 +311,10 @@ public final class BtaEnvironmentScanner implements EnvironmentScanner {
 			if (block == null) {
 				continue;
 			}
-			if (block.blocksLight()) {
+			// Material opacity, not Block.blocksLight(): the block method defaults to false and only some logics
+			// override it, while a material says whether it is opaque at all (air, gas, plants and portals are not).
+			Material material = block.getMaterial();
+			if (material != null && material.blocksLight()) {
 				return true;
 			}
 		}

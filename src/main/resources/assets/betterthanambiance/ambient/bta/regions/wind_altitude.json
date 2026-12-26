@@ -25,8 +25,8 @@
       "fade-in": 60,
       "fade-out": 90,
       "interval": {
-        "min": 150,
-        "max": 450
+        "min": 82,
+        "max": 248
       },
       "volume": 0.2,
       "volume-option": "betterthanambiance.windVolume",
