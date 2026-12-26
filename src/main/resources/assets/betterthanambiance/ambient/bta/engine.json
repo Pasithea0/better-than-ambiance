@@ -80,6 +80,8 @@
     "wind_altitude",
     "wind_leaves",
     "wind_storm",
-    "wolves"
+    "wolves",
+    "wind_altitude_calm",
+    "wind_leaves_calm"
   ]
 }

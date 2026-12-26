@@ -14,7 +14,18 @@
     "underwater": {
       "max": 0
     },
-    "mute-option": "betterthanambiance.windEnabled"
+    "mute-option": "betterthanambiance.windEnabled",
+    "roofed": false,
+    "seasons": [
+      "spring",
+      "fall"
+    ],
+    "biome-category": [
+      "forest",
+      "jungle",
+      "swamp",
+      "taiga"
+    ]
   },
   "volume": 1.0,
   "sounds": [
@@ -27,8 +38,8 @@
       "fade-in": 60,
       "fade-out": 80,
       "interval": {
-        "min": 188,
-        "max": 525
+        "min": 10,
+        "max": 60
       },
       "volume": 0.22,
       "volume-option": "betterthanambiance.windVolume",

@@ -6,10 +6,14 @@
     "weather": [
       "clear"
     ],
-    "temperature": {
-      "min": 0.9
-    },
-    "mute-option": "betterthanambiance.cicadasEnabled"
+    "mute-option": "betterthanambiance.cicadasEnabled",
+    "roofed": false,
+    "seasons": [
+      "summer"
+    ],
+    "biome-category": [
+      "desert"
+    ]
   },
   "volume": 1.0,
   "sounds": [

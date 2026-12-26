@@ -97,6 +97,14 @@ instead of silence.
 - `sky` is built from sky-seeing positions: every position within `sky-distance` that can see the sky
   adds `sky-distance - distance` to a counter; the counter is mapped onto 0..1 with `sky-min-count`
   and `sky-max-count`.
+- A roof overrides that: if a block within 12 blocks above the eye blocks light, `sky` is 0 and the
+  snapshot is marked `roofed`. Blocks of the `foliage` group do not count, so standing under a canopy
+  is still being outside. The check runs on every tick, so walking through a door silences the outdoor
+  layers at once.
+- `season` is the id the world's season manager reports (`spring`, `summer`, `fall`, `winter`, or
+  `none` for a dimension without seasons).
+- `biome-category` is derived from the strongest scanned biome key, which keeps data readable:
+  `nether`, `desert`, `jungle`, `swamp`, `taiga`, `snow`, `forest`, `savanna`, `plains`, `other`.
 
 ### blockgroups/<name>.json
 
@@ -158,6 +166,9 @@ Condition fields (all optional, all ANDed):
 | `weather-intensity` | Range | 0..1 storm intensity |
 | `day` | bool | day or night |
 | `biome-type` | string | `surface` or `underground`, derived from the player's height against the average terrain height |
+| `biome-category` | string[] | any of `desert`, `jungle`, `forest`, `plains`, `savanna`, `swamp`, `taiga`, `snow`, `nether`, `other` |
+| `seasons` | string[] | any of `spring`, `summer`, `fall`, `winter`, `none` |
+| `roofed` | bool | `false` for regions that only belong outdoors, `true` for indoor ones |
 | `biomes` | string[] | biome registry keys, matched by suffix (`"plains"` matches `"minecraft:plains"`) |
 | `bad-biomes` | string[] | inverse |
 | `underwater` | Range | water depth above the eye, 0 when dry |
@@ -279,3 +290,48 @@ one per sound definition.
 Start with `-Dbetterthanambiance.debug=true` to log the environment snapshot and every active region
 plus its target volume once every five seconds. This is the BTA equivalent of AmbientSounds'
 `/ambient-debug`.
+
+
+## Tuning against AmbientSounds
+
+This engine follows AmbientSounds by CreativeMD for how a sound is spaced, so its numbers are the reference
+worth checking against. In their engine a sound carries `pause` (ticks of silence between plays) and
+`length` (ticks a looped stream plays before it stops), with `fade-volume` 0.005 per tick and an optional
+`transition` (60 ticks by default) for cross-fading between files. Their loop rule is in
+`AmbientSound.loop()`: no `length` and a single file loops forever, a `length` streams for that long and
+then waits `pause`, and several files without a `pause` cross-fade into the next file instead of pausing.
+
+The values that shaped ours, in ticks (20 per second):
+
+| Their sound | `pause` | `length` | Reads as |
+|---|---|---|---|
+| ocean, beach, highland wind | none | none | a continuous loop, never a gap |
+| rain | none | 2000 to 4000 | 100 to 200 seconds of looped bed |
+| bird-ambience | none | 2000 to 3000 | 100 to 150 seconds |
+| cricket | none | 1000 to 1500 | 50 to 75 seconds |
+| cave | none | 400 to 700 | 20 to 35 seconds |
+| cicadas (desert) | 200 to 500 | 300 to 600 | 10 to 25 seconds of silence, then 15 to 30 of sound |
+| owl | 100 to 500 | none | a call every 5 to 25 seconds |
+| wolf | 100 to 600 | none | a call every 5 to 30 seconds |
+| crow | 800 to 4000 | none | a call every 40 to 200 seconds |
+| whale | 100 to 1000 | none | a call every 5 to 50 seconds |
+| seagull | 750 to 1000 | none | a call every 37 to 50 seconds |
+
+Ours has no endless loop: a managed clip plays to its `length` and the channel then waits `interval` ticks.
+So the same intent becomes a short interval rather than no interval, and the beds keep the reference's
+shape:
+
+| Region | `interval` | Why |
+|---|---|---|
+| ocean | 5 to 25 | the sea is continuous, so the next wave follows the last one |
+| beach | 10 to 40 | same, a step back from the water |
+| wind_storm | 5 to 30 | storm wind does not let up |
+| wind_altitude, spring and fall | 10 to 50 | the blustery seasons |
+| wind_leaves, spring and fall | 10 to 60 | leaves move all season |
+| wind_altitude_calm, summer and winter | 80 to 240 | still air, an occasional gust |
+| wind_leaves_calm, summer and winter | 60 to 200 | same, a little closer |
+
+Calls keep gaps close to the reference: owls 200 to 700, wolves 200 to 700, whales 200 to 1000, doves 500
+to 1200, seagulls 400 to 1200, crows 600 to 1600. Birds sit between the two: a long bed of song with a real
+pause, so the forest is not a loop of the same clip.
+

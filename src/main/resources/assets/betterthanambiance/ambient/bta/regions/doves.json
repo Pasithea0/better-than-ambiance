@@ -7,7 +7,17 @@
       "clear"
     ],
     "biome-type": "surface",
-    "mute-option": "betterthanambiance.dovesEnabled"
+    "mute-option": "betterthanambiance.dovesEnabled",
+    "roofed": false,
+    "seasons": [
+      "spring",
+      "summer"
+    ],
+    "biome-category": [
+      "forest",
+      "plains",
+      "savanna"
+    ]
   },
   "volume": 1.0,
   "sounds": [
@@ -17,8 +27,8 @@
       "offset": 14,
       "distance-falloff": false,
       "interval": {
-        "min": 700,
-        "max": 1800
+        "min": 500,
+        "max": 1200
       },
       "volume": 0.4,
       "volume-option": "betterthanambiance.dovesVolume",

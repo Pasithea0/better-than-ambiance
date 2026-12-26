@@ -3,11 +3,17 @@
   "priority": 54,
   "condition": {
     "day": false,
-    "temperature": {
-      "max": 0.35
-    },
     "biome-type": "surface",
-    "mute-option": "betterthanambiance.wolvesEnabled"
+    "mute-option": "betterthanambiance.wolvesEnabled",
+    "roofed": false,
+    "seasons": [
+      "fall",
+      "winter"
+    ],
+    "biome-category": [
+      "taiga",
+      "snow"
+    ]
   },
   "volume": 1.0,
   "sounds": [
@@ -17,8 +23,8 @@
       "offset": 24,
       "distance-falloff": false,
       "interval": {
-        "min": 500,
-        "max": 1600
+        "min": 200,
+        "max": 700
       },
       "volume": 0.4,
       "volume-option": "betterthanambiance.wolvesVolume",

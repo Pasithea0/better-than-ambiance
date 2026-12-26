@@ -15,7 +15,8 @@
         "min": 0.05
       }
     ],
-    "mute-option": "betterthanambiance.oceanEnabled"
+    "mute-option": "betterthanambiance.oceanEnabled",
+    "roofed": false
   },
   "volume": 1.0,
   "sounds": [
@@ -28,8 +29,8 @@
       "fade-in": 50,
       "fade-out": 80,
       "interval": {
-        "min": 112,
-        "max": 338
+        "min": 10,
+        "max": 40
       },
       "volume": 0.4,
       "volume-option": "betterthanambiance.oceanVolume",

@@ -6,11 +6,18 @@
     "weather": [
       "clear"
     ],
-    "temperature": {
-      "min": 0.6
-    },
     "biome-type": "surface",
-    "mute-option": "betterthanambiance.cicadasEnabled"
+    "mute-option": "betterthanambiance.cicadasEnabled",
+    "roofed": false,
+    "seasons": [
+      "summer"
+    ],
+    "biome-category": [
+      "forest",
+      "plains",
+      "savanna",
+      "swamp"
+    ]
   },
   "volume": 1.0,
   "sounds": [

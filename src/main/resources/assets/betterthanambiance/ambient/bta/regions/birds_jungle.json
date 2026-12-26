@@ -3,14 +3,20 @@
   "priority": 50,
   "condition": {
     "day": true,
-    "temperature": {
-      "min": 0.7
-    },
     "biome-type": "surface",
-    "air": {
-      "min": 0.1
-    },
-    "mute-option": "betterthanambiance.birdsEnabled"
+    "mute-option": "betterthanambiance.birdsEnabled",
+    "roofed": false,
+    "weather": [
+      "clear"
+    ],
+    "seasons": [
+      "spring",
+      "summer",
+      "fall"
+    ],
+    "biome-category": [
+      "jungle"
+    ]
   },
   "volume": 1.0,
   "sounds": [

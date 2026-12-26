@@ -5,6 +5,7 @@ import com.pasithea0.betterthanambiance.ambient.EngineLoadException;
 import com.pasithea0.betterthanambiance.ambient.OptionLookup;
 import com.pasithea0.betterthanambiance.ambient.block.BlockGroup;
 import com.pasithea0.betterthanambiance.ambient.block.BlockGroups;
+import com.pasithea0.betterthanambiance.ambient.environment.BiomeCategory;
 import com.pasithea0.betterthanambiance.ambient.environment.Environment;
 
 import java.util.ArrayList;
@@ -35,6 +36,13 @@ public final class Condition {
 	public Range weatherIntensity;
 	@SerializedName("biome-type")
 	public String biomeType;
+	/** Accepted biome categories, any one of them: desert, jungle, forest, plains, savanna, swamp, taiga, snow, nether. */
+	@SerializedName("biome-category")
+	public String[] biomeCategory;
+	/** Accepted seasons, any one of them: spring, summer, fall, winter (and none for a world without seasons). */
+	public String[] seasons;
+	/** When set, the place must be covered by a roof (true) or open to the sky (false). */
+	public Boolean roofed;
 	/** Biome registry keys, matched exactly, by the part after ':' or by suffix. */
 	public String[] biomes;
 	@SerializedName("bad-biomes")
@@ -89,6 +97,8 @@ public final class Condition {
 		}
 
 		validateWeather();
+		validateSeasons();
+		validateCategories();
 	}
 
 	private ArrayList<ResolvedFeature> resolve(FeatureRange[] source, BlockGroups groups, String key) throws EngineLoadException {
@@ -172,6 +182,16 @@ public final class Condition {
 			return null;
 		}
 
+		if (seasons != null && seasons.length > 0 && !matchesSeason(env)) {
+			return null;
+		}
+		if (biomeCategory != null && biomeCategory.length > 0 && !matchesCategory(env)) {
+			return null;
+		}
+		if (roofed != null && roofed.booleanValue() != env.roofed()) {
+			return null;
+		}
+
 		accepted *= test(underwater, env.underwater());
 		accepted *= test(height, env.absoluteHeight());
 		accepted *= test(relativeHeight, env.relativeHeight());
@@ -245,6 +265,26 @@ public final class Condition {
 		return false;
 	}
 
+	private boolean matchesSeason(Environment env) {
+		String season = env.season();
+		for (String accepted : seasons) {
+			if (accepted != null && accepted.equals(season)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private boolean matchesCategory(Environment env) {
+		String category = env.biomeCategory();
+		for (String accepted : biomeCategory) {
+			if (accepted != null && accepted.equals(category)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	/** Highest volume among the biomes that match, or -1 when no scanned biome matches. */
 	private static double highestBiomeVolume(Map<String, Double> volumes, String[] patterns) {
 		double highest = -1.0;
@@ -295,6 +335,46 @@ public final class Condition {
 		return false;
 	}
 
+	/** A season name the data files may use; anything else is a load error rather than a test that never passes. */
+	private static final String[] SEASON_NAMES = {"spring", "summer", "fall", "winter", "none"};
+
+	private void validateSeasons() throws EngineLoadException {
+		if (seasons == null) {
+			return;
+		}
+		for (String season : seasons) {
+			boolean known = false;
+			for (String candidate : SEASON_NAMES) {
+				if (candidate.equals(season)) {
+					known = true;
+					break;
+				}
+			}
+			if (!known) {
+				throw new EngineLoadException("condition names unknown season '" + season
+					+ "'; expected one of spring, summer, fall, winter, none");
+			}
+		}
+	}
+
+	private void validateCategories() throws EngineLoadException {
+		if (biomeCategory == null) {
+			return;
+		}
+		for (String category : biomeCategory) {
+			boolean known = false;
+			for (BiomeCategory candidate : BiomeCategory.values()) {
+				if (candidate.id().equals(category)) {
+					known = true;
+					break;
+				}
+			}
+			if (!known) {
+				throw new EngineLoadException("condition names unknown biome category '" + category + "'");
+			}
+		}
+	}
+
 	/** The fields this condition sets, for the debug dump. */
 	public String describe() {
 		List<String> parts = new ArrayList<>();
@@ -309,6 +389,15 @@ public final class Condition {
 		}
 		if (biomeType != null) {
 			parts.add("biome-type=" + biomeType);
+		}
+		if (biomeCategory != null) {
+			parts.add("biome-category=" + String.join("/", biomeCategory));
+		}
+		if (seasons != null) {
+			parts.add("seasons=" + String.join("/", seasons));
+		}
+		if (roofed != null) {
+			parts.add("roofed=" + roofed);
 		}
 		if (standingOn != null) {
 			parts.add("standing-on=" + standingOn);

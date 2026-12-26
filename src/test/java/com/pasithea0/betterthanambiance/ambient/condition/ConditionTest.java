@@ -315,4 +315,50 @@ class ConditionTest {
 
 		assertThrows(EngineLoadException.class, () -> condition.init(GROUPS));
 	}
+
+	@Test
+	void aSeasonGateOnlyAcceptsItsSeasons() {
+		Condition condition = new Condition();
+		condition.seasons = new String[]{"spring", "summer"};
+
+		assertNotNull(condition.evaluate(Environment.builder().season("spring").build(), EVERYTHING_ON));
+		assertNull(condition.evaluate(Environment.builder().season("winter").build(), EVERYTHING_ON),
+			"winter must not pass a spring and summer gate");
+	}
+
+	@Test
+	void anUnknownSeasonNameIsALoadError() {
+		Condition condition = new Condition();
+		condition.seasons = new String[]{"monsoon"};
+
+		assertThrows(EngineLoadException.class, () -> condition.init(GROUPS));
+	}
+
+	@Test
+	void aRoofGateSeparatesIndoorFromOutdoor() {
+		Condition outside = new Condition();
+		outside.roofed = false;
+
+		assertNotNull(outside.evaluate(Environment.builder().roofed(false).build(), EVERYTHING_ON));
+		assertNull(outside.evaluate(Environment.builder().roofed(true).build(), EVERYTHING_ON),
+			"an outdoor only region must not play under a roof");
+	}
+
+	@Test
+	void aBiomeCategoryGateOnlyAcceptsItsCategories() {
+		Condition condition = new Condition();
+		condition.biomeCategory = new String[]{"jungle"};
+
+		assertNotNull(condition.evaluate(Environment.builder().biomeCategory("jungle").build(), EVERYTHING_ON));
+		assertNull(condition.evaluate(Environment.builder().biomeCategory("desert").build(), EVERYTHING_ON),
+			"jungle birds must not follow the player into a desert");
+	}
+
+	@Test
+	void anUnknownBiomeCategoryIsALoadError() {
+		Condition condition = new Condition();
+		condition.biomeCategory = new String[]{"badlands"};
+
+		assertThrows(EngineLoadException.class, () -> condition.init(GROUPS));
+	}
 }
