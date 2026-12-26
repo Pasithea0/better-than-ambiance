@@ -46,25 +46,36 @@ public final class AmbianceOptionsPage {
 			.withComponent(
 				new OptionsCategory("betterthanambiance.options.category")
 					.withComponent(new BooleanOptionComponent(AmbianceOptions.USE_WEATHER_SOUNDS)))
+			.withComponent(frequency())
 			.withComponent(weather())
 			.withComponent(creatures())
 			.withComponent(new OptionsCategory("betterthanambiance.options.water")
 				.withComponent(new BooleanOptionComponent(AmbianceOptions.UNDERWATER_ENABLED))
 				.withComponent(new FloatOptionComponent(AmbianceOptions.UNDERWATER_VOLUME))
 				.withComponent(new BooleanOptionComponent(AmbianceOptions.OCEAN_ENABLED))
-				.withComponent(new FloatOptionComponent(AmbianceOptions.OCEAN_VOLUME))
-				.withComponent(frequency(AmbianceOptions.WATER_FREQUENCY)))
+				.withComponent(new FloatOptionComponent(AmbianceOptions.OCEAN_VOLUME)))
 			.withComponent(new OptionsCategory("betterthanambiance.options.underground")
 				.withComponent(new BooleanOptionComponent(AmbianceOptions.CAVE_ENABLED))
 				.withComponent(new FloatOptionComponent(AmbianceOptions.CAVE_VOLUME))
 				.withComponent(new BooleanOptionComponent(AmbianceOptions.SUSPENSE_ENABLED))
-				.withComponent(new FloatOptionComponent(AmbianceOptions.SUSPENSE_VOLUME))
-				.withComponent(frequency(AmbianceOptions.CAVE_FREQUENCY))));
+				.withComponent(new FloatOptionComponent(AmbianceOptions.SUSPENSE_VOLUME))));
 	}
 
 	/**
-	 * The frequency row that closes a category: a multiplier on the gaps between sounds, so the whole category gets
+	 * The frequency rows, together at the top: each one is a multiplier on the gaps between sounds, so its category gets
 	 * busier to the right and sparser to the left.
+	 */
+	private static OptionsCategory frequency() {
+		return new OptionsCategory("betterthanambiance.options.frequency")
+			.withComponent(frequency(AmbianceOptions.WEATHER_FREQUENCY))
+			.withComponent(frequency(AmbianceOptions.CREATURES_FREQUENCY))
+			.withComponent(frequency(AmbianceOptions.WATER_FREQUENCY))
+			.withComponent(frequency(AmbianceOptions.CAVE_FREQUENCY));
+	}
+
+	/**
+	 * One frequency row: a multiplier on the gaps between sounds, so the whole category gets busier to the right and
+	 * sparser to the left.
 	 */
 	private static FloatOptionComponent frequency(OptionFloat option) {
 		return new FloatOptionComponent(option, Density.SLOWEST, Density.FASTEST);
@@ -97,8 +108,7 @@ public final class AmbianceOptionsPage {
 			.withComponent(new BooleanOptionComponent(AmbianceOptions.THUNDER_ENABLED))
 			.withComponent(new FloatOptionComponent(AmbianceOptions.THUNDER_VOLUME))
 			.withComponent(new BooleanOptionComponent(AmbianceOptions.WIND_ENABLED))
-			.withComponent(new FloatOptionComponent(AmbianceOptions.WIND_VOLUME))
-			.withComponent(frequency(AmbianceOptions.WEATHER_FREQUENCY));
+			.withComponent(new FloatOptionComponent(AmbianceOptions.WIND_VOLUME));
 	}
 
 	/** Everything that sings, chirps, calls or howls, in the order a player is likely to look for it. */
@@ -123,8 +133,7 @@ public final class AmbianceOptionsPage {
 			.withComponent(new BooleanOptionComponent(AmbianceOptions.WHALES_ENABLED))
 			.withComponent(new FloatOptionComponent(AmbianceOptions.WHALES_VOLUME))
 			.withComponent(new BooleanOptionComponent(AmbianceOptions.WOLVES_ENABLED))
-			.withComponent(new FloatOptionComponent(AmbianceOptions.WOLVES_VOLUME))
-			.withComponent(frequency(AmbianceOptions.CREATURES_FREQUENCY));
+			.withComponent(new FloatOptionComponent(AmbianceOptions.WOLVES_VOLUME));
 	}
 
 	public static OptionsPage page() {

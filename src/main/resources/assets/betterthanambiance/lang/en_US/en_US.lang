@@ -47,6 +47,7 @@ subtitles.betterthanambiance.underwater_dark_4=Dark
 # Settings page
 betterthanambiance.options.title=Better Than Ambiance!
 betterthanambiance.options.category=Category
+betterthanambiance.options.frequency=Frequency
 betterthanambiance.options.materials=Material Volumes
 betterthanambiance.options.thunder=Thunder
 betterthanambiance.options.underwater=Underwater
