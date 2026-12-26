@@ -19,8 +19,8 @@
       "fade-in": 40,
       "fade-out": 60,
       "interval": {
-        "min": 300,
-        "max": 900
+        "min": 375,
+        "max": 1125
       },
       "volume": 0.28,
       "volume-option": "betterthanambiance.birdsVolume",

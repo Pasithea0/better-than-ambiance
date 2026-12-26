@@ -145,3 +145,7 @@ options.betterthanambiance.preset.weather=Weather only
 options.betterthanambiance.preset.quiet=Quiet
 options.betterthanambiance.preset.off=Off
 options.betterthanambiance.preset.custom=Custom
+options.betterthanambiance.weatherFrequency=Weather frequency
+options.betterthanambiance.creaturesFrequency=Creatures frequency
+options.betterthanambiance.waterFrequency=Water frequency
+options.betterthanambiance.caveFrequency=Cave frequency

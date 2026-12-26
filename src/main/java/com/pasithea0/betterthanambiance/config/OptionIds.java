@@ -11,6 +11,12 @@ public final class OptionIds {
 	/** The preset selector at the top of the page; its value is an {@code AmbiencePreset} name. */
 	public static final String PRESET = "betterthanambiance.preset";
 
+	// How often each page category plays, as a multiplier on the gaps between sounds
+	public static final String WEATHER_FREQUENCY = "betterthanambiance.weatherFrequency";
+	public static final String CREATURES_FREQUENCY = "betterthanambiance.creaturesFrequency";
+	public static final String WATER_FREQUENCY = "betterthanambiance.waterFrequency";
+	public static final String CAVE_FREQUENCY = "betterthanambiance.caveFrequency";
+
 	// Rain by material
 	public static final String METAL_RAIN_VOLUME = "betterthanambiance.metalRainVolume";
 	public static final String METAL_MUFFLED_VOLUME = "betterthanambiance.metalMuffledVolume";

@@ -10,4 +10,12 @@ public interface OptionLookup {
 	float volume(String id);
 
 	boolean enabled(String id);
+
+	/**
+	 * The player's frequency multiplier for a category, one by default. A definition with no frequency option keeps the
+	 * intervals written in its region file.
+	 */
+	default float frequency(String id) {
+		return 1.0f;
+	}
 }

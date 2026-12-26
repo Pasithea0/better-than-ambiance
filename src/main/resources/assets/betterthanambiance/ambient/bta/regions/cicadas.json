@@ -23,8 +23,8 @@
       "fade-in": 40,
       "fade-out": 60,
       "interval": {
-        "min": 200,
-        "max": 600
+        "min": 150,
+        "max": 450
       },
       "volume": 0.3,
       "volume-option": "betterthanambiance.cicadasVolume",

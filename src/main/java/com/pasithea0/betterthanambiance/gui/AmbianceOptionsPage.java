@@ -1,5 +1,6 @@
 package com.pasithea0.betterthanambiance.gui;
 
+import com.pasithea0.betterthanambiance.ambient.Density;
 import com.pasithea0.betterthanambiance.config.AmbianceOptions;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Screen;
@@ -9,6 +10,7 @@ import net.minecraft.client.gui.options.components.FloatOptionComponent;
 import net.minecraft.client.gui.options.components.OptionsCategory;
 import net.minecraft.client.gui.options.data.OptionsPage;
 import net.minecraft.client.gui.options.data.OptionsPages;
+import net.minecraft.client.option.OptionFloat;
 import net.minecraft.core.item.Items;
 
 /**
@@ -50,12 +52,22 @@ public final class AmbianceOptionsPage {
 				.withComponent(new BooleanOptionComponent(AmbianceOptions.UNDERWATER_ENABLED))
 				.withComponent(new FloatOptionComponent(AmbianceOptions.UNDERWATER_VOLUME))
 				.withComponent(new BooleanOptionComponent(AmbianceOptions.OCEAN_ENABLED))
-				.withComponent(new FloatOptionComponent(AmbianceOptions.OCEAN_VOLUME)))
+				.withComponent(new FloatOptionComponent(AmbianceOptions.OCEAN_VOLUME))
+				.withComponent(frequency(AmbianceOptions.WATER_FREQUENCY)))
 			.withComponent(new OptionsCategory("betterthanambiance.options.underground")
 				.withComponent(new BooleanOptionComponent(AmbianceOptions.CAVE_ENABLED))
 				.withComponent(new FloatOptionComponent(AmbianceOptions.CAVE_VOLUME))
 				.withComponent(new BooleanOptionComponent(AmbianceOptions.SUSPENSE_ENABLED))
-				.withComponent(new FloatOptionComponent(AmbianceOptions.SUSPENSE_VOLUME))));
+				.withComponent(new FloatOptionComponent(AmbianceOptions.SUSPENSE_VOLUME))
+				.withComponent(frequency(AmbianceOptions.CAVE_FREQUENCY))));
+	}
+
+	/**
+	 * The frequency row that closes a category: a multiplier on the gaps between sounds, so the whole category gets
+	 * busier to the right and sparser to the left.
+	 */
+	private static FloatOptionComponent frequency(OptionFloat option) {
+		return new FloatOptionComponent(option, Density.SLOWEST, Density.FASTEST);
 	}
 
 	/** Rain with its per-material sliders, thunder, and the wind that comes with the weather. */
@@ -85,7 +97,8 @@ public final class AmbianceOptionsPage {
 			.withComponent(new BooleanOptionComponent(AmbianceOptions.THUNDER_ENABLED))
 			.withComponent(new FloatOptionComponent(AmbianceOptions.THUNDER_VOLUME))
 			.withComponent(new BooleanOptionComponent(AmbianceOptions.WIND_ENABLED))
-			.withComponent(new FloatOptionComponent(AmbianceOptions.WIND_VOLUME));
+			.withComponent(new FloatOptionComponent(AmbianceOptions.WIND_VOLUME))
+			.withComponent(frequency(AmbianceOptions.WEATHER_FREQUENCY));
 	}
 
 	/** Everything that sings, chirps, calls or howls, in the order a player is likely to look for it. */
@@ -110,7 +123,8 @@ public final class AmbianceOptionsPage {
 			.withComponent(new BooleanOptionComponent(AmbianceOptions.WHALES_ENABLED))
 			.withComponent(new FloatOptionComponent(AmbianceOptions.WHALES_VOLUME))
 			.withComponent(new BooleanOptionComponent(AmbianceOptions.WOLVES_ENABLED))
-			.withComponent(new FloatOptionComponent(AmbianceOptions.WOLVES_VOLUME));
+			.withComponent(new FloatOptionComponent(AmbianceOptions.WOLVES_VOLUME))
+			.withComponent(frequency(AmbianceOptions.CREATURES_FREQUENCY));
 	}
 
 	public static OptionsPage page() {

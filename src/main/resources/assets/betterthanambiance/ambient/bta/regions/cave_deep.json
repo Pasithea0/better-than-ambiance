@@ -22,8 +22,8 @@
       "fade-in": 60,
       "fade-out": 80,
       "interval": {
-        "min": 300,
-        "max": 900
+        "min": 225,
+        "max": 675
       },
       "volume": 0.3,
       "volume-option": "betterthanambiance.caveVolume",

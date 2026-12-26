@@ -1,5 +1,6 @@
 package com.pasithea0.betterthanambiance.config;
 
+import com.pasithea0.betterthanambiance.ambient.Density;
 import com.pasithea0.betterthanambiance.ambient.OptionLookup;
 import net.minecraft.client.option.OptionBoolean;
 import net.minecraft.client.option.OptionFloat;
@@ -24,5 +25,11 @@ public final class AmbianceOptionLookup implements OptionLookup {
 	public boolean enabled(String id) {
 		OptionBoolean option = AmbianceOptions.booleanOption(id);
 		return option == null || option.value;
+	}
+
+	@Override
+	public float frequency(String id) {
+		OptionFloat option = AmbianceOptions.floatOption(id);
+		return option != null ? option.value : Density.NORMAL;
 	}
 }

@@ -2,6 +2,7 @@ package com.pasithea0.betterthanambiance.ambient.sound;
 
 import com.pasithea0.betterthanambiance.BetterThanAmbiance;
 import com.pasithea0.betterthanambiance.ambient.AmbientEngine;
+import com.pasithea0.betterthanambiance.ambient.Density;
 import com.pasithea0.betterthanambiance.ambient.OptionLookup;
 import com.pasithea0.betterthanambiance.ambient.condition.Condition;
 import com.pasithea0.betterthanambiance.ambient.condition.Range;
@@ -470,12 +471,28 @@ public final class SoundChannel {
 		interval.seed(low(intervalRange), high(intervalRange), random);
 	}
 
-	private static double low(Range range) {
+	/**
+	 * The interval bounds scaled by the player's frequency slider for this sound's category. A slider past the middle
+	 * shortens the gaps (more sound), before it lengthens them; the region file keeps the neutral interval.
+	 */
+	private double low(Range range) {
+		return Density.ticks(lowTicks(range), frequency());
+	}
+
+	private double high(Range range) {
+		return Density.ticks(highTicks(range), frequency());
+	}
+
+	private float frequency() {
+		return options.frequency(Density.optionFor(definition.volumeOption));
+	}
+
+	private static double lowTicks(Range range) {
 		return range != null && range.min != null ? range.min : 0.0;
 	}
 
-	private static double high(Range range) {
-		return range != null && range.max != null ? range.max : low(range);
+	private static double highTicks(Range range) {
+		return range != null && range.max != null ? range.max : lowTicks(range);
 	}
 
 	// --- the volume chain --------------------------------------------------------------------------------------

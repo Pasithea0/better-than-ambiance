@@ -91,6 +91,12 @@ public final class AmbianceOptions {
 	public static final OptionBoolean SUSPENSE_ENABLED = new OptionBoolean(OptionIds.SUSPENSE_ENABLED, true);
 	public static final OptionFloat SUSPENSE_VOLUME = new OptionFloat(OptionIds.SUSPENSE_VOLUME, 0.5f);
 
+	// How often each category plays: a multiplier on the gaps between sounds, so above one is busier.
+	public static final OptionFloat WEATHER_FREQUENCY = new OptionFloat(OptionIds.WEATHER_FREQUENCY, 1.0f);
+	public static final OptionFloat CREATURES_FREQUENCY = new OptionFloat(OptionIds.CREATURES_FREQUENCY, 1.0f);
+	public static final OptionFloat WATER_FREQUENCY = new OptionFloat(OptionIds.WATER_FREQUENCY, 1.0f);
+	public static final OptionFloat CAVE_FREQUENCY = new OptionFloat(OptionIds.CAVE_FREQUENCY, 1.0f);
+
 	private static final List<Option<?>> REGISTRATION_ORDER = List.of(
 		PRESET,
 		METAL_RAIN_VOLUME,
@@ -146,7 +152,11 @@ public final class AmbianceOptions {
 		OCEAN_ENABLED,
 		OCEAN_VOLUME,
 		SUSPENSE_ENABLED,
-		SUSPENSE_VOLUME
+		SUSPENSE_VOLUME,
+		WEATHER_FREQUENCY,
+		CREATURES_FREQUENCY,
+		WATER_FREQUENCY,
+		CAVE_FREQUENCY
 	);
 
 	/**

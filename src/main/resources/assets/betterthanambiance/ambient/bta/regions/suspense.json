@@ -22,8 +22,8 @@
       "fade-in": 100,
       "fade-out": 120,
       "interval": {
-        "min": 600,
-        "max": 1600
+        "min": 450,
+        "max": 1200
       },
       "volume": 0.28,
       "volume-option": "betterthanambiance.suspenseVolume",
