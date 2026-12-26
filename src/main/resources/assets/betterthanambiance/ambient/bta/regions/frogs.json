@@ -33,15 +33,15 @@
       "length": 250,
       "fade-in": 40,
       "fade-out": 60,
-      "interval": {
-        "min": 200,
-        "max": 700
-      },
       "volume": 0.3,
       "volume-option": "betterthanambiance.frogsVolume",
       "files": [
         "betterthanambiance:frogs"
-      ]
+      ],
+      "pause": {
+        "min": 200,
+        "max": 700
+      }
     }
   ]
 }

@@ -21,15 +21,15 @@
       "length": 450,
       "fade-in": 60,
       "fade-out": 80,
-      "interval": {
-        "min": 225,
-        "max": 675
-      },
       "volume": 0.3,
       "volume-option": "betterthanambiance.caveVolume",
       "files": [
         "betterthanambiance:cave_deep"
-      ]
+      ],
+      "pause": {
+        "min": 225,
+        "max": 675
+      }
     }
   ]
 }

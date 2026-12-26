@@ -24,8 +24,8 @@ public final class SoundDefinition {
 	public static final String POSITION_SURFACE = "surface";
 	public static final String POSITION_NEARBY = "nearby";
 
-	/** Used for a one-shot that names no interval: due as soon as the region is active, then re-checked each tick. */
-	private static final double ONE_SHOT_DEFAULT_INTERVAL = 20.0;
+	/** A one-shot that names no pause waits this long, so a due sound is re-checked once a second, not every tick. */
+	private static final double ONE_SHOT_DEFAULT_PAUSE = 20.0;
 
 	/** A sound with no per-sound fade falls back to the engine's default of 0.005 per tick. */
 	private static final double DEFAULT_FADE = 0.005;
@@ -42,7 +42,13 @@ public final class SoundDefinition {
 	public String category;
 	public String position;
 	public String blocks;
-	public Range interval;
+	/**
+	 * Ticks of silence after this sound ends. Naming no pause makes the sound continuous: the next file follows on the
+	 * next tick, which is how the sea, the wind and the rain beds stay unbroken. {@code interval} is the old name and
+	 * still parses.
+	 */
+	@SerializedName(value = "pause", alternate = {"interval"})
+	public Range pause;
 	public Double chance;
 	public Boolean loop;
 	public Integer transition;
@@ -199,12 +205,22 @@ public final class SoundDefinition {
 		return surfaceGroup;
 	}
 
-	/** Ticks between one-shot plays; one-shot defaults are 20..20 so a due sound is re-checked every second. */
-	public Range interval() {
-		if (interval == null && !loop()) {
-			return new Range(ONE_SHOT_DEFAULT_INTERVAL, ONE_SHOT_DEFAULT_INTERVAL, null);
+	/** The declared pause, or null when the sound is continuous. */
+	public Range pause() {
+		return pause;
+	}
+
+	/**
+	 * The gap the channel schedules once this sound ends. A declared pause wins. A sound with a length and no pause is
+	 * continuous, so the next file starts on the following tick. A one-shot with no pause waits a second, because a
+	 * due one-shot whose position has nowhere to land would otherwise retry on every tick.
+	 */
+	public Range waitTime() {
+		if (pause != null) {
+			return pause;
 		}
-		return interval;
+		double gap = length() > 0 ? 0.0 : ONE_SHOT_DEFAULT_PAUSE;
+		return new Range(gap, gap, null);
 	}
 
 	public double chance() {

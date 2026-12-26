@@ -20,16 +20,16 @@
     {
       "name": "crickets_background",
       "position": "player",
-      "interval": {
-        "min": 200,
-        "max": 200
-      },
       "chance": 1.0,
       "files": [
         "betterthanambiance:crickets_background"
       ],
       "volume": 0.4,
-      "volume-option": "betterthanambiance.cricketsVolume"
+      "volume-option": "betterthanambiance.cricketsVolume",
+      "pause": {
+        "min": 200,
+        "max": 200
+      }
     }
   ]
 }

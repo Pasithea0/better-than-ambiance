@@ -28,15 +28,15 @@
       "length": 500,
       "fade-in": 60,
       "fade-out": 90,
-      "interval": {
-        "min": 80,
-        "max": 240
-      },
       "volume": 0.2,
       "volume-option": "betterthanambiance.windVolume",
       "files": [
         "betterthanambiance:wind_light"
-      ]
+      ],
+      "pause": {
+        "min": 80,
+        "max": 240
+      }
     }
   ]
 }

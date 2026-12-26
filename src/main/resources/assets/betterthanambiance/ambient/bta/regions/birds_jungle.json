@@ -28,15 +28,15 @@
       "length": 400,
       "fade-in": 40,
       "fade-out": 60,
-      "interval": {
-        "min": 188,
-        "max": 562
-      },
       "volume": 0.35,
       "volume-option": "betterthanambiance.birdsVolume",
       "files": [
         "betterthanambiance:birds_jungle"
-      ]
+      ],
+      "pause": {
+        "min": 188,
+        "max": 562
+      }
     }
   ]
 }

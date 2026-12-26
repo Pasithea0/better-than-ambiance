@@ -19,17 +19,17 @@ This engine does not copy or directly use any code from CreativeMD's AmbientSoun
              a condition yields a volume between 0 and 1
                                   |
 3. PLAY      a sound channel fades its volume toward the target each sound tick
-             beds loop and restart, one-shots fire on an interval
+             beds run back to back, calls fire on a pause
              positional sounds pick a rained-on surface near the player
 ```
 
 Everything the engine reads from the world lives in one immutable `Environment` snapshot per tick.
 Conditions never touch the world, and sounds never touch the world, so both can be unit tested.
 
-Channel scheduling runs on every client tick, because `interval` and `fade` values are written in
+Channel scheduling runs on every client tick, because `pause` and `fade` values are written in
 client ticks (20 per second). Only the scans are throttled: the world-walking half of the environment
 scan runs every `environment-tick-time` ticks, and the snapshot is refreshed on `sound-tick-time`.
-Deciding once per sound tick but fading once per client tick is what made a 25-40 tick rain interval
+Deciding once per sound tick but fading once per client tick is what made a 25-40 tick rain pause
 take eight seconds in the first cut of this engine.
 
 ## Data files
@@ -142,7 +142,7 @@ sound, where they are ANDed with the region's condition and override the same fi
       "name": "rain_metal",
       "blocks": "rain_metal",
       "position": "surface",
-      "interval": { "min": 25, "max": 40 },
+      "pause": { "min": 25, "max": 40 },
       "files": ["betterthanambiance:rain_sounds_metal"],
       "muffled": {
         "files": ["betterthanambiance:rain_sounds_metal_muffled"],
@@ -205,8 +205,8 @@ Sound fields:
 | `category` | string | `weather`, `world`, `entity`, `gui`, `music`, `cave` |
 | `position` | string | `player` (default), `surface`, `nearby` |
 | `blocks` | string | blockgroup a `surface` sound must land on |
-| `interval` | Range | ticks between one-shot plays |
-| `chance` | number | probability the one-shot fires when its interval elapses |
+| `pause` | Range | ticks of silence after a play; **absent makes the sound continuous** (`interval` still parses as the old name) |
+| `chance` | number | probability the sound fires when its pause elapses |
 | `loop` | bool | a bed that keeps playing and fades its volume, instead of a one-shot |
 | `length` | int | ticks a non-looping clip runs before the engine fades it out; 0 (default) is a fire-and-forget one-shot |
 | `fade-in` / `fade-out` | int | ticks a `length` clip takes to reach, and leave, its volume |
@@ -280,7 +280,7 @@ one per sound definition.
 ## Verification
 
 - Unit tests: JSON parsing of every shipped engine file, condition/range maths, blockgroup
-  resolution, selection multiplication, fade and interval scheduling.
+  resolution, selection multiplication, fade and pause scheduling.
 - Build gate: `./gradlew build test`.
 - Runtime gate: `runClient` reaches the world, logs `Loaded ambient engine 'bta'` with counts, and
   the debug dump lists the active regions; no exceptions, no mixin failures.
@@ -317,19 +317,20 @@ The values that shaped ours, in ticks (20 per second):
 | whale | 100 to 1000 | none | a call every 5 to 50 seconds |
 | seagull | 750 to 1000 | none | a call every 37 to 50 seconds |
 
-Ours has no endless loop: a managed clip plays to its `length` and the channel then waits `interval` ticks.
-So the same intent becomes a short interval rather than no interval, and the beds keep the reference's
-shape:
+Ours expresses the same rule as data rather than as a stream flag: a sound that names no `pause` is
+continuous, so the channel starts the next file on the tick after the last one ends. Nothing loops forever
+and nothing has to be a special case; the bed simply never gets a pause to wait for.
 
-| Region | `interval` | Why |
+| Region | `pause` | Why |
 |---|---|---|
-| ocean | 5 to 25 | the sea is continuous, so the next wave follows the last one |
-| beach | 10 to 40 | same, a step back from the water |
-| wind_storm | 5 to 30 | storm wind does not let up |
-| wind_altitude, spring and fall | 10 to 50 | the blustery seasons |
-| wind_leaves, spring and fall | 10 to 60 | leaves move all season |
+| ocean | none | the sea never stops, so neither does the bed |
+| beach | none | same, a step back from the water |
+| wind_storm | none | storm wind does not let up |
+| wind_altitude, spring and fall | none | the blustery seasons |
+| wind_leaves, spring and fall | none | leaves move all season |
 | wind_altitude_calm, summer and winter | 80 to 240 | still air, an occasional gust |
 | wind_leaves_calm, summer and winter | 60 to 200 | same, a little closer |
+| rain | 25 to 40 | not a bed: drops land on the surfaces around the player |
 
 Calls keep gaps close to the reference: owls 200 to 700, wolves 200 to 700, whales 200 to 1000, doves 500
 to 1200, seagulls 400 to 1200, crows 600 to 1600. Birds sit between the two: a long bed of song with a real

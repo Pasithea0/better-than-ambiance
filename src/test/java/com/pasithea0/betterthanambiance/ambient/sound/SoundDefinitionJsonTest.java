@@ -59,8 +59,8 @@ class SoundDefinitionJsonTest {
 		assertTrue(sound.isSurface());
 		assertEquals("metal", sound.blocks());
 		assertEquals(0.6, sound.volume(), EPSILON);
-		assertEquals(25.0, sound.interval().min, EPSILON);
-		assertEquals(40.0, sound.interval().max, EPSILON);
+		assertEquals(25.0, sound.pause().min, EPSILON);
+		assertEquals(40.0, sound.pause().max, EPSILON);
 		assertEquals(0.8, sound.pitch().min, EPSILON);
 		assertEquals(1.2, sound.pitch().max, EPSILON);
 		assertEquals("betterthanambiance.metalRainVolume", sound.volumeOption());
@@ -88,8 +88,8 @@ class SoundDefinitionJsonTest {
 		assertTrue(close.isNearby());
 		assertEquals(16, close.offset());
 		assertEquals(48, distant.offset());
-		assertEquals(600.0, close.interval().min, EPSILON);
-		assertEquals(4000.0, close.interval().max, EPSILON);
+		assertEquals(600.0, close.pause().min, EPSILON);
+		assertEquals(4000.0, close.pause().max, EPSILON);
 		assertEquals(0.6, close.chance(), EPSILON);
 		assertEquals(0.4, distant.chance(), EPSILON);
 		// One sound event per spread: sounds.json groups the five close files and the three distant ones under
@@ -123,11 +123,11 @@ class SoundDefinitionJsonTest {
 		SoundDefinition rare = sound("underwater", "underwater_rare");
 
 		assertFalse(bubbles.loop());
-		assertEquals(80.0, bubbles.interval().min, EPSILON);
-		assertEquals(140.0, bubbles.interval().max, EPSILON);
+		assertEquals(80.0, bubbles.pause().min, EPSILON);
+		assertEquals(140.0, bubbles.pause().max, EPSILON);
 		assertEquals(0.7, bubbles.chance(), EPSILON);
 		assertEquals(7, bubbles.files().length);
-		assertEquals(160.0, rare.interval().min, EPSILON);
+		assertEquals(160.0, rare.pause().min, EPSILON);
 		assertEquals(0.09, rare.chance(), EPSILON);
 		assertEquals("betterthanambiance.underwaterEnabled", rare.muteOption());
 	}
@@ -137,8 +137,8 @@ class SoundDefinitionJsonTest {
 		SoundDefinition crickets = sound("crickets", "crickets_background");
 
 		assertFalse(crickets.loop());
-		assertEquals(200.0, crickets.interval().min, EPSILON);
-		assertEquals(200.0, crickets.interval().max, EPSILON);
+		assertEquals(200.0, crickets.pause().min, EPSILON);
+		assertEquals(200.0, crickets.pause().max, EPSILON);
 		assertEquals(1.0, crickets.chance(), EPSILON);
 		assertEquals(0.4, crickets.volume(), EPSILON);
 		assertEquals("betterthanambiance.cricketsVolume", crickets.volumeOption());
@@ -198,7 +198,30 @@ class SoundDefinitionJsonTest {
 		assertEquals(1.0, sound.chance(), EPSILON);
 		assertEquals(0, sound.offset());
 		assertTrue(sound.distanceFalloff());
-		assertEquals(20.0, sound.interval().min, EPSILON);
-		assertEquals(20.0, sound.interval().max, EPSILON);
+		assertNull(sound.pause(), "a bare definition names no pause");
+		assertEquals(20.0, sound.waitTime().min, EPSILON, "a one-shot with no pause retries once a second");
+		assertEquals(20.0, sound.waitTime().max, EPSILON);
+	}
+
+	@Test
+	void aSoundWithALengthAndNoPauseIsContinuous() {
+		SoundDefinition bed = GSON.fromJson(
+			"{\"name\": \"ocean\", \"length\": 400, \"files\": [\"betterthanambiance:ocean_1\"]}",
+			SoundDefinition.class);
+
+		assertNull(bed.pause());
+		assertEquals(0.0, bed.waitTime().min, EPSILON, "a bed follows its last file on the next tick");
+		assertEquals(0.0, bed.waitTime().max, EPSILON);
+	}
+
+	@Test
+	void theOldIntervalNameStillParsesAsPause() {
+		SoundDefinition sound = GSON.fromJson(
+			"{\"name\": \"owl\", \"interval\": {\"min\": 200, \"max\": 700}, \"files\": [\"betterthanambiance:owl_1\"]}",
+			SoundDefinition.class);
+
+		assertNotNull(sound.pause());
+		assertEquals(200.0, sound.pause().min, EPSILON);
+		assertEquals(700.0, sound.pause().max, EPSILON);
 	}
 }

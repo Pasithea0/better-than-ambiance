@@ -24,16 +24,16 @@
       "position": "nearby",
       "offset": 16,
       "distance-falloff": false,
-      "interval": {
-        "min": 600,
-        "max": 1600
-      },
       "volume": 0.45,
       "volume-option": "betterthanambiance.crowsVolume",
       "files": [
         "betterthanambiance:crows"
       ],
-      "chance": 0.5
+      "chance": 0.5,
+      "pause": {
+        "min": 600,
+        "max": 1600
+      }
     }
   ]
 }

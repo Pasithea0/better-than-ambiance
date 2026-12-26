@@ -14,16 +14,16 @@
       "position": "nearby",
       "offset": 24,
       "distance-falloff": false,
-      "interval": {
-        "min": 200,
-        "max": 1000
-      },
       "volume": 0.4,
       "volume-option": "betterthanambiance.whalesVolume",
       "files": [
         "betterthanambiance:whales"
       ],
-      "chance": 0.5
+      "chance": 0.5,
+      "pause": {
+        "min": 200,
+        "max": 1000
+      }
     }
   ]
 }

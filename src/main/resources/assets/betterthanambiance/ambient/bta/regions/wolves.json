@@ -22,16 +22,16 @@
       "position": "nearby",
       "offset": 24,
       "distance-falloff": false,
-      "interval": {
-        "min": 200,
-        "max": 700
-      },
       "volume": 0.4,
       "volume-option": "betterthanambiance.wolvesVolume",
       "files": [
         "betterthanambiance:wolves"
       ],
-      "chance": 0.5
+      "chance": 0.5,
+      "pause": {
+        "min": 200,
+        "max": 700
+      }
     }
   ]
 }

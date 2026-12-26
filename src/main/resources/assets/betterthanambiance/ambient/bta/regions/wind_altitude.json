@@ -28,10 +28,6 @@
       "length": 500,
       "fade-in": 60,
       "fade-out": 90,
-      "interval": {
-        "min": 10,
-        "max": 50
-      },
       "volume": 0.2,
       "volume-option": "betterthanambiance.windVolume",
       "files": [

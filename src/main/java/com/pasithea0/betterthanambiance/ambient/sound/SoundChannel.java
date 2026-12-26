@@ -21,7 +21,7 @@ import java.util.Random;
 
 /**
  * The playing state of one {@link SoundDefinition}: a looping bed that fades toward its target, a one-shot that fires
- * on its own interval, or a managed clip that fades in, holds and fades out at a length the definition names.
+ * on its own pause, or a managed clip that fades in, holds and fades out at a length the definition names.
  *
  * <p>The runtime creates one channel per sound definition and calls {@link #tick} once per sound tick, <em>including
  * while the defining region is inactive</em> — an inactive loop fades out over the following ticks instead of being cut
@@ -310,7 +310,7 @@ public final class SoundChannel {
 			return;
 		}
 
-		Range intervalRange = definition.interval();
+		Range intervalRange = definition.waitTime();
 		interval.activate(low(intervalRange), high(intervalRange), random);
 		interval.tickDown();
 
@@ -398,7 +398,7 @@ public final class SoundChannel {
 		clipFadeTarget = 0.0;
 
 		if (wanted) {
-			reseed(definition.interval());
+			reseed(definition.waitTime());
 		} else {
 			interval.deactivate();
 		}
@@ -429,7 +429,7 @@ public final class SoundChannel {
 	 * surface.</p>
 	 */
 	private void tickOneShot(AmbianceContext ctx, double selectionVolume) {
-		Range intervalRange = definition.interval();
+		Range intervalRange = definition.waitTime();
 		interval.activate(low(intervalRange), high(intervalRange), random);
 		interval.tickDown();
 

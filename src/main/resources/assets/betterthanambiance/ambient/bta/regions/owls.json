@@ -27,10 +27,6 @@
       "position": "nearby",
       "offset": 18,
       "distance-falloff": false,
-      "interval": {
-        "min": 200,
-        "max": 700
-      },
       "volume": 0.45,
       "volume-option": "betterthanambiance.owlsVolume",
       "files": [
@@ -40,6 +36,10 @@
       "pitch": {
         "min": 0.95,
         "max": 1.05
+      },
+      "pause": {
+        "min": 200,
+        "max": 700
       }
     }
   ]

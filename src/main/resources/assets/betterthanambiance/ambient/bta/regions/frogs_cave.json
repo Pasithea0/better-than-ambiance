@@ -21,15 +21,15 @@
       "position": "nearby",
       "offset": 6,
       "distance-falloff": false,
-      "interval": {
-        "min": 500,
-        "max": 1400
-      },
       "volume": 0.3,
       "volume-option": "betterthanambiance.frogsVolume",
       "files": [
         "betterthanambiance:frogs_cave"
-      ]
+      ],
+      "pause": {
+        "min": 500,
+        "max": 1400
+      }
     }
   ]
 }

@@ -25,15 +25,15 @@
       "length": 300,
       "fade-in": 40,
       "fade-out": 60,
-      "interval": {
-        "min": 150,
-        "max": 450
-      },
       "volume": 0.3,
       "volume-option": "betterthanambiance.cicadasVolume",
       "files": [
         "betterthanambiance:cicadas_desert"
-      ]
+      ],
+      "pause": {
+        "min": 150,
+        "max": 450
+      }
     }
   ]
 }

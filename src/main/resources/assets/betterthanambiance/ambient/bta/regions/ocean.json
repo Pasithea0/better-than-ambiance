@@ -21,10 +21,6 @@
       "length": 400,
       "fade-in": 50,
       "fade-out": 80,
-      "interval": {
-        "min": 5,
-        "max": 25
-      },
       "volume": 0.35,
       "volume-option": "betterthanambiance.oceanVolume",
       "files": [

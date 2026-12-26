@@ -27,15 +27,15 @@
       "length": 350,
       "fade-in": 40,
       "fade-out": 60,
-      "interval": {
-        "min": 375,
-        "max": 1125
-      },
       "volume": 0.28,
       "volume-option": "betterthanambiance.birdsVolume",
       "files": [
         "betterthanambiance:birds_spooky"
-      ]
+      ],
+      "pause": {
+        "min": 375,
+        "max": 1125
+      }
     }
   ]
 }

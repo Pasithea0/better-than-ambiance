@@ -25,10 +25,6 @@
     {
       "name": "underwater_bubbles",
       "position": "player",
-      "interval": {
-        "min": 80,
-        "max": 140
-      },
       "chance": 0.7,
       "files": [
         "betterthanambiance:bubbles_1",
@@ -41,15 +37,15 @@
       ],
       "volume": 0.9,
       "volume-option": "betterthanambiance.underwaterVolume",
-      "mute-option": "betterthanambiance.underwaterEnabled"
+      "mute-option": "betterthanambiance.underwaterEnabled",
+      "pause": {
+        "min": 80,
+        "max": 140
+      }
     },
     {
       "name": "underwater_rare",
       "position": "player",
-      "interval": {
-        "min": 160,
-        "max": 260
-      },
       "chance": 0.09,
       "files": [
         "betterthanambiance:underwater_bass_whale_1",
@@ -63,15 +59,15 @@
       ],
       "volume": 0.6,
       "volume-option": "betterthanambiance.underwaterVolume",
-      "mute-option": "betterthanambiance.underwaterEnabled"
+      "mute-option": "betterthanambiance.underwaterEnabled",
+      "pause": {
+        "min": 160,
+        "max": 260
+      }
     },
     {
       "name": "underwater_ultra_rare",
       "position": "player",
-      "interval": {
-        "min": 320,
-        "max": 520
-      },
       "chance": 0.01,
       "files": [
         "betterthanambiance:underwater_dark_1",
@@ -81,7 +77,11 @@
       ],
       "volume": 0.8,
       "volume-option": "betterthanambiance.underwaterVolume",
-      "mute-option": "betterthanambiance.underwaterEnabled"
+      "mute-option": "betterthanambiance.underwaterEnabled",
+      "pause": {
+        "min": 320,
+        "max": 520
+      }
     }
   ]
 }

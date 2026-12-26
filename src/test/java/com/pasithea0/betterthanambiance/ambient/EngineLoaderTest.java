@@ -133,8 +133,8 @@ class EngineLoaderTest {
 		assertEquals("betterthanambiance:rain_sounds_stone_muffled", sound.muffled().files()[0]);
 		assertEquals("betterthanambiance.stoneMuffledVolume", sound.muffled().volumeOption());
 		assertEquals(0.6, sound.volume(), EPSILON);
-		assertEquals(25.0, sound.interval().min, EPSILON);
-		assertEquals(40.0, sound.interval().max, EPSILON);
+		assertEquals(25.0, sound.pause().min, EPSILON);
+		assertEquals(40.0, sound.pause().max, EPSILON);
 		assertEquals(0.8, sound.pitch().min, EPSILON);
 		assertEquals(1.2, sound.pitch().max, EPSILON);
 		assertFalse(sound.distanceFalloff());
@@ -155,9 +155,10 @@ class EngineLoaderTest {
 		assertFalse(sound.hasUncoveredFiles());
 		assertTrue(sound.hasMuffledFiles());
 		assertEquals(0, sound.files().length);
-		// A one-shot without an interval is due immediately and re-checked once a second.
-		assertEquals(20.0, sound.interval().min, EPSILON);
-		assertEquals(20.0, sound.interval().max, EPSILON);
+		// A one-shot without a pause is due immediately and re-checked once a second.
+		assertNull(sound.pause());
+		assertEquals(20.0, sound.waitTime().min, EPSILON);
+		assertEquals(20.0, sound.waitTime().max, EPSILON);
 	}
 
 	@Test

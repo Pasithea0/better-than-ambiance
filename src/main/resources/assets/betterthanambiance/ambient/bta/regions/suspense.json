@@ -21,16 +21,16 @@
       "length": 500,
       "fade-in": 100,
       "fade-out": 120,
-      "interval": {
-        "min": 450,
-        "max": 1200
-      },
       "volume": 0.28,
       "volume-option": "betterthanambiance.suspenseVolume",
       "files": [
         "betterthanambiance:suspense_nether"
       ],
-      "chance": 0.5
+      "chance": 0.5,
+      "pause": {
+        "min": 450,
+        "max": 1200
+      }
     }
   ]
 }

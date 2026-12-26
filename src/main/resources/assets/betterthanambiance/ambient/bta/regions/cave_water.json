@@ -24,15 +24,15 @@
       "length": 300,
       "fade-in": 40,
       "fade-out": 60,
-      "interval": {
-        "min": 150,
-        "max": 450
-      },
       "volume": 0.28,
       "volume-option": "betterthanambiance.caveVolume",
       "files": [
         "betterthanambiance:cave_water"
-      ]
+      ],
+      "pause": {
+        "min": 150,
+        "max": 450
+      }
     }
   ]
 }

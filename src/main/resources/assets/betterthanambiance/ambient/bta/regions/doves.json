@@ -26,16 +26,16 @@
       "position": "nearby",
       "offset": 14,
       "distance-falloff": false,
-      "interval": {
-        "min": 500,
-        "max": 1200
-      },
       "volume": 0.4,
       "volume-option": "betterthanambiance.dovesVolume",
       "files": [
         "betterthanambiance:doves"
       ],
-      "chance": 0.5
+      "chance": 0.5,
+      "pause": {
+        "min": 500,
+        "max": 1200
+      }
     }
   ]
 }

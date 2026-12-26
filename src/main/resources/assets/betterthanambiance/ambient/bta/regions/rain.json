@@ -19,10 +19,6 @@
       "name": "rain_metal",
       "blocks": "metal",
       "position": "surface",
-      "interval": {
-        "min": 25,
-        "max": 40
-      },
       "volume": 0.6,
       "pitch": {
         "min": 0.8,
@@ -38,16 +34,16 @@
           "betterthanambiance:rain_sounds_metal_muffled"
         ],
         "volume-option": "betterthanambiance.metalMuffledVolume"
+      },
+      "pause": {
+        "min": 25,
+        "max": 40
       }
     },
     {
       "name": "rain_glass",
       "blocks": "glass",
       "position": "surface",
-      "interval": {
-        "min": 25,
-        "max": 40
-      },
       "volume": 0.6,
       "pitch": {
         "min": 0.8,
@@ -63,16 +59,16 @@
           "betterthanambiance:rain_sounds_glass_muffled"
         ],
         "volume-option": "betterthanambiance.glassMuffledVolume"
+      },
+      "pause": {
+        "min": 25,
+        "max": 40
       }
     },
     {
       "name": "rain_fabric",
       "blocks": "fabric",
       "position": "surface",
-      "interval": {
-        "min": 25,
-        "max": 40
-      },
       "volume": 0.6,
       "pitch": {
         "min": 0.8,
@@ -88,16 +84,16 @@
           "betterthanambiance:rain_sounds_fabric_muffled"
         ],
         "volume-option": "betterthanambiance.fabricMuffledVolume"
+      },
+      "pause": {
+        "min": 25,
+        "max": 40
       }
     },
     {
       "name": "rain_foliage",
       "blocks": "foliage",
       "position": "surface",
-      "interval": {
-        "min": 25,
-        "max": 40
-      },
       "volume": 0.6,
       "pitch": {
         "min": 0.8,
@@ -113,16 +109,16 @@
           "betterthanambiance:rain_sounds_foliage"
         ],
         "volume-option": "betterthanambiance.foliageMuffledVolume"
+      },
+      "pause": {
+        "min": 25,
+        "max": 40
       }
     },
     {
       "name": "rain_water",
       "blocks": "water",
       "position": "surface",
-      "interval": {
-        "min": 25,
-        "max": 40
-      },
       "volume": 0.6,
       "pitch": {
         "min": 0.8,
@@ -138,16 +134,16 @@
           "betterthanambiance:rain_sounds_water"
         ],
         "volume-option": "betterthanambiance.waterMuffledVolume"
+      },
+      "pause": {
+        "min": 25,
+        "max": 40
       }
     },
     {
       "name": "rain_lava",
       "blocks": "lava",
       "position": "surface",
-      "interval": {
-        "min": 25,
-        "max": 40
-      },
       "volume": 0.6,
       "pitch": {
         "min": 0.8,
@@ -163,16 +159,16 @@
           "betterthanambiance:rain_sounds_lava"
         ],
         "volume-option": "betterthanambiance.lavaMuffledVolume"
+      },
+      "pause": {
+        "min": 25,
+        "max": 40
       }
     },
     {
       "name": "rain_noteblock",
       "blocks": "noteblock",
       "position": "surface",
-      "interval": {
-        "min": 25,
-        "max": 40
-      },
       "volume": 0.6,
       "pitch": {
         "min": 0.8,
@@ -188,16 +184,16 @@
           "betterthanambiance:rain_sounds_noteblock"
         ],
         "volume-option": "betterthanambiance.noteblockMuffledVolume"
+      },
+      "pause": {
+        "min": 25,
+        "max": 40
       }
     },
     {
       "name": "rain_stone",
       "blocks": "stone",
       "position": "surface",
-      "interval": {
-        "min": 25,
-        "max": 40
-      },
       "volume": 0.6,
       "pitch": {
         "min": 0.8,
@@ -213,16 +209,16 @@
           "betterthanambiance:rain_sounds_stone_muffled"
         ],
         "volume-option": "betterthanambiance.stoneMuffledVolume"
+      },
+      "pause": {
+        "min": 25,
+        "max": 40
       }
     },
     {
       "name": "rain_wood",
       "blocks": "wood",
       "position": "surface",
-      "interval": {
-        "min": 25,
-        "max": 40
-      },
       "volume": 0.6,
       "pitch": {
         "min": 0.8,
@@ -236,6 +232,10 @@
           "betterthanambiance:rain_sounds_wood_muffled"
         ],
         "volume-option": "betterthanambiance.woodMuffledVolume"
+      },
+      "pause": {
+        "min": 25,
+        "max": 40
       }
     }
   ]

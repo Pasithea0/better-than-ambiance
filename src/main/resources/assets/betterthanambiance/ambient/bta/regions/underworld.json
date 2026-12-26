@@ -24,15 +24,15 @@
       "length": 400,
       "fade-in": 80,
       "fade-out": 100,
-      "interval": {
-        "min": 300,
-        "max": 825
-      },
       "volume": 0.25,
       "volume-option": "betterthanambiance.caveVolume",
       "files": [
         "betterthanambiance:underworld"
-      ]
+      ],
+      "pause": {
+        "min": 300,
+        "max": 825
+      }
     }
   ]
 }
