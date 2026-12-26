@@ -350,8 +350,7 @@ public final class BtaEnvironmentScanner implements EnvironmentScanner {
 		try {
 			var manager = world.getSeasonManager();
 			var season = manager != null ? manager.getCurrentSeason() : null;
-			String id = season != null ? season.getId() : null;
-			return id != null && !id.isEmpty() ? id : "none";
+			return SeasonNames.normalize(season != null ? season.getId() : null);
 		} catch (RuntimeException ignored) {
 			// A world without a season manager is not an error; it just has no seasons to react to.
 			return "none";
