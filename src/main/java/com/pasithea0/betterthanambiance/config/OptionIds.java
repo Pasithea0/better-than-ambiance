@@ -8,6 +8,9 @@ public final class OptionIds {
 	private OptionIds() {
 	}
 
+	/** The preset selector at the top of the page; its value is an {@code AmbiencePreset} name. */
+	public static final String PRESET = "betterthanambiance.preset";
+
 	// Rain by material
 	public static final String METAL_RAIN_VOLUME = "betterthanambiance.metalRainVolume";
 	public static final String METAL_MUFFLED_VOLUME = "betterthanambiance.metalMuffledVolume";
