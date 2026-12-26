@@ -11,7 +11,8 @@
     "sky": {
       "min": 0.3
     },
-    "mute-option": "betterthanambiance.windEnabled"
+    "mute-option": "betterthanambiance.windEnabled",
+    "roofed": false
   },
   "volume": 1.0,
   "sounds": [

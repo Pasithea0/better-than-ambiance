@@ -34,6 +34,12 @@ public record Environment(
 	double temperature,
 	double air,
 	double sky,
+	/** True when a solid roof sits just above the eye, which is what makes an indoor place read as indoor. */
+	boolean roofed,
+	/** The season id from the world's season manager: spring, summer, fall, winter, or none for a world without seasons. */
+	String season,
+	/** The category of the dominant scanned biome. */
+	String biomeCategory,
 	String biomeType,
 	int standingOnBlockId,
 	Map<String, Double> biomeVolumes,
@@ -41,6 +47,8 @@ public record Environment(
 ) {
 	public Environment {
 		biomeType = biomeType != null ? biomeType : "surface";
+		season = season != null ? season : "none";
+		biomeCategory = biomeCategory != null ? biomeCategory : "other";
 		biomeVolumes = immutable(biomeVolumes);
 		features = immutable(features);
 	}
@@ -87,6 +95,9 @@ public record Environment(
 		private double temperature;
 		private double air;
 		private double sky;
+		private boolean roofed;
+		private String season = "none";
+		private String biomeCategory = "other";
 		private String biomeType = "surface";
 		private int standingOnBlockId;
 		private Map<String, Double> biomeVolumes = Map.of();
@@ -190,6 +201,21 @@ public record Environment(
 			return this;
 		}
 
+		public Builder roofed(boolean value) {
+			this.roofed = value;
+			return this;
+		}
+
+		public Builder season(String value) {
+			this.season = value;
+			return this;
+		}
+
+		public Builder biomeCategory(String value) {
+			this.biomeCategory = value;
+			return this;
+		}
+
 		public Builder biomeType(String value) {
 			this.biomeType = value;
 			return this;
@@ -229,8 +255,8 @@ public record Environment(
 		public Environment build() {
 			return new Environment(dimensionId, worldTime, night, raining, snowing, storming, weatherIntensity,
 				underwater, absoluteHeight, averageHeight, relativeHeight, relativeMinHeight, relativeMaxHeight,
-				fullLight, blockLight, skyLight, temperature, air, sky, biomeType, standingOnBlockId,
-				biomeVolumes, features);
+				fullLight, blockLight, skyLight, temperature, air, sky, roofed, season, biomeCategory, biomeType,
+				standingOnBlockId, biomeVolumes, features);
 		}
 	}
 }

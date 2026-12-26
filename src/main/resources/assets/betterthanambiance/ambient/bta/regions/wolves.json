@@ -3,11 +3,17 @@
   "priority": 54,
   "condition": {
     "day": false,
-    "temperature": {
-      "max": 0.35
-    },
     "biome-type": "surface",
-    "mute-option": "betterthanambiance.wolvesEnabled"
+    "mute-option": "betterthanambiance.wolvesEnabled",
+    "roofed": false,
+    "seasons": [
+      "fall",
+      "winter"
+    ],
+    "biome-category": [
+      "taiga",
+      "snow"
+    ]
   },
   "volume": 1.0,
   "sounds": [

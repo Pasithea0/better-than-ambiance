@@ -7,7 +7,18 @@
     "sky": {
       "min": 0.2
     },
-    "mute-option": "betterthanambiance.owlsEnabled"
+    "mute-option": "betterthanambiance.owlsEnabled",
+    "roofed": false,
+    "seasons": [
+      "spring",
+      "summer",
+      "fall"
+    ],
+    "biome-category": [
+      "forest",
+      "swamp",
+      "taiga"
+    ]
   },
   "volume": 1.0,
   "sounds": [

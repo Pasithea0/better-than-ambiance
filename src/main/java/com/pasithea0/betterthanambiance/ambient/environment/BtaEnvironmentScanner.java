@@ -48,6 +48,12 @@ import java.util.Map;
 public final class BtaEnvironmentScanner implements EnvironmentScanner {
 	/** Eye height below the average terrain height at which the place counts as underground. */
 	private static final double UNDERGROUND_DEPTH = 8.0;
+	/** How far above the eye a solid block still counts as a roof: a house, a tunnel or a cave mouth, not a cliff. */
+	private static final int ROOF_SCAN = 12;
+
+	/** The blockgroup whose blocks are see-through enough not to count as a roof, so a canopy keeps the place outdoor. */
+	private static final String CANOPY_GROUP = "foliage";
+
 	/** Sky exposure below which the place counts as underground, so a lit cave mouth still reads as a cave. */
 	private static final double UNDERGROUND_SKY = 0.2;
 	/** Weather intensity above which rain is audible, as the old rain layer had it. */
@@ -81,6 +87,9 @@ public final class BtaEnvironmentScanner implements EnvironmentScanner {
 	private final BitSet visited;
 	private final int[] queue;
 	private final double[] featureCounts;
+
+	/** Index of the canopy blockgroup in {@link #featureNames}, or -1 when the engine has no such group. */
+	private final int canopyGroup;
 	private final int[] heightSamples;
 	private final TilePos eyePos = new TilePos();
 	private final TilePos probePos = new TilePos();
@@ -108,6 +117,7 @@ public final class BtaEnvironmentScanner implements EnvironmentScanner {
 		this.featureNames = groups != null ? groups.names().toArray(new String[0]) : new String[0];
 		this.featureGroupByBlock = buildFeatureTable(groups, featureNames);
 		this.featureCounts = new double[featureNames.length];
+		this.canopyGroup = indexOf(featureNames, CANOPY_GROUP);
 
 		this.heightSamples = new int[Math.max(1, settings.averageHeightScanCount() * settings.averageHeightScanCount())];
 		this.visited = new BitSet(sideSquared * side);
@@ -172,6 +182,13 @@ public final class BtaEnvironmentScanner implements EnvironmentScanner {
 		int skyLight = world.getSavedLightValue(LightLayer.Sky, eyePos);
 		double temperature = world.getBlockTemperature(eyePos);
 
+		// Checked on every tick, not only on the slow scan: walking through a door has to silence the outdoor layers
+		// at once rather than two seconds later.
+		boolean roofed = scanRoof(world, eyeX, eyeY, eyeZ);
+		if (roofed) {
+			sky = 0.0;
+		}
+
 		boolean underground = eyeY < averageHeight - UNDERGROUND_DEPTH || sky < UNDERGROUND_SKY;
 
 		return Environment.builder()
@@ -194,6 +211,9 @@ public final class BtaEnvironmentScanner implements EnvironmentScanner {
 			.temperature(temperature)
 			.air(air)
 			.sky(sky)
+			.roofed(roofed)
+			.season(currentSeason(world))
+			.biomeCategory(dominantBiomeCategory(biomeVolumes))
 			.biomeType(underground ? typeOrDefault(UNDERGROUND) : typeOrDefault(SURFACE))
 			.standingOnBlockId(world.getBlockId(eyeX, ctx.blockY() - 1, eyeZ))
 			.biomeVolumes(biomeVolumes)
@@ -267,7 +287,89 @@ public final class BtaEnvironmentScanner implements EnvironmentScanner {
 			}
 		}
 
-		return SkyMath.value(counter, settings.skyMinCount(), settings.skyMaxCount());
+		double openness = SkyMath.value(counter, settings.skyMinCount(), settings.skyMaxCount());
+		// A building in an open field scores full openness from the columns around it, which is how a roofed player
+		// used to hear birds and wind. The roof above the eye decides for the player, not the field around them.
+		return scanRoof(world, eyeX, eyeY, eyeZ) ? 0.0 : openness;
+	}
+
+	/**
+	 * Whether a solid block sits within {@link #ROOF_SCAN} blocks above the eye. Air and the canopy group do not count:
+	 * standing under leaves is still being outside, and a cave roof or a house ceiling is not.
+	 */
+	private boolean scanRoof(World world, int eyeX, int eyeY, int eyeZ) {
+		int top = Math.min(world.getHeightBlocks() - 1, eyeY + ROOF_SCAN);
+		for (int y = eyeY + 1; y <= top; y++) {
+			int blockId = world.getBlockId(eyeX, y, eyeZ);
+			if (blockId <= 0) {
+				continue;
+			}
+			if (isCanopy(blockId)) {
+				continue;
+			}
+			Block<?> block = blockId < Blocks.blocksList.length ? Blocks.blocksList[blockId] : null;
+			if (block == null) {
+				continue;
+			}
+			if (block.blocksLight()) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** A block of the canopy group, which a roof scan looks past instead of stopping at. */
+	private boolean isCanopy(int blockId) {
+		if (canopyGroup < 0 || blockId < 0 || blockId >= featureGroupByBlock.length) {
+			return false;
+		}
+		int[] groups = featureGroupByBlock[blockId];
+		if (groups == null) {
+			return false;
+		}
+		for (int group : groups) {
+			if (group == canopyGroup) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** The index of a name in an array, or -1. */
+	private static int indexOf(String[] names, String wanted) {
+		for (int index = 0; index < names.length; index++) {
+			if (wanted.equals(names[index])) {
+				return index;
+			}
+		}
+		return -1;
+	}
+
+	/** The season the world reports, as an id the data files can match: spring, summer, fall, winter, or none. */
+	private static String currentSeason(World world) {
+		try {
+			var manager = world.getSeasonManager();
+			var season = manager != null ? manager.getCurrentSeason() : null;
+			String id = season != null ? season.getId() : null;
+			return id != null && !id.isEmpty() ? id : "none";
+		} catch (RuntimeException ignored) {
+			// A world without a season manager is not an error; it just has no seasons to react to.
+			return "none";
+		}
+	}
+
+	/** The category of the strongest biome the scan found, as the data files name it. */
+	private static String dominantBiomeCategory(Map<String, Double> volumes) {
+		String strongest = null;
+		double highest = -1.0;
+		for (Map.Entry<String, Double> entry : volumes.entrySet()) {
+			double value = entry.getValue() != null ? entry.getValue() : 0.0;
+			if (value > highest) {
+				highest = value;
+				strongest = entry.getKey();
+			}
+		}
+		return BiomeCategory.fromKey(strongest).id();
 	}
 
 	/**

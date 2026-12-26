@@ -6,7 +6,16 @@
     "sky": {
       "min": 0.15
     },
-    "mute-option": "betterthanambiance.birdsEnabled"
+    "mute-option": "betterthanambiance.birdsEnabled",
+    "roofed": false,
+    "seasons": [
+      "summer",
+      "fall"
+    ],
+    "biome-category": [
+      "forest",
+      "swamp"
+    ]
   },
   "volume": 1.0,
   "sounds": [

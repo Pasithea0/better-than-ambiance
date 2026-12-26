@@ -7,7 +7,17 @@
       "clear"
     ],
     "biome-type": "surface",
-    "mute-option": "betterthanambiance.dovesEnabled"
+    "mute-option": "betterthanambiance.dovesEnabled",
+    "roofed": false,
+    "seasons": [
+      "spring",
+      "summer"
+    ],
+    "biome-category": [
+      "forest",
+      "plains",
+      "savanna"
+    ]
   },
   "volume": 1.0,
   "sounds": [

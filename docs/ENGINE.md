@@ -97,6 +97,14 @@ instead of silence.
 - `sky` is built from sky-seeing positions: every position within `sky-distance` that can see the sky
   adds `sky-distance - distance` to a counter; the counter is mapped onto 0..1 with `sky-min-count`
   and `sky-max-count`.
+- A roof overrides that: if a block within 12 blocks above the eye blocks light, `sky` is 0 and the
+  snapshot is marked `roofed`. Blocks of the `foliage` group do not count, so standing under a canopy
+  is still being outside. The check runs on every tick, so walking through a door silences the outdoor
+  layers at once.
+- `season` is the id the world's season manager reports (`spring`, `summer`, `fall`, `winter`, or
+  `none` for a dimension without seasons).
+- `biome-category` is derived from the strongest scanned biome key, which keeps data readable:
+  `nether`, `desert`, `jungle`, `swamp`, `taiga`, `snow`, `forest`, `savanna`, `plains`, `other`.
 
 ### blockgroups/<name>.json
 
@@ -158,6 +166,9 @@ Condition fields (all optional, all ANDed):
 | `weather-intensity` | Range | 0..1 storm intensity |
 | `day` | bool | day or night |
 | `biome-type` | string | `surface` or `underground`, derived from the player's height against the average terrain height |
+| `biome-category` | string[] | any of `desert`, `jungle`, `forest`, `plains`, `savanna`, `swamp`, `taiga`, `snow`, `nether`, `other` |
+| `seasons` | string[] | any of `spring`, `summer`, `fall`, `winter`, `none` |
+| `roofed` | bool | `false` for regions that only belong outdoors, `true` for indoor ones |
 | `biomes` | string[] | biome registry keys, matched by suffix (`"plains"` matches `"minecraft:plains"`) |
 | `bad-biomes` | string[] | inverse |
 | `underwater` | Range | water depth above the eye, 0 when dry |

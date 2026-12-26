@@ -10,7 +10,12 @@
         "min": 0.01
       }
     ],
-    "mute-option": "betterthanambiance.seagullsEnabled"
+    "mute-option": "betterthanambiance.seagullsEnabled",
+    "roofed": false,
+    "seasons": [
+      "spring",
+      "summer"
+    ]
   },
   "volume": 1.0,
   "sounds": [

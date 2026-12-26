@@ -14,7 +14,19 @@
     "underwater": {
       "max": 0
     },
-    "mute-option": "betterthanambiance.windEnabled"
+    "mute-option": "betterthanambiance.windEnabled",
+    "roofed": false,
+    "seasons": [
+      "spring",
+      "summer",
+      "fall"
+    ],
+    "biome-category": [
+      "forest",
+      "jungle",
+      "swamp",
+      "taiga"
+    ]
   },
   "volume": 1.0,
   "sounds": [

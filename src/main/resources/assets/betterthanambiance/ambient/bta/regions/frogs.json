@@ -3,16 +3,25 @@
   "priority": 53,
   "condition": {
     "day": false,
-    "temperature": {
-      "min": 0.6
-    },
     "features": [
       {
         "group": "water",
         "min": 0.002
       }
     ],
-    "mute-option": "betterthanambiance.frogsEnabled"
+    "mute-option": "betterthanambiance.frogsEnabled",
+    "roofed": false,
+    "seasons": [
+      "spring",
+      "summer"
+    ],
+    "biome-category": [
+      "forest",
+      "swamp",
+      "jungle",
+      "plains",
+      "taiga"
+    ]
   },
   "volume": 1.0,
   "sounds": [

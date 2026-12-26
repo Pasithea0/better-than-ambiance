@@ -10,7 +10,20 @@
     "sky": {
       "min": 0.2
     },
-    "mute-option": "betterthanambiance.birdsEnabled"
+    "mute-option": "betterthanambiance.birdsEnabled",
+    "roofed": false,
+    "seasons": [
+      "spring",
+      "summer",
+      "fall"
+    ],
+    "biome-category": [
+      "forest",
+      "plains",
+      "savanna",
+      "swamp",
+      "taiga"
+    ]
   },
   "volume": 1.0,
   "sounds": [

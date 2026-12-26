@@ -302,6 +302,9 @@ public final class AmbientRuntime {
 			.append(" temperature=").append(format(env.temperature()))
 			.append(" air=").append(format(env.air()))
 			.append(" sky=").append(format(env.sky()))
+			.append(" roofed=").append(env.roofed())
+			.append(" season=").append(env.season())
+			.append(" biome-category=").append(env.biomeCategory())
 			.append(" biome-type=").append(env.biomeType());
 
 		line.append("\n  features: ").append(topFeatures(env.features()));

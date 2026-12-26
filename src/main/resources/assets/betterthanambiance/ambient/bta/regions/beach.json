@@ -15,7 +15,8 @@
         "min": 0.05
       }
     ],
-    "mute-option": "betterthanambiance.oceanEnabled"
+    "mute-option": "betterthanambiance.oceanEnabled",
+    "roofed": false
   },
   "volume": 1.0,
   "sounds": [

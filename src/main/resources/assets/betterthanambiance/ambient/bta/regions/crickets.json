@@ -7,7 +7,13 @@
       "fade": 2
     },
     "standing-on": "firefly",
-    "mute-option": "betterthanambiance.cricketsEnabled"
+    "mute-option": "betterthanambiance.cricketsEnabled",
+    "roofed": false,
+    "seasons": [
+      "spring",
+      "summer",
+      "fall"
+    ]
   },
   "volume": 1.0,
   "sounds": [
