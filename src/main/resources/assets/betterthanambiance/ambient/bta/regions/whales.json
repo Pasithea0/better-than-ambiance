@@ -15,8 +15,8 @@
       "offset": 24,
       "distance-falloff": false,
       "interval": {
-        "min": 700,
-        "max": 2000
+        "min": 200,
+        "max": 1000
       },
       "volume": 0.4,
       "volume-option": "betterthanambiance.whalesVolume",

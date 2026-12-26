@@ -23,8 +23,8 @@
       "offset": 24,
       "distance-falloff": false,
       "interval": {
-        "min": 500,
-        "max": 1600
+        "min": 200,
+        "max": 700
       },
       "volume": 0.4,
       "volume-option": "betterthanambiance.wolvesVolume",

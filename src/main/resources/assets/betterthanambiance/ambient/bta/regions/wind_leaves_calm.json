@@ -1,0 +1,51 @@
+{
+  "name": "wind_leaves_calm",
+  "priority": 51,
+  "condition": {
+    "sky": {
+      "min": 0.15
+    },
+    "features": [
+      {
+        "group": "foliage",
+        "min": 0.015
+      }
+    ],
+    "underwater": {
+      "max": 0
+    },
+    "mute-option": "betterthanambiance.windEnabled",
+    "roofed": false,
+    "seasons": [
+      "summer",
+      "winter"
+    ],
+    "biome-category": [
+      "forest",
+      "jungle",
+      "swamp",
+      "taiga"
+    ]
+  },
+  "volume": 1.0,
+  "sounds": [
+    {
+      "name": "wind_leaves",
+      "position": "nearby",
+      "offset": 8,
+      "distance-falloff": false,
+      "length": 400,
+      "fade-in": 60,
+      "fade-out": 80,
+      "interval": {
+        "min": 60,
+        "max": 200
+      },
+      "volume": 0.22,
+      "volume-option": "betterthanambiance.windVolume",
+      "files": [
+        "betterthanambiance:wind_leaves"
+      ]
+    }
+  ]
+}

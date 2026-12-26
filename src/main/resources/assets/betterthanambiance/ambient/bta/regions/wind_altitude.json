@@ -12,7 +12,11 @@
       "min": 0.3
     },
     "mute-option": "betterthanambiance.windEnabled",
-    "roofed": false
+    "roofed": false,
+    "seasons": [
+      "spring",
+      "fall"
+    ]
   },
   "volume": 1.0,
   "sounds": [
@@ -25,8 +29,8 @@
       "fade-in": 60,
       "fade-out": 90,
       "interval": {
-        "min": 82,
-        "max": 248
+        "min": 10,
+        "max": 50
       },
       "volume": 0.2,
       "volume-option": "betterthanambiance.windVolume",

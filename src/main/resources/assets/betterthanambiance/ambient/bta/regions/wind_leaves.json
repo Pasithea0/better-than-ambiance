@@ -18,7 +18,6 @@
     "roofed": false,
     "seasons": [
       "spring",
-      "summer",
       "fall"
     ],
     "biome-category": [
@@ -39,8 +38,8 @@
       "fade-in": 60,
       "fade-out": 80,
       "interval": {
-        "min": 113,
-        "max": 315
+        "min": 10,
+        "max": 60
       },
       "volume": 0.22,
       "volume-option": "betterthanambiance.windVolume",

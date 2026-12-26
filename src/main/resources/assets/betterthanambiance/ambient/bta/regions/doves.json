@@ -27,8 +27,8 @@
       "offset": 14,
       "distance-falloff": false,
       "interval": {
-        "min": 700,
-        "max": 1800
+        "min": 500,
+        "max": 1200
       },
       "volume": 0.4,
       "volume-option": "betterthanambiance.dovesVolume",
